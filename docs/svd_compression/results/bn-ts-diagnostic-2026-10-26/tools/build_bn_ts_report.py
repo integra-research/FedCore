@@ -1,5 +1,6 @@
 """Render the reviewed diagnostic analysis without importing FedCore or Torch."""
 import argparse
+import hashlib
 import json
 from pathlib import Path
 
@@ -10,8 +11,18 @@ p.add_argument('output', type=Path)
 args = p.parse_args()
 a = json.loads((args.analysis/'analysis.json').read_text(encoding='utf-8'))
 r = json.loads((args.raw/'report.json').read_text(encoding='utf-8'))
-assert a['status'] == 'completed' and a['verification_consistent']
-args.output.mkdir(exist_ok=False, parents=True)
+template = Path(__file__).with_name('bn-ts-report.template.html').read_text(encoding='utf-8')
+# This narrative quotes the frozen packet in 8cfa54d2, including specific timing ratios.
+def fingerprint(value):
+    return hashlib.sha256(json.dumps(value, sort_keys=True, allow_nan=False).encode()).hexdigest()
+
+
+if (a['status'] != 'completed' or not a['verification_consistent'] or a['AB_sessions'] != 3
+        or not all(row['comparison_admitted'] for row in r['timing']['AB'].values())):
+    raise ValueError('The historical report requires all three admitted A/B comparisons')
+if (fingerprint(a) != 'a1b81bce53884dff93f41bdca1dcf9ab41ac6779ecb1378cda2144741ebc24c2'
+        or fingerprint(r) != '31159f682c42b335f03da1183c42f4ab79754d2a43426f2f72eb7005ef57fd23'):
+    raise ValueError('The historical narrative requires the reviewed diagnostic packet')
 f = lambda value, n=2: f'{value:.{n}f}'.replace('.', ',')
 names = {
     'M0_untouched': 'M0 без изменений', 'M0_post_BN': 'M0 + дополнительная BN',
@@ -70,7 +81,6 @@ lines += ['',
     f"Исходники `{a['source_commit']}`; wheel `{a['wheel_sha256']}`; отдельный диагностический протокол `{a['diagnostic_protocol_sha256']}`. Прежний научный протокол не менялся.", '',
     f'[HTML-отчёт](bn-ts-diagnostic-report.html) · [Исходный результат]({source}/raw/report.json) · [Независимый анализ]({source}/analysis/analysis.json) · [Все проверки]({source}/analysis/checks.json) · [Утверждённый план](PLAN_BN_TS_DIAGNOSTIC.md) · [Воспроизведение]({source}/README.md).', '',
 ]
-(args.output/'BN_TS_DIAGNOSTIC.md').write_text('\n'.join(lines), encoding='utf-8')
 payload = {'analysis': a, 'quality': [{**v,'title':names[v['name']]} for v in quality],
            'AB_pairs': [], 'source': source, 'labels': labels}
 for role, record in r['timing']['AB'].items():
@@ -79,6 +89,8 @@ for role, record in r['timing']['AB'].items():
             for clock in ('cuda_event','synchronized_wall'):
                 payload['AB_pairs'].append({'role':role,'batch':int(batch),'clock':clock,
                     'pairs':[{'pair':i+1,'order':v['order'],'ratio':v['B'][clock+'_seconds']/v['A'][clock+'_seconds']} for i,v in enumerate(values['pairs'])]})
-template = Path(__file__).with_name('bn-ts-report.template.html').read_text(encoding='utf-8')
-(args.output/'bn-ts-diagnostic-report.html').write_text(template.replace('__DATA__',json.dumps(payload,ensure_ascii=False,allow_nan=False).replace('<','\\u003c')),encoding='utf-8')
+html = template.replace('__DATA__',json.dumps(payload,ensure_ascii=False,allow_nan=False).replace('<','\\u003c'))
+args.output.mkdir(exist_ok=False, parents=True)
+(args.output/'BN_TS_DIAGNOSTIC.md').write_text('\n'.join(lines), encoding='utf-8')
+(args.output/'bn-ts-diagnostic-report.html').write_text(html,encoding='utf-8')
 print(json.dumps({'checks':a['checks'],'status':a['status'],'new_report_files':2}))

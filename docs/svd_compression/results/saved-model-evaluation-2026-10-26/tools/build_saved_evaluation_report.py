@@ -1,13 +1,21 @@
 """Build deterministic reports from an audited, completed saved-model packet."""
 import argparse
+import hashlib
 import json
 from pathlib import Path
 
 p=argparse.ArgumentParser();p.add_argument('analysis',type=Path);p.add_argument('raw',type=Path);p.add_argument('output',type=Path)
 a=p.parse_args();s=json.loads((a.analysis/'analysis.json').read_text(encoding='utf-8'))
-assert s['status']=='completed' and s['verification_consistent'] and not s['failed_checks']
-assert s['checks']==454 and s['latency_pairs']==440 and s['training_updates']==0
-a.output.mkdir(parents=True,exist_ok=False)
+template=Path(__file__).with_name('saved-evaluation.template.html').read_text(encoding='utf-8')
+if (s['status'] != 'completed' or not s['verification_consistent'] or s['failed_checks']
+        or s['checks'] != 454 or s['latency_pairs'] != 440 or s['training_updates'] != 0
+        or s['AB_comparisons_admitted'] != 4 or len(s['AB']) != 16
+        or not all(row['comparison_admitted'] for row in s['AB'])):
+    raise ValueError('The historical report requires all four final A/B admissions')
+# The fixed narrative and HTML quote the reviewed analysis at 8cfa54d2.
+if hashlib.sha256(json.dumps(s, sort_keys=True, allow_nan=False).encode()).hexdigest() != (
+        '31abc17440007e95bc1d9b420c8feefefb42c766626c83a710703b0b70bb816b'):
+    raise ValueError('The historical narrative requires the reviewed evaluation packet')
 families=['M0','P75','R','E','hybrid'];names={'M0':'M0 — плотная','P75':'Каналы 75%','R':'SVD / лучший R','E':'Лучший E','hybrid':'Каналы → SVD'}
 quality={v['family']:v for v in s['quality']};timing={(v['family'],v['batch'],v['clock']):v for v in s['AB']}
 f=lambda x,n=2:f'{x:.{n}f}'.replace('.',',')
@@ -95,7 +103,6 @@ R показывает наибольшую точность среди четы
 
 Дальнейший содержательный этап — независимые исходные модели и поисковые повторы с равным бюджетом для R/E, заранее закреплённым восстановлением и отдельными окнами времени. Для расширения CV-профиля затем нужны более крупные изображения и архитектуры. Это предложение следующего протокола; новых вычислительных запусков этим отчётом не выполнялось и не назначалось.
 '''
-(a.output/'SAVED_MODEL_EVALUATION.md').write_text(md,encoding='utf-8')
 pair_data=[]
 for k in families[1:]:
     r=json.loads((a.raw/'latency'/f'M0_vs_{k}_AB.json').read_text())
@@ -105,6 +112,8 @@ for k in families[1:]:
                 pair_data.append({'family':k,'batch':int(batch),'clock':clock,'pair':pair['pair']+1,'order':pair['order'],
                     'ratio':pair['B'][clock+'_seconds']/pair['A'][clock+'_seconds']})
 data={'summary':s,'pairs':pair_data,'names':names,'families':families,'packet':packet,'CE_max':ce}
-template=Path(__file__).with_name('saved-evaluation.template.html').read_text(encoding='utf-8')
-(a.output/'saved-model-evaluation-report.html').write_text(template.replace('@@DATA@@',json.dumps(data,sort_keys=True,allow_nan=False).replace('</','<\\/')),encoding='utf-8')
+html = template.replace('@@DATA@@',json.dumps(data,sort_keys=True,allow_nan=False).replace('</','<\\/'))
+a.output.mkdir(parents=True,exist_ok=False)
+(a.output/'SAVED_MODEL_EVALUATION.md').write_text(md,encoding='utf-8')
+(a.output/'saved-model-evaluation-report.html').write_text(html,encoding='utf-8')
 print(json.dumps({'reports':2,'checks':s['checks'],'pairs_plotted':len(pair_data),'new_model_execution':False}))

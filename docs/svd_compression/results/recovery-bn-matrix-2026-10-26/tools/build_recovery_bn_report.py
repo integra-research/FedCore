@@ -5,8 +5,9 @@ from pathlib import Path
 
 p=argparse.ArgumentParser();p.add_argument('analysis',type=Path);p.add_argument('output',type=Path)
 args=p.parse_args();a=json.loads((args.analysis/'analysis.json').read_text(encoding='utf-8'))
-assert a['status']=='completed' and a['verification_consistent']
-args.output.mkdir(exist_ok=False,parents=True)
+template=Path(__file__).with_name('recovery-bn.template.html').read_text(encoding='utf-8')
+if a['status'] != 'completed' or not a['verification_consistent']:
+    raise ValueError('A verified complete recovery analysis is required')
 names={'M0':'Плотная M0','P75':'Каналы 75%','R':'SVD / лучший R','E':'Лучший E','hybrid':'Каналы → SVD'}
 states={'no_SGD':'Без SGD','SGD_lr_0.01':'SGD 0.01','SGD_lr_0.001':'SGD 0.001'}
 rows={(v['family'],v['state'],v['extra_BN']):v for v in a['quality']}
@@ -68,8 +69,9 @@ lines += ['', '## Проверки, расход и сохранность','',
     'Сохранённые пять снимков режима SGD 0.001 без дополнительной BN позволяют подготовить отдельную оценку отложенного качества, экспорт моделей и измерение времени выполнения без повторения обучения. Перед этим нужно закрепить артефакты и критерии, раскрыть прежние обращения к официальному тесту и отдельно согласовать новый пакет. Для вывода о повторяемости затем нужны другие исходные состояния M0 и поисков. После этого можно переходить к CIFAR-100 и более тяжёлым CV-сценариям. Общая issue #99 остаётся открытой.','',
     f"Код `{a['source_commit']}`; wheel `{a['wheel_sha256']}`; протокол `{a['recovery_protocol_sha256']}`. Старый научный протокол не менялся.",'',
     f'[HTML-отчёт](recovery-bn-report.html) · [Исходные результаты]({prefix}/raw/report.json) · [Анализ]({prefix}/analysis/analysis.json) · [Все проверки]({prefix}/analysis/checks.json) · [Воспроизведение]({prefix}/README.md) · [Утверждённый план](PLAN_RECOVERY_BN_MATRIX.md) · [Предыдущая диагностика](BN_TS_DIAGNOSTIC.md).','']
-(args.output/'RECOVERY_BN_MATRIX.md').write_text('\n'.join(lines),encoding='utf-8')
 payload={'analysis':a,'names':names,'states':states,'source':prefix}
-template=Path(__file__).with_name('recovery-bn.template.html').read_text(encoding='utf-8')
-(args.output/'recovery-bn-report.html').write_text(template.replace('__DATA__',json.dumps(payload,ensure_ascii=False,allow_nan=False).replace('<','\\u003c')),encoding='utf-8')
+html = template.replace('__DATA__',json.dumps(payload,ensure_ascii=False,allow_nan=False).replace('<','\\u003c'))
+args.output.mkdir(exist_ok=False,parents=True)
+(args.output/'RECOVERY_BN_MATRIX.md').write_text('\n'.join(lines),encoding='utf-8')
+(args.output/'recovery-bn-report.html').write_text(html,encoding='utf-8')
 print(json.dumps({'status':a['status'],'checks':a['checks'],'reports':2}))

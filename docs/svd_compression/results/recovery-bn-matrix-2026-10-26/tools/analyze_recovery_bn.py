@@ -61,7 +61,10 @@ if tape:
     check('independent_tape_replay',encoded==reference)
 else:check('partial_before_tape_snapshot',not completed and not r['quality'])
 ledger=[];ledger_failure=None
-for number,line in enumerate((raw/'ledger.jsonl').read_text().splitlines(),1):
+ledger_path = raw / 'ledger.jsonl'
+if not ledger_path.is_file():
+    ledger_failure = 'ledger.jsonl missing; no training observations'
+for number,line in enumerate(ledger_path.read_text(encoding='utf-8').splitlines() if ledger_path.is_file() else (),1):
     try:
         event=json.loads(line)
         if type(event) is not dict:raise ValueError('Non-object event')
@@ -133,7 +136,7 @@ for family in families:
         check('BN_pair_buffers:'+prefix,pre['buffer_fingerprint']==digest(proof['buffers_before']) and post['buffer_fingerprint']==digest(proof['buffers_after']) and set(proof['buffers_before'])==set(proof['buffers_after']))
         changed={key:proof['buffers_before'][key]!=proof['buffers_after'][key] for key in proof['buffers_before']}
         check('BN_pair_allowed_changes:'+prefix,changed==proof['buffers_changed'] and not any(value for key,value in changed.items() if not key.endswith(('running_mean','running_var','num_batches_tracked'))))
-        check('BN_pair_same_snapshot:'+prefix,pre['shared_pre_BN_checkpoint_sha256']==post['shared_pre_BN_checkpoint_sha256']==proof['shared_pre_BN_checkpoint_sha256'] and proof['calibration_rows']==1000 and proof['reset_running_stats'] and proof['momentum_during_calibration'] is None)
+        check('BN_pair_same_snapshot:'+prefix,pre['sha256']==inventory[pre['path']]['sha256']==pre['shared_pre_BN_checkpoint_sha256']==post['shared_pre_BN_checkpoint_sha256']==proof['shared_pre_BN_checkpoint_sha256'] and proof['calibration_rows']==1000 and proof['reset_running_stats'] and proof['momentum_during_calibration'] is None)
         bn_pairs.append({'family':family,'state':state,'delta_pp':100*float(correct1.mean()-correct0.mean()),'CE_delta':float(second['cross_entropy'].mean()-first['cross_entropy'].mean()),'corrected':int((~correct0&correct1).sum()),'spoiled':int((correct0&~correct1).sum())})
 for role,item in r['trajectories'].items():
     family=role.split('_SGD_')[0]
