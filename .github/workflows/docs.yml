@@ -48,6 +48,8 @@ jobs:
 
   deploy:
     name: Deploy Sphinx documentation
+    # Keep building Sphinx on main. Publication in the research fork is opt-in.
+    if: github.repository != 'integra-research/FedCore' || github.event_name == 'workflow_dispatch'
     needs: build
     runs-on: ubuntu-latest
 
