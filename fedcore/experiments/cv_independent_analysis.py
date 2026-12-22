@@ -8,7 +8,7 @@ import math
 from pathlib import Path
 import statistics
 
-from .cv_independent_protocol import MODELS, SEARCH_SEEDS, digest, primary_aggregate
+from .cv_independent_protocol import MODELS, SEARCH_SEEDS, digest, parse_worker_journal, primary_aggregate
 
 
 def hypervolume_2d(points, reference=(1.5, .8)):
@@ -32,12 +32,14 @@ def recount_predictions(root, metrics):
         raise ValueError('Prediction evidence changed before recount')
     with np.load(path, allow_pickle=False) as rows:
         ids, labels, predictions, ce = (rows[name] for name in ('row_ids', 'labels', 'predictions', 'cross_entropy'))
-        if (len(ids) != metrics['rows'] or len(set(ids.tolist())) != len(ids)
+        if (any(values.ndim != 1 for values in (ids, labels, predictions, ce))
+                or not len(ids) or len(ids) != metrics['rows'] or len(set(ids.tolist())) != len(ids)
                 or not all(len(values) == len(ids) for values in (labels, predictions, ce))
                 or not np.isfinite(ce).all()):
             raise ValueError('Incomplete, duplicated or nonfinite prediction rows')
         correct, loss = int(np.sum(labels == predictions)), float(np.mean(ce))
-        if correct != metrics['correct'] or not math.isclose(loss, metrics['cross_entropy'], abs_tol=1e-12, rel_tol=1e-12):
+        if (correct != metrics['correct'] or metrics.get('top1') != correct / len(ids)
+                or not math.isclose(loss, metrics['cross_entropy'], abs_tol=1e-12, rel_tol=1e-12)):
             raise ValueError('Independent prediction recount differs from stored metrics')
         return {'rows': len(ids), 'correct': correct, 'top1': correct/len(ids), 'cross_entropy': loss}
 
@@ -79,7 +81,7 @@ def write_analysis(root, seal, artifacts, quality, searches, controls, windows):
     output.root, output.ledger, output.heartbeat = root, root/'ledger.jsonl', root/'heartbeats.jsonl'
     recount = {key: {name: recount_predictions(root, row[name]) for name in ('eager', 'ts', 'test') if name in row}
                for key, row in quality.items()}
-    primary = primary_results(seal, quality)
+    primary = primary_results(seal, recount)
     curves, points = [], []
     for job, search in searches.items():
         model, seed, strategy = job.split('_')
@@ -104,18 +106,20 @@ def write_analysis(root, seal, artifacts, quality, searches, controls, windows):
                 'normalization_dense_recovery_ce': dense_ce})
     counters = {'baseline_updates': 0, 'recovery_updates': 0, 'training_row_presentations': 0,
                 'charged_numerical_attempts': 0, 'timing_pairs': 0}
+    torn_ledgers = []
     for path in sorted((root/'workers').glob('*/ledger.jsonl')):
-        with path.open(encoding='utf-8') as stream:
-            for line in stream:
-                event = json.loads(line)
-                kind = event.get('event')
-                if kind in ('baseline_update', 'recovery_update'):
-                    counters['baseline_updates' if kind == 'baseline_update' else 'recovery_updates'] += 1
-                    counters['training_row_presentations'] += event['rows']
-                elif kind == 'candidate_charged':
-                    counters['charged_numerical_attempts'] += 1
-                elif kind == 'latency_pair':
-                    counters['timing_pairs'] += 1
+        events, torn = parse_worker_journal(path.read_bytes())
+        if torn:
+            torn_ledgers.append(path.relative_to(root).as_posix())
+        for event in events:
+            kind = event['event']
+            if kind in ('baseline_update', 'recovery_update'):
+                counters['baseline_updates' if kind == 'baseline_update' else 'recovery_updates'] += 1
+                counters['training_row_presentations'] += event['rows']
+            elif kind == 'candidate_charged':
+                counters['charged_numerical_attempts'] += 1
+            elif kind == 'latency_pair':
+                counters['timing_pairs'] += 1
     # The compact quality flag is descriptive; it never selects an artifact.
     quality_flags = {}
     role_map = dict(seal.roles)
@@ -126,6 +130,7 @@ def write_analysis(root, seal, artifacts, quality, searches, controls, windows):
                               for name in ('eager', 'test') if name in quality[key] and name in quality[dense]}
     result = {'primary': primary, 'recount': recount, 'search_curves': curves, 'search_points': points,
               'counters': counters, 'quality_flags': quality_flags,
+              'torn_last_ledger_append': torn_ledgers,
               'outcomes': [asdict(o) for o in seal.outcomes],
               'timing': windows, 'seal_sha256': seal.sha256,
               'limits': 'CIFAR10, one architecture, three independently trained M0; test historically used; timing one A100 allocation'}

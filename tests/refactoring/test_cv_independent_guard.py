@@ -371,3 +371,22 @@ def test_freedisk_preflight_and_existing_receipt_never_launch_another_child(tmp_
         run_guard(['cpu-noop-placeholder'], receipt_path=tmp_path/'guard.json',
                   binding_provider=harness.provider, effects=harness.effects())
     assert harness.launches == []
+
+
+def test_final_tree_capture_failure_invalidates_clean_controller_exit(tmp_path, monkeypatch):
+    from fedcore.experiments.cv_independent_guard import OwnedTree
+    harness = Harness([(), ('80501, 10',)])
+    harness.finish_on_poll = True
+    stop = OwnedTree.stop
+
+    def stop_without_snapshot(tree):
+        def denied():
+            raise psutil.AccessDenied(500)
+        monkeypatch.setattr(tree, 'capture_rss', denied)
+        return stop(tree)
+
+    monkeypatch.setattr(OwnedTree, 'stop', stop_without_snapshot)
+    state = run(harness, tmp_path)
+    assert state['returncode'] == 0
+    assert state['cleanup']['capture_error'].startswith('AccessDenied')
+    assert state['status'] == 'stopped' and state['reason'] == 'owned_cleanup_unverified'

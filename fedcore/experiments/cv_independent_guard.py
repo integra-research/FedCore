@@ -304,8 +304,11 @@ def run_guard(command, *, receipt_path, binding_provider=None, cwd=None, environ
         state['within_authorized_window'] = state['elapsed_seconds'] <= limits.max_seconds
         if not state['within_authorized_window']:
             state.update(status='stopped', reason='authorized_window_exceeded')
-        if state['cleanup']['live'] or state['cleanup']['unknown']:
-            state.update(status='stopped', reason=state.get('reason') or 'owned_cleanup_unverified')
+        cleanup = state['cleanup']
+        if cleanup['live'] or cleanup['unknown'] or cleanup['capture_error']:
+            if state.get('reason') in (None, 'controller_exit'):
+                state['reason'] = 'owned_cleanup_unverified'
+            state['status'] = 'stopped'
         record({'event': 'guard_stopped', 'status': state['status'], 'reason': state.get('reason'),
                 'cleanup': state['cleanup']})
     return state

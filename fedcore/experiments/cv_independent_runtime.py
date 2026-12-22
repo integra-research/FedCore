@@ -353,22 +353,35 @@ class IndependentEvaluator:
                 record.update(status='fatal', failure='M0 mutated')
                 self.output.append({'event': 'source_integrity_failure', **record})
                 raise PilotFatal('Candidate evaluation mutated immutable M0')
-            ended = time.perf_counter()
-            record.update(ended_at=ended, wall_seconds=ended-started,
-                completed_within_deadline=ended <= min(deadline, self.runtime.deadline, self.runtime.stage_limit))
-            if record['status'] == 'succeeded' and not record['completed_within_deadline']:
-                record['status'] = 'late'
-            self.records.append(record)
-            self.output.append({'event': 'candidate_ended', **record})
-            self.output.json('attempts.json', self.records)
-        # Journal overhead is part of the attempt, including for Random.
-        if time.perf_counter() >= min(deadline, self.runtime.deadline, self.runtime.stage_limit):
-            record['completed_within_deadline'] = False
-            if record['status'] == 'succeeded':
-                record['status'] = 'late'
-            self.output.json('attempts.json', self.records)
+            self._record_attempt(record, started, min(deadline, self.runtime.deadline, self.runtime.stage_limit))
+        if not record['completed_within_deadline']:
             return ResourceFailure('EvaluationDeadline', 'Late observations are excluded; costs remain charged')
         return outcome
+
+    def _record_attempt(self, record, started, limit):
+        def finish(ended):
+            record.update(ended_at=ended, wall_seconds=ended-started,
+                          completed_within_deadline=ended < limit)
+            if ended >= limit:
+                record['quality_accepted'] = False
+                if record['status'] == 'succeeded':
+                    record['status'] = 'late'
+
+        # A kill during the first atomic write cannot admit an unfinished result.
+        pending = {**record, 'status': 'incomplete', 'quality_accepted': False,
+                   'completed_within_deadline': False}
+        self.output.json('attempts.json', [*self.records, pending])
+        finish(time.perf_counter())
+        self.records.append(record)
+        self.output.append({'event': 'candidate_ended', **record})
+        self.output.json('attempts.json', self.records)
+        ended = time.perf_counter()
+        if record['completed_within_deadline'] and ended >= limit:
+            # One charge and one terminal event. Revoke it explicitly if the
+            # terminal append or the snapshot itself exhausted the budget.
+            finish(ended)
+            self.output.append({'event': 'candidate_deadline_exceeded', **record})
+            self.output.json('attempts.json', self.records)
 
     def random_search(self, seed, deadline):
         started = time.perf_counter()

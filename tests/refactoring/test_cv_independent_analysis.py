@@ -40,3 +40,14 @@ def test_partial_M0_never_gets_a_mean_from_only_the_successful_seeds():
     assert not partial['complete'] and partial['panel_mean_delta_ce'] is None
     assert partial['models']['M1']['mean_delta_ce'] is None
     assert partial['models']['M2']['mean_delta_ce'] == 0.
+
+
+def test_recount_rejects_broadcasting_empty_and_stale_top1(tmp_path):
+    from fedcore.experiments.cv_sparse_runtime import sha256_file
+    path = tmp_path / 'rows.npz'
+    for labels, predictions, ce in [([1, 0], [1, 1], [.2, .8]), ([[1], [0]], [1, 1], [.2, .8]), ([], [], [])]:
+        np.savez(path, row_ids=np.arange(len(labels)), labels=labels, predictions=predictions, cross_entropy=ce)
+        metrics = {'prediction_file': path.name, 'prediction_sha256': sha256_file(path),
+                   'rows': len(labels), 'correct': 1, 'top1': .7, 'cross_entropy': .5}
+        with pytest.raises(ValueError):
+            recount_predictions(tmp_path, metrics)

@@ -463,3 +463,91 @@ def test_evolution_wiring_connects_common_phase_callback_and_import_ready_event(
     phase = next(e for e in events if e['event'] == 'search_phase')
     assert phase['phase'] == 'optimizer_call' and phase['seconds'] == 1.
     assert events[-1]['event'] == 'search_engine_ended'
+
+
+@pytest.mark.parametrize('status,code,killed,late,expected', [
+    ('failed', 1, False, True, 'failed'), (None, 1, False, False, 'failed'),
+    (None, 1, False, True, 'failed'), (None, -9, True, True, 'partial'),
+    ('completed', 0, False, True, 'partial'), ('partial', 1, False, True, 'partial')])
+def test_deadline_never_masks_worker_error(tmp_path, status, code, killed, late, expected):
+    if status:
+        (tmp_path/'result.json').write_text(json.dumps({'status': status, 'reason': 'recorded'}), encoding='utf-8')
+    result = series.reconcile_worker_output(tmp_path, 'baseline', process_returncode=code,
+                                            controller_killed=killed, force_partial=late)
+    assert result['status'] == expected
+    if status == 'failed':
+        assert result['reason'] == 'recorded' and result['controller_late']
+
+
+def test_fresh_worker_rejects_different_wheel_before_creating_output(tmp_path, monkeypatch):
+    args = SimpleNamespace(series_root=tmp_path, data_root=tmp_path, output_root=tmp_path/'out',
+                           source_manifest='other.json', worker='manifest')
+    source = {'supplied': {'wheel_sha256': 'a' * 64}}
+    (tmp_path/'source_manifest.json').write_text(json.dumps(source), encoding='utf-8')
+    monkeypatch.setattr(series, 'preparation', lambda *a: {'status': 'prepared',
+                        'source': {'supplied': {'wheel_sha256': 'b' * 64}}})
+    with pytest.raises(ValueError, match='frozen series manifest'):
+        series._worker(args, 0.)
+    assert not args.output_root.exists()
+
+
+@pytest.mark.parametrize('delayed_write', ['initial_snapshot', 'terminal_append', 'final_snapshot', None])
+def test_attempt_deadline_agrees_across_summary_and_ledger(tmp_path, monkeypatch, delayed_write):
+    from fedcore.experiments import cv_independent_runtime as runtime
+    from fedcore.experiments.cv_sparse_runtime import Output
+    clock = SimpleNamespace(now=1.)
+    monkeypatch.setattr(runtime, 'time', SimpleNamespace(perf_counter=lambda: clock.now))
+    evaluator = object.__new__(runtime.IndependentEvaluator)
+    output = Output(tmp_path/'worker')
+    evaluator.records, evaluator.output = [], output
+    write, append = output.json, output.append
+    calls = []
+
+    def delayed(name, data):
+        result = write(name, data)
+        calls.append(name)
+        if delayed_write == ('initial_snapshot' if len(calls) == 1 else 'final_snapshot'):
+            clock.now = 2.
+        return result
+
+    def terminal(event):
+        append(event)
+        if delayed_write == 'terminal_append':
+            clock.now = 2.
+
+    monkeypatch.setattr(output, 'json', delayed)
+    monkeypatch.setattr(output, 'append', terminal)
+    record = {'attempt_id': 1, 'solution_id': 's', 'status': 'succeeded', 'quality_accepted': True}
+    evaluator._record_attempt(record, 0., 2.)
+    expected = 'late' if delayed_write else 'succeeded'
+    assert record['status'] == expected
+    assert series._read(output.root/'attempts.json') == [record]
+    events = [json.loads(row) for row in output.ledger.read_bytes().splitlines()]
+    assert sum(e['event'] == 'candidate_ended' for e in events) == 1
+    assert events[-1]['status'] == expected
+    (output.root/'attempts.json').unlink()
+    row, = series.reconcile_worker_output(output.root, 'search')['attempts']
+    assert row['status'] == expected
+    assert row['completed_within_deadline'] is (delayed_write is None)
+
+
+def test_torn_terminal_append_is_consistent_in_reconciliation_and_analysis(tmp_path):
+    from fedcore.experiments.cv_independent_analysis import write_analysis
+    from fedcore.experiments.cv_independent_protocol import SearchOutcome, search_jobs
+    worker = tmp_path/'workers'/'baseline'
+    worker.mkdir(parents=True)
+    ledger = worker/'ledger.jsonl'
+    ledger.write_bytes(b'{"event":"baseline_update","rows":8,"update":1}\n{"event":')
+    result = series.reconcile_worker_output(worker, 'baseline')
+    assert result['torn_last_ledger_append'] and result['confirmed_baseline_updates'] == 1
+    seal = SimpleNamespace(outcomes=[SearchOutcome(j.name, 'not_started', 0, None, False) for j in search_jobs()],
+                           roles=(), sha256='a' * 64)
+    write_analysis(tmp_path, seal, {}, {}, {}, {}, [])
+    analysis = series._read(tmp_path/'analysis.json')
+    assert analysis['counters']['baseline_updates'] == 1
+    assert analysis['torn_last_ledger_append'] == ['workers/baseline/ledger.jsonl']
+    ledger.write_bytes(b'broken\n{"event":"baseline_update","rows":8,"update":1}\n')
+    with pytest.raises(ValueError, match='Malformed durable'):
+        series.reconcile_worker_output(worker, 'baseline')
+    with pytest.raises(ValueError, match='Malformed durable'):
+        write_analysis(tmp_path, seal, {}, {}, {}, {}, [])

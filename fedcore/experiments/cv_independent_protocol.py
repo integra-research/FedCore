@@ -8,6 +8,23 @@ import json
 import math
 
 
+def parse_worker_journal(raw: bytes):
+    """Only an unterminated, damaged final append may be missing after a kill."""
+    events = []
+    lines = raw.splitlines()
+    for index, line in enumerate(lines):
+        try:
+            event = json.loads(line)
+        except (json.JSONDecodeError, UnicodeDecodeError) as error:
+            if index == len(lines) - 1 and not raw.endswith(b'\n'):
+                return events, True
+            raise ValueError('Malformed durable worker journal') from error
+        if not isinstance(event, dict) or not isinstance(event.get('event'), str):
+            raise ValueError('Malformed durable worker journal')
+        events.append(event)
+    return events, False
+
+
 def digest(value):
     return hashlib.sha256(json.dumps(value, sort_keys=True, separators=(',', ':'),
                                      allow_nan=False).encode()).hexdigest()

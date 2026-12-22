@@ -22,7 +22,7 @@ import traceback
 
 from .cv_independent_protocol import (GlobalSeal, IndependentProtocol, MODELS,
     SEARCH_SEEDS, WINDOW_SEEDS, SearchOutcome, Strategy, digest, eligible_finalists,
-    primary_aggregate, search_jobs, stage_deadline, aa_session_admitted, finalize_timing_admissions, is_digest)
+    parse_worker_journal, primary_aggregate, search_jobs, stage_deadline, aa_session_admitted, finalize_timing_admissions, is_digest)
 
 
 MODULE = 'fedcore.experiments.cv_independent_series'
@@ -191,7 +191,7 @@ def search_cost_accounting(events, *, process_started_at, process_completed_at):
         'nested_phases_are_not_additive': True}
 
 
-def reconcile_worker_output(target, kind, *, force_partial=False, process_returncode=None,
+def reconcile_worker_output(target, kind, *, force_partial=False, process_returncode=None, controller_killed=False,
                             observed_process_started_at=None, observed_process_completed_at=None):
     """Retain durable charged/SGD/evaluation prefixes even after a hard kill.
 
@@ -212,9 +212,15 @@ def reconcile_worker_output(target, kind, *, force_partial=False, process_return
                 raise ValueError('Terminal search metadata differs from its durable context')
             result[key] = context[key]
     if force_partial:
-        result.update(status='partial', complete_q32=False, controller_late=True)
-    if process_returncode is not None and process_returncode != 0 and result['status'] == 'completed':
-        result.update(status='failed', complete_q32=False, reason='nonzero_worker_exit_after_completed_result')
+        result.update(complete_q32=False, controller_late=True)
+    if result['status'] != 'failed':
+        if (process_returncode not in (0, None) and not controller_killed
+                and (not result_file.is_file() or result['status'] != 'partial')):
+            reason = ('nonzero_worker_exit_after_completed_result' if result_file.is_file()
+                      else 'nonzero_worker_exit_without_result')
+            result.update(status='failed', complete_q32=False, reason=reason)
+        elif force_partial or controller_killed:
+            result.update(status='partial', complete_q32=False)
     for filename, field in (('quality_partial.json', 'quality'), ('timing_partial.json', None)):
         path = target/filename
         if path.is_file():
@@ -256,21 +262,14 @@ def reconcile_worker_output(target, kind, *, force_partial=False, process_return
     baseline_updates = 0
     events = []
     if ledger.is_file():
-        raw = ledger.read_bytes()
-        lines = raw.splitlines()
-        for index, line in enumerate(lines):
-            try:
-                event = json.loads(line)
-            except (json.JSONDecodeError, UnicodeDecodeError):
-                if index == len(lines)-1 and not raw.endswith(b'\n'):
-                    result['torn_last_ledger_append'] = True
-                    continue
-                raise ValueError('Malformed durable worker journal')
-            event_type = event.get('event')
-            events.append(event)
+        events, torn = parse_worker_journal(ledger.read_bytes())
+        if torn:
+            result['torn_last_ledger_append'] = True
+        for event in events:
+            event_type = event['event']
             if event_type == 'candidate_charged':
                 charged[event['solution_id']] = event
-            elif event_type == 'candidate_ended':
+            elif event_type in ('candidate_ended', 'candidate_deadline_exceeded'):
                 retain_record({k: v for k, v in event.items() if k != 'event'})
             elif event_type == 'evolution_trace':
                 trace = event['trace']
@@ -383,6 +382,8 @@ def _worker(args, started):
     prepared = preparation(args.data_root, args.output_root, args.source_manifest, protocol)
     if prepared['status'] != 'prepared':
         raise ValueError('Prepared official CIFAR10 files required')
+    if prepared['source'] != _read(Path(args.series_root) / 'source_manifest.json'):
+        raise ValueError('Worker source or wheel differs from the frozen series manifest')
     output = Output(args.output_root)
     result = {'worker': args.worker, 'job_id': args.job_id, 'status': 'started', 'started_at': started}
     runtime = None
@@ -677,6 +678,7 @@ def run_series(data_root, output_root, manifest, *, started=None, absolute_deadl
                        'deadline': deadline, 'timestamp': time.perf_counter()})
         console = output._target(f'console/{relative.replace("/", "_")}.log')
         process_started_at = time.perf_counter()
+        controller_killed = False
         with console.open('wb') as stream:
             proc = subprocess.Popen(command, stdout=stream, stderr=subprocess.STDOUT)
             try:
@@ -684,11 +686,13 @@ def run_series(data_root, output_root, manifest, *, started=None, absolute_deadl
             except subprocess.TimeoutExpired:
                 # Only this child is owned; no external GPU process is touched.
                 proc.kill()
+                controller_killed = True
                 proc.wait()
                 code = proc.returncode
         process_completed_at = time.perf_counter()
         result = reconcile_worker_output(target, kind, force_partial=time.perf_counter() > min(deadline, absolute),
-            process_returncode=code, observed_process_started_at=process_started_at,
+            process_returncode=code, controller_killed=controller_killed,
+            observed_process_started_at=process_started_at,
             observed_process_completed_at=process_completed_at)
         result['process_returncode'] = code
         result['worker_relative'] = relative
