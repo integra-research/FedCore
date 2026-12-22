@@ -194,7 +194,20 @@ def test_frozen_spectrum_cannot_be_relabelled_in_equal_size_coordinates():
         tx.reserve(first, sum(value.numel() * value.element_size() for value in tensors))
         ref = tx.put(first, StatisticsSnapshot(tensors, (first.passport,), first.statistic))
     snapshot = store.read(ref, expected=first)
-    with pytest.raises(ArtifactStoreError, match="exact passport"):
-        with store._transaction() as tx:
-            tx.put(other, snapshot)
-    assert store.refs == (ref,)
+    used = store.used_bytes
+    assert snapshot.key_digest == first.digest
+    assert first.shapes == other.shapes and first.passport != other.passport
+    # Exported data carries its original key. A fresh, unbound observation must
+    # independently satisfy the coordinate passport, even at the same size.
+    for value, code, path in (
+        (snapshot, "StaleArtifact", "snapshot.key_digest"),
+        (replace(snapshot, key_digest=None), "InvalidSnapshot", "snapshot"),
+    ):
+        with pytest.raises(ArtifactStoreError) as rejected:
+            with store._transaction() as tx:
+                tx.reserve(other, used)
+                tx.put(other, value)
+        violation, = rejected.value.violations
+        assert (violation.code, violation.path) == (code, path)
+        assert store.refs == (ref,) and store.used_bytes == used
+        assert store.read(ref, expected=first).key_digest == first.digest
