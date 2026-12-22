@@ -37,11 +37,12 @@ def sha(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
-def _published_inventory():
-    return pinned_json(REPO, PUBLISHED_INVENTORY, PUBLISHED_INVENTORY_SHA256)
+def _published_inventory(path=None):
+    relative = PUBLISHED_INVENTORY if path is None else Path(path).resolve()
+    return pinned_json(REPO, relative, PUBLISHED_INVENTORY_SHA256)
 
 
-def source_witnesses(source_root, matrix_root):
+def source_witnesses(source_root, matrix_root, *, published_inventory=None):
     """Read only permitted historical files, never train/test tensor files."""
     source_root, matrix_root = Path(source_root), Path(matrix_root)
     files = {}
@@ -62,7 +63,7 @@ def source_witnesses(source_root, matrix_root):
         if path.resolve().parent != matrix_root.resolve() or sha(path) != record["source_sha256"]:
             raise RuntimeError("Historical matrix manifest/source changed")
         matrix[path.name] = sha(path)
-    inventory, _ = _published_inventory()
+    inventory, _ = _published_inventory(published_inventory)
     published = {row["path"]: row["sha256"] for row in inventory}
     for prefix, current in (("sources/", files), ("matrix-sources/", matrix)):
         for relative, digest in current.items():

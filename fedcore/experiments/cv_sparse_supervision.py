@@ -80,17 +80,42 @@ def expire_owned_worker(child, pgid, deadline_fired):
     terminate_owned_group(pgid)
 
 
-def supervise(data_root, output_root, manifest, *, continuation_parent=None, parent_inventory=None):
-    if continuation_parent is not None:
-        validate_continuation_output(continuation_parent, output_root)
+def supervise(data_root, output_root, manifest, *, continuation_parent=None, parent_inventory=None,
+              diagnostic_completion=None, completion_inventory=None, recovery_completion=None,
+              recovery_diagnostic=None, diagnostic_inventory=None, evaluation_parent=None,
+              evaluation_inventory=None):
+    for parent in (continuation_parent, diagnostic_completion, recovery_completion,
+                   recovery_diagnostic, evaluation_parent):
+        if parent is not None:
+            validate_continuation_output(parent, output_root)
+    if evaluation_parent is not None:
+        validate_continuation_output(data_root, output_root)
     if os.name != 'posix':
         raise RuntimeError('The A100 supervisor requires Linux process-group isolation')
     import psutil
     protocol = PilotProtocol()
+    evaluation = evaluation_parent is not None or evaluation_inventory is not None
+    if evaluation and (
+            evaluation_parent is None or evaluation_inventory is None
+            or any(value is not None for value in (continuation_parent, parent_inventory,
+                   diagnostic_completion, completion_inventory, recovery_completion,
+                   recovery_diagnostic, diagnostic_inventory))):
+        raise ValueError('Saved evaluation requires its parent and inventory as the only worker profile')
     if (continuation_parent is None) != (parent_inventory is None):
         raise ValueError('Continuation requires both the parent and its pinned inventory')
+    recovery = any(value is not None for value in
+                   (recovery_completion, recovery_diagnostic, diagnostic_inventory))
+    if recovery and (any(value is None for value in
+                        (recovery_completion, completion_inventory, recovery_diagnostic, diagnostic_inventory))
+                     or continuation_parent is not None or diagnostic_completion is not None):
+        raise ValueError('Recovery requires both immutable parents and inventories, as the only worker profile')
+    if not recovery and (diagnostic_completion is None) != (completion_inventory is None):
+        raise ValueError('Diagnostics require both the completed run and its pinned inventory')
     continuation = continuation_parent is not None
-    max_seconds = 1800 if continuation else protocol.max_slot_seconds
+    diagnostic = diagnostic_completion is not None
+    if continuation and diagnostic:
+        raise ValueError('Choose one named worker profile')
+    max_seconds = 1800 if continuation or diagnostic or recovery or evaluation else protocol.max_slot_seconds
     output = Path(output_root).resolve()
     source = Path(manifest).resolve()
     if output.exists() or not source.is_file():
@@ -112,6 +137,15 @@ def supervise(data_root, output_root, manifest, *, continuation_parent=None, par
     state = {'schema': 'cv-pilot-supervision-v1', 'status': 'preflight',
              'max_slot_seconds': max_seconds, 'worker_limit_seconds': limit,
              'termination_reserve_seconds': 10, 'protocol_sha256': protocol.sha256}
+    if diagnostic:
+        from .cv_sparse_diagnostic_protocol import sha256
+        state['diagnostic_protocol_sha256'] = sha256()
+    if recovery:
+        from .cv_sparse_recovery_protocol import sha256
+        state['recovery_protocol_sha256'] = sha256()
+    if evaluation:
+        from .cv_sparse_evaluation_protocol import sha256
+        state['evaluation_protocol_sha256'] = sha256()
 
     def stop_owned():
         terminate_owned_group(owned_pgid)
@@ -157,6 +191,20 @@ def supervise(data_root, output_root, manifest, *, continuation_parent=None, par
             command[2] = 'fedcore.experiments.cv_sparse_continuation'
             command.extend(['--parent-root', str(Path(continuation_parent).resolve()),
                             '--parent-inventory', str(Path(parent_inventory).resolve())])
+        if diagnostic:
+            command[2] = 'fedcore.experiments.cv_sparse_diagnostics'
+            command.extend(['--completion-root', str(Path(diagnostic_completion).resolve()),
+                            '--completion-inventory', str(Path(completion_inventory).resolve())])
+        if recovery:
+            command[2] = 'fedcore.experiments.cv_sparse_recovery'
+            command.extend(['--completion-root', str(Path(recovery_completion).resolve()),
+                            '--completion-inventory', str(Path(completion_inventory).resolve()),
+                            '--diagnostic-root', str(Path(recovery_diagnostic).resolve()),
+                            '--diagnostic-inventory', str(Path(diagnostic_inventory).resolve())])
+        if evaluation:
+            command[2] = 'fedcore.experiments.cv_sparse_evaluation'
+            command.extend(['--recovery-root', str(Path(evaluation_parent).resolve()),
+                            '--recovery-inventory', str(Path(evaluation_inventory).resolve())])
         state['worker_command'] = command
         with console_path.open('x', encoding='utf-8') as console:
             child = subprocess.Popen(command, env=environment, stdout=console, stderr=subprocess.STDOUT,
@@ -237,6 +285,13 @@ def main(argv=None):
     parser.add_argument('--source-manifest', required=True)
     parser.add_argument('--continuation-parent')
     parser.add_argument('--parent-inventory')
+    parser.add_argument('--diagnostic-completion')
+    parser.add_argument('--completion-inventory')
+    parser.add_argument('--recovery-completion')
+    parser.add_argument('--recovery-diagnostic')
+    parser.add_argument('--diagnostic-inventory')
+    parser.add_argument('--evaluation-parent')
+    parser.add_argument('--evaluation-inventory')
     parser.add_argument('--execute', action='store_true')
     args = parser.parse_args(argv)
     if not args.execute:
@@ -245,8 +300,18 @@ def main(argv=None):
         print(json.dumps({'protocol': PilotProtocol().payload(), 'protocol_sha256': PilotProtocol().sha256,
                           'status': 'dry_run', 'cuda_context_opened': False}))
         return 0
+    extra = {}
+    if any(value is not None for value in
+           (args.recovery_completion, args.recovery_diagnostic, args.diagnostic_inventory)):
+        extra = {'recovery_completion': args.recovery_completion,
+                 'recovery_diagnostic': args.recovery_diagnostic,
+                 'diagnostic_inventory': args.diagnostic_inventory}
+    if args.evaluation_parent is not None or args.evaluation_inventory is not None:
+        extra.update(evaluation_parent=args.evaluation_parent, evaluation_inventory=args.evaluation_inventory)
     return supervise(args.data_root, args.output_root, args.source_manifest,
-                     continuation_parent=args.continuation_parent, parent_inventory=args.parent_inventory)
+                     continuation_parent=args.continuation_parent, parent_inventory=args.parent_inventory,
+                     diagnostic_completion=args.diagnostic_completion, completion_inventory=args.completion_inventory,
+                     **extra)
 
 
 if __name__ == '__main__':
