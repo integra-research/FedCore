@@ -490,6 +490,13 @@ def run_guard(plan, *, require_terminal_handoff=False):
                     state, tree, deadline, query_device_gpu_rows, gpu_released=True)
                 reason = "worker_exited"
                 break
+            if not require_terminal_handoff and state.admitted and rows == ():
+                # The captured child can exit during the NVML query. An empty
+                # sample alone never proves that the worker has finished.
+                returncode = worker.poll()
+                if returncode is not None:
+                    result, reason = returncode, "worker_exited"
+                    break
             state = observe_gpu(rows, state, ready=ready)
             if not state.admitted and time.monotonic() >= ready_deadline:
                 raise TimeoutError("CUDA-ready/raw-row handshake did not complete")

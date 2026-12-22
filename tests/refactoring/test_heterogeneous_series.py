@@ -138,6 +138,33 @@ def config():
     return SeriesConfig(gpu_seconds=100000, search_seconds=1000)
 
 
+@pytest.mark.parametrize("multiplier,ratio", [(11, .5), (9, .5), (10, 1.), (10, .25)])
+def test_series_enforces_sealed_proposal_and_storage_limits(multiplier, ratio):
+    cfg = config()
+    with pytest.raises(ValueError, match="sealed"):
+        replace(cfg, protocol=replace(cfg.protocol, proposal_multiplier=multiplier), storage_ratio=ratio)
+
+
+@pytest.mark.parametrize("phase", ["pre", "post"])
+@pytest.mark.parametrize("source", ["cuda_events", "synchronized_cuda_wall", "cpu", None])
+def test_native_boundary_requires_a_synchronized_gpu_clock(phase, source):
+    cfg = replace(config(), latency_protocol_id="sealed-pilot", latency_aa_pairs_per_session=1,
+                  latency_pairs_per_session=1)
+    evidence = dict(hardware_timing=True, backend="tensorrt", device_uuid=cfg.backend_spec.device_uuid,
+        batch_size=1, window=0, protocol_id=cfg.latency_protocol_id, phase=phase, aa_passed=True,
+        units="ms", raw_pairs=[dict(baseline_ms=1., candidate_ms=1.)])
+    if source is not None:
+        evidence["timing_source"] = source
+    if source in ("cpu", None):
+        with pytest.raises(SeriesError, match="A/A"):
+            _validate_boundary(evidence, True, cfg, 1, 0, phase)
+        with pytest.raises(SeriesError, match="A/A"):
+            _validate_timing(evidence, True, cfg, 1, 0)
+    else:
+        _validate_boundary(evidence, True, cfg, 1, 0, phase)
+        _validate_timing(evidence, True, cfg, 1, 0)
+
+
 def test_full_panel_counts_three_baselines_fifteen_fresh_controls_and_twentyseven_evo_jobs(tmp_path):
     fake = Effects()
     receipt = run_series(Data(), tmp_path / "panel", config=config(), started_at=100., effects=fake.effects(), clock=lambda: 100.)

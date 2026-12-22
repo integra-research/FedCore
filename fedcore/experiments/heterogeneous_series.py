@@ -70,7 +70,7 @@ class SeriesConfig:
                 or self.gpu_seconds <= self.cleanup_seconds or type(self.protocol) is not ExperimentProtocol
                 or type(self.backend_spec) is not BackendSpec or self.device not in ("cuda", "cuda:0")
                 or type(self.max_peak_bytes) is not int or not 0 < self.max_peak_bytes <= 12 * 1024**3
-                or type(self.storage_ratio) not in (int, float) or not 0 < self.storage_ratio <= 1):
+                or type(self.storage_ratio) not in (int, float)):
             raise ValueError("Explicit finite whole-panel/search budgets and one CUDA device are required")
         if self.latency_protocol_id is not None and (type(self.latency_protocol_id) is not str or not self.latency_protocol_id.strip()):
             raise ValueError("A supplied hardware protocol identity must be explicit and nonempty")
@@ -80,7 +80,8 @@ class SeriesConfig:
         p = self.protocol
         if (len(p.model_seeds), len(p.search_seeds), p.fit_rows, p.calibration_rows, p.search_rows,
                 p.report_rows, p.batch_size, p.epochs, p.attempts, p.population, p.recovery_updates,
-                p.controls_per_model) != (3, 3, 40000, 2000, 4000, 4000, 128, 80, 64, 8, 200, 5):
+                p.controls_per_model, p.proposal_multiplier, self.storage_ratio) != (
+                3, 3, 40000, 2000, 4000, 4000, 128, 80, 64, 8, 200, 5, 10, .5):
             raise ValueError("This orchestrator implements the sealed 3-M0/27-search/15-control panel")
 
 
@@ -713,28 +714,30 @@ def run_series(data, output_root, *, config, started_at, effects=None, hardware_
     return receipt
 
 
-def _validate_timing(measurement, native, config, batch_size, window):
-    if type(measurement) is not dict or not measurement:
-        raise SeriesError("Hardware latency callback must return explicit inspectable evidence")
-    if native and (measurement.get("hardware_timing") is not True or measurement.get("backend") != "tensorrt"
+def _validate_native_timing(measurement, config, batch_size, window):
+    if (measurement.get("hardware_timing") is not True or measurement.get("backend") != "tensorrt"
             or measurement.get("device_uuid") != config.backend_spec.device_uuid
             or measurement.get("batch_size") != batch_size or measurement.get("window") != window
             or measurement.get("protocol_id") != config.latency_protocol_id
             or measurement.get("timing_source") not in ("cuda_events", "synchronized_cuda_wall")):
-        raise SeriesError("Missing explicit synchronized GPU/A-A timing evidence; CPU latency is forbidden")
+        raise SeriesError("Hardware timing and A/A require synchronized GPU evidence for this protocol and device")
+
+
+def _validate_timing(measurement, native, config, batch_size, window):
+    if type(measurement) is not dict or not measurement:
+        raise SeriesError("Hardware latency callback must return explicit inspectable evidence")
     if native:
+        _validate_native_timing(measurement, config, batch_size, window)
         _validate_raw_pairs(measurement, config.latency_pairs_per_session)
 
 
 def _validate_boundary(evidence, native, config, batch_size, window, phase):
     if type(evidence) is not dict or type(evidence.get("aa_passed")) is not bool:
         raise SeriesError("Explicit pre/post A/A outcome is required")
-    if native and (evidence.get("hardware_timing") is not True or evidence.get("backend") != "tensorrt"
-            or evidence.get("device_uuid") != config.backend_spec.device_uuid
-            or evidence.get("batch_size") != batch_size or evidence.get("window") != window
-            or evidence.get("phase") != phase or evidence.get("protocol_id") != config.latency_protocol_id):
-        raise SeriesError("Missing exact hardware/UUID/phase/window/batch and raw A/A boundary evidence")
     if native:
+        _validate_native_timing(evidence, config, batch_size, window)
+        if evidence.get("phase") != phase:
+            raise SeriesError("A/A boundary phase does not match the timing window")
         _validate_raw_pairs(evidence, config.latency_aa_pairs_per_session)
 
 

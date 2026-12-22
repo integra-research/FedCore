@@ -213,8 +213,12 @@ def conv_epilogue(accumulator, parameters, input_q, *, rounded_bias=False):
     value = accumulator
     if rounded_bias:
         bias_codes, _ = _bias_codes(parameters, input_q)
+        # A caller may supply accumulators outside the convolution's proven
+        # range. Bound the actual channel extrema without negating INT64_MIN.
         proof = accumulator_proof(parameters.weights.shape[1], input_q.zero_point, parameters.weight_zero_point)
-        if max(proof["per_channel_abs_bound"]) + int(np.abs(bias_codes).max()) >= np.iinfo(np.int64).max:
+        bounds = np.asarray(proof["per_channel_abs_bound"], dtype=np.int64)
+        if (np.any(value.min(axis=(0, 2, 3)) < -bounds) or np.any(value.max(axis=(0, 2, 3)) > bounds)
+                or proof["max_abs_bound"] + int(np.abs(bias_codes).max()) > np.iinfo(np.int64).max):
             raise ValueError("Bias-added accumulator lacks an int64 overflow proof")
         value = np.add(value, bias_codes[None, :, None, None], dtype=np.int64)
     value = np.multiply(value.astype(np.float64), np.float64(input_q.scale), dtype=np.float64)

@@ -346,3 +346,36 @@ def test_guard_live_worker_keeps_identity_nvml_and_admission_checks_without_wait
     assert receipt["correlation"] == dict(host_pid=999999, admitted=True)
     assert reads == [77, 77] and queries == [GPU, GPU] and cleanup == [True]
     assert json.loads((tmp_path / "worker-go.json").read_text(encoding="utf-8"))["assumed_host_pid"] == 999999
+
+
+@pytest.mark.parametrize("exit_code,terminal,rows", [
+    (0, False, ()), (1, False, ()), (None, False, ()), (0, True, ()),
+    (0, False, ("999999, 10", "888888, 10")),
+])
+def test_guard_checks_captured_exit_when_gpu_row_disappears(tmp_path, monkeypatch, exit_code, terminal, rows):
+    from fedcore.experiments import heterogeneous_host
+
+    worker = SimpleNamespace(pid=77, returncode=None)
+    worker.poll = lambda: worker.returncode
+    p, _, queries, cleanup = _guard_teardown_harness(tmp_path, monkeypatch, worker)
+    query = heterogeneous_host.query_device_gpu_rows
+
+    def release_during_query(gpu):
+        if len(queries) < 2:
+            return query(gpu)
+        assert (tmp_path / "worker-go.json").is_file()
+        worker.returncode = exit_code
+        return rows
+
+    monkeypatch.setattr(heterogeneous_host, "query_device_gpu_rows", release_during_query)
+    monkeypatch.setattr(container.time, "sleep", lambda seconds: None)
+    result = container.run_guard(p, require_terminal_handoff=terminal)
+    assert result == (0 if exit_code == 0 and not terminal and not rows else 1)
+    receipt = json.loads((tmp_path / "guard.json").read_text(encoding="utf-8"))
+    assert cleanup == [True] and receipt["correlation"]["admitted"]
+    if rows:
+        assert "at most one" in receipt["reason"]
+    elif exit_code is not None and not terminal:
+        assert receipt["reason"] == "worker_exited" and receipt["returncode"] == exit_code
+    else:
+        assert "disappeared" in receipt["reason"]

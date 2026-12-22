@@ -128,6 +128,27 @@ def test_integer_bias_rounding_ties_bound_and_integer_before_scale_addition():
         oracle.bias_rounding_proof(conv(np.zeros((1, 1, 3, 3), np.int8), scale=1e-20, bias=1.), q)
 
 
+@pytest.mark.parametrize("accumulator,bias", [(2**63 - 1, 1.), (-2**63, -1.)])
+def test_rounded_bias_rejects_int64_overflow_in_supplied_accumulator(accumulator, bias):
+    parameters = conv(np.zeros((1, 1, 3, 3), np.int8), scale=1., bias=bias)
+    q = oracle.Quantization(np.float32(1.), np.int8(0))
+    values = np.array([0, accumulator], dtype=np.int64).reshape(1, 1, 1, 2)
+    with pytest.raises(ValueError, match="int64"):
+        oracle.conv_epilogue(values, parameters, q, rounded_bias=True)
+
+
+def test_rounded_bias_checks_each_channel_including_the_exact_proof_boundary():
+    parameters = oracle.ConvParameters(np.zeros((2, 1, 3, 3), np.int8), np.ones(2, np.float32),
+        np.array([0, -128], np.int8), np.array([1., -1.], np.float32))
+    q = oracle.Quantization(np.float32(1.), np.int8(0))
+    values = np.array([9 * 128 * 128, -9 * 128 * 255], dtype=np.int64).reshape(1, 2, 1, 1)
+    result = oracle.conv_epilogue(values, parameters, q, rounded_bias=True)
+    assert result.reshape(-1).tolist() == [9 * 128 * 128 + 1., -9 * 128 * 255 - 1.]
+    values[0, 0] += 1
+    with pytest.raises(ValueError, match="int64"):
+        oracle.conv_epilogue(values, parameters, q, rounded_bias=True)
+
+
 def parameters():
     s1, s2 = np.float32(.0240773279), np.float32(.0168288182)
     first = conv(np.zeros((1, 1, 3, 3), np.int8), scale=.125, bias=np.float32((s1 + s2) / 4))
