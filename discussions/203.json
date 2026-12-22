@@ -1,0 +1,176 @@
+{
+  "schemaVersion": 1,
+  "repository": "v1docq/FedCore",
+  "capturedAt": "2026-12-22T13:28:29Z",
+  "pullRequest": {
+    "id": "PR_kwDOLUl0f88AAAABWBIMdQ",
+    "databaseId": 5772545141,
+    "fullDatabaseId": "5772545141",
+    "number": 203,
+    "title": "Исполнитель и проверка первого пакета раннего отказа",
+    "url": "https://github.com/v1docq/FedCore/pull/203",
+    "permalink": "https://github.com/v1docq/FedCore/pull/203",
+    "body": "Исполнитель и проверка первого пакета раннего отказа. Изменения перенесены из зафиксированной ревизии. Объём по локальному Git составляет 2 712 строк в 15 файлах.\n\nЦелевая ветка содержит предыдущие изменения серии. [PR №202](https://github.com/v1docq/FedCore/pull/202)\n\nВ числе файлов «compression_search_package.py», «test_compression_search_analysis.py». Подробности применения и проверок закреплены в исходном этапе.\n\nЭто часть 2 из 3 этапа. Часть входов и прикладных проверок может появляться в соседних черновиках этапа.\n\n[Задача №99](https://github.com/v1docq/FedCore/issues/99)\n\n[Исходный PR №140](https://github.com/v1docq/FedCore/pull/140) · [Коммиты этапа 01cda88..1ca5681](https://github.com/v1docq/FedCore/compare/01cda88...1ca5681) · [Ревью, архив и история решений](https://github.com/v1docq/FedCore/pull/178)",
+    "author": {
+      "__typename": "User",
+      "login": "v1docq",
+      "url": "https://github.com/v1docq",
+      "id": "MDQ6VXNlcjQ4ODY3Njgw"
+    },
+    "authorAssociation": "OWNER",
+    "createdAt": "2026-12-11T09:49:25Z",
+    "updatedAt": "2026-12-21T11:45:35Z",
+    "publishedAt": "2026-12-11T09:49:25Z",
+    "lastEditedAt": null,
+    "closedAt": null,
+    "mergedAt": null,
+    "state": "OPEN",
+    "isDraft": false,
+    "reviewDecision": null,
+    "isCrossRepository": false,
+    "baseRefName": "split/140-plus/early-admission-01",
+    "baseRefOid": "6bba07c7e511bdd207762c646069d44c7ed3b5da",
+    "baseRepository": {
+      "nameWithOwner": "v1docq/FedCore",
+      "url": "https://github.com/v1docq/FedCore",
+      "visibility": "PUBLIC"
+    },
+    "headRefName": "split/140-plus/early-admission-02",
+    "headRefOid": "115d9a1ecd6d538b09d18021e770edd0e9cd3e1c",
+    "headRepository": {
+      "nameWithOwner": "v1docq/FedCore",
+      "url": "https://github.com/v1docq/FedCore",
+      "visibility": "PUBLIC"
+    },
+    "labels": [],
+    "assignees": []
+  },
+  "comments": [
+    {
+      "id": "IC_kwDOLUl0f88AAAAB14dTBw",
+      "databaseId": 7910937351,
+      "fullDatabaseId": "7910937351",
+      "author": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "authorAssociation": "OWNER",
+      "body": "Исправления по результатам ревью\n\nДо открытия тестовых данных фиксируются неизменные байты отбора и единственный SHA-256 для всех трёх заданий. Повторное использование сверяет общий код исполнения, полный каталог и историю источника. При расхождении трёх независимых решений о допустимости выполнение прекращается. Перед запуском исполнитель проверяет наличие всех исторических паспортов. Синтетические проверки происхождения данных теперь используют собственный закреплённый хеш и сохраняют проверку внутренних инвариантов. Ленивый импорт публичного API экспериментов перенесён сюда из №205. Новый тест запускает исполнитель в свежем процессе и проверяет отсутствие численного окружения при входе в родительский модуль. [compression_search_package.py](https://github.com/v1docq/FedCore/blob/115d9a1ecd6d538b09d18021e770edd0e9cd3e1c/fedcore/experiments/compression_search_package.py) · [test_compression_search_package_independent.py](https://github.com/v1docq/FedCore/blob/115d9a1ecd6d538b09d18021e770edd0e9cd3e1c/tests/refactoring/test_compression_search_package_independent.py) · [__init__.py](https://github.com/v1docq/FedCore/blob/115d9a1ecd6d538b09d18021e770edd0e9cd3e1c/fedcore/experiments/__init__.py) · [test_compression_search_resume.py](https://github.com/v1docq/FedCore/blob/115d9a1ecd6d538b09d18021e770edd0e9cd3e1c/tests/refactoring/test_compression_search_resume.py)\n\nБаза — `6bba07c`, проверенный коммит — `115d9a1ecd6d538b09d18021e770edd0e9cd3e1c`. Число изменённых строк — 2 909 при лимите 3 000. История ветки сохранена. `git diff --check` прошёл. [Изменения](https://github.com/v1docq/FedCore/compare/7f898e0cf7aa4950111b72c2c270b225899a04a5...115d9a1ecd6d538b09d18021e770edd0e9cd3e1c).\n\nЧисло пройденных локальных CPU-тестов — 263. Прошли все пять заданий полного CI. Проверены Python 3.10 и 3.11 на Linux и Windows, сборка и установка пакетов, экспорт и сервисные зависимости. Предыдущий запуск заменён после переноса общей ленивой инициализации в №203. [Полный CI](https://github.com/v1docq/FedCore/actions/runs/50790757417).\n\n[Сводка по очереди №202–207](https://github.com/v1docq/FedCore/pull/202#issuecomment-7910934531).\n\n[Исходная задача №99](https://github.com/v1docq/FedCore/issues/99).",
+      "createdAt": "2026-12-21T11:45:02Z",
+      "updatedAt": "2026-12-21T11:45:02Z",
+      "publishedAt": "2026-12-21T11:45:02Z",
+      "lastEditedAt": null,
+      "url": "https://github.com/v1docq/FedCore/pull/203#issuecomment-7910937351",
+      "isMinimized": false,
+      "minimizedReason": null
+    }
+  ],
+  "reviews": [],
+  "reviewThreads": [],
+  "timeline": [
+    {
+      "__typename": "CrossReferencedEvent",
+      "id": "CRE_kwDOLUl0f88AAAAG0n_Gdw",
+      "actor": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "createdAt": "2026-12-11T09:51:01Z",
+      "isCrossRepository": false,
+      "url": "https://github.com/v1docq/FedCore/pull/203#ref-pullrequest-5778500086",
+      "referencedAt": "2026-12-11T09:51:00Z",
+      "willCloseTarget": false,
+      "source": {
+        "__typename": "PullRequest",
+        "number": 140,
+        "url": "https://github.com/v1docq/FedCore/pull/140"
+      }
+    },
+    {
+      "__typename": "CrossReferencedEvent",
+      "id": "CRE_kwDOLUl0f88AAAAHLGO5Lw",
+      "actor": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "createdAt": "2026-12-16T10:46:54Z",
+      "isCrossRepository": false,
+      "url": "https://github.com/v1docq/FedCore/pull/203#ref-pullrequest-6941731159",
+      "referencedAt": "2026-12-16T10:46:53Z",
+      "willCloseTarget": false,
+      "source": {
+        "__typename": "PullRequest",
+        "number": 178,
+        "url": "https://github.com/v1docq/FedCore/pull/178"
+      }
+    },
+    {
+      "__typename": "CrossReferencedEvent",
+      "id": "CRE_kwDOLUl0f88AAAAHhTeuZQ",
+      "actor": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "createdAt": "2026-12-21T11:44:55Z",
+      "isCrossRepository": false,
+      "url": "https://github.com/v1docq/FedCore/pull/203#ref-pullrequest-6941749020",
+      "referencedAt": "2026-12-21T11:44:54Z",
+      "willCloseTarget": false,
+      "source": {
+        "__typename": "PullRequest",
+        "number": 202,
+        "url": "https://github.com/v1docq/FedCore/pull/202"
+      }
+    },
+    {
+      "__typename": "IssueComment",
+      "id": "IC_kwDOLUl0f88AAAAB14dTBw",
+      "url": "https://github.com/v1docq/FedCore/pull/203#issuecomment-7910937351",
+      "createdAt": "2026-12-21T11:45:02Z"
+    },
+    {
+      "__typename": "ReadyForReviewEvent",
+      "id": "RFRE_lADOLUl0f88AAAABncKxIs8AAAAJVs0R5A",
+      "actor": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "createdAt": "2026-12-21T11:45:16Z",
+      "url": "https://github.com/v1docq/FedCore/pull/203#event-40110985700"
+    },
+    {
+      "__typename": "ReviewRequestedEvent",
+      "id": "RRE_lADOLUl0f88AAAABncKxIs8AAAAJVs2EHw",
+      "actor": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "createdAt": "2026-12-21T11:45:35Z",
+      "requestedReviewer": {
+        "__typename": "User",
+        "id": "U_kgDOBjFGTw",
+        "login": "leostre",
+        "url": "https://github.com/leostre"
+      }
+    }
+  ],
+  "counts": {
+    "comments": 1,
+    "reviews": 0,
+    "reviewThreads": 0,
+    "timeline": 6,
+    "reviewComments": 0
+  }
+}

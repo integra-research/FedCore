@@ -1,0 +1,208 @@
+{
+  "schemaVersion": 1,
+  "repository": "v1docq/FedCore",
+  "capturedAt": "2026-12-22T13:28:24Z",
+  "pullRequest": {
+    "id": "PR_kwDOLUl0f88AAAABWBHw4g",
+    "databaseId": 5772538082,
+    "fullDatabaseId": "5772538082",
+    "number": 186,
+    "title": "Численные профили ARS, Dobi-SVD и RankDyna",
+    "url": "https://github.com/v1docq/FedCore/pull/186",
+    "permalink": "https://github.com/v1docq/FedCore/pull/186",
+    "body": "Численные профили ARS, Dobi-SVD и RankDyna. Изменения перенесены из зафиксированной ревизии. Исходный перенос занимал 2 706 изменённых строк в 12 файлах. Текущий вклад относительно №185 составляет 2 997 изменённых строк в 13 файлах.\n\nЦелевая ветка содержит предыдущие изменения серии. [split/140-plus/svd-projections-02](https://github.com/v1docq/FedCore/tree/split/140-plus/svd-projections-02)\n\nВ числе файлов «ars_specs.py», «dobi_specs.py». Подробности применения и проверок закреплены в исходном этапе.\n\nЭто часть 1 из 2 этапа. Часть входов и прикладных проверок может появляться в соседних черновиках этапа.\n\n[Задача №134](https://github.com/v1docq/FedCore/issues/134) · [Задача №135](https://github.com/v1docq/FedCore/issues/135) · [Задача №136](https://github.com/v1docq/FedCore/issues/136)\n\n[Исходный PR №140](https://github.com/v1docq/FedCore/pull/140) · [Коммиты этапа 2cde971..e8f39d7](https://github.com/v1docq/FedCore/compare/2cde971...e8f39d7) · [Ревью, архив и история решений](https://github.com/v1docq/FedCore/pull/178)",
+    "author": {
+      "__typename": "User",
+      "login": "v1docq",
+      "url": "https://github.com/v1docq",
+      "id": "MDQ6VXNlcjQ4ODY3Njgw"
+    },
+    "authorAssociation": "OWNER",
+    "createdAt": "2026-12-11T09:48:54Z",
+    "updatedAt": "2026-12-17T10:26:51Z",
+    "publishedAt": "2026-12-11T09:48:54Z",
+    "lastEditedAt": "2026-12-17T10:24:51Z",
+    "closedAt": null,
+    "mergedAt": null,
+    "state": "OPEN",
+    "isDraft": false,
+    "reviewDecision": null,
+    "isCrossRepository": false,
+    "baseRefName": "split/140-plus/svd-projections-02",
+    "baseRefOid": "5e61335261cfb510d28f9090fedb4593643e6109",
+    "baseRepository": {
+      "nameWithOwner": "v1docq/FedCore",
+      "url": "https://github.com/v1docq/FedCore",
+      "visibility": "PUBLIC"
+    },
+    "headRefName": "split/140-plus/svd-training-01",
+    "headRefOid": "9cb781d1af194c75648d087e8e4408abb686ec1d",
+    "headRepository": {
+      "nameWithOwner": "v1docq/FedCore",
+      "url": "https://github.com/v1docq/FedCore",
+      "visibility": "PUBLIC"
+    },
+    "labels": [],
+    "assignees": []
+  },
+  "comments": [
+    {
+      "id": "IC_kwDOLUl0f88AAAAByyhXeA",
+      "databaseId": 7703385976,
+      "fullDatabaseId": "7703385976",
+      "author": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "authorAssociation": "OWNER",
+      "body": "**Самостоятельность обучаемых профилей · `37afe86`**\n\n`learned_execution.py` перенесён к первому публичному вызову ARS, Dobi-SVD и RankDyna. Ветка обновлена от наблюдаемой вершины №185. На этой версии прошли 119 CPU-проверок профилей. Вклад составляет 2 941 строку. Интеграционные проверки выполняются также в №187.",
+      "createdAt": "2026-12-14T15:02:41Z",
+      "updatedAt": "2026-12-14T15:02:41Z",
+      "publishedAt": "2026-12-14T15:02:41Z",
+      "lastEditedAt": null,
+      "url": "https://github.com/v1docq/FedCore/pull/186#issuecomment-7703385976",
+      "isMinimized": false,
+      "minimizedReason": null
+    },
+    {
+      "id": "IC_kwDOLUl0f88AAAABzLWK1w",
+      "databaseId": 7729416919,
+      "fullDatabaseId": "7729416919",
+      "author": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "authorAssociation": "OWNER",
+      "body": "Ветка наследует актуальный №185. Проверена граница публичного вызова обучаемых профилей. ARS учитывает фактические обратный проход и шаг оптимизатора. RankDyna использует одинаковые входы для сравнения и сохраняет состояние генератора CPU при экспорте. Для Dobi-SVD слишком большое целочисленное значение отклоняется предметной ошибкой.\n\nНа CPU 124 теста прошли. Объём относительно базы — 2 997 строк. [Проверенная ревизия `e02e8dc`](https://github.com/v1docq/FedCore/commit/e02e8dc90449110bdee4d04369a6a5aa71d578f4).",
+      "createdAt": "2026-12-15T09:03:06Z",
+      "updatedAt": "2026-12-15T09:03:06Z",
+      "publishedAt": "2026-12-15T09:03:06Z",
+      "lastEditedAt": null,
+      "url": "https://github.com/v1docq/FedCore/pull/186#issuecomment-7729416919",
+      "isMinimized": false,
+      "minimizedReason": null
+    },
+    {
+      "id": "IC_kwDOLUl0f88AAAAB0RcZug",
+      "databaseId": 7802919354,
+      "fullDatabaseId": "7802919354",
+      "author": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "authorAssociation": "OWNER",
+      "body": "## Наследование №185 и проверки\n\nКоммит [`9cb781d`](https://github.com/v1docq/FedCore/commit/9cb781d1af194c75648d087e8e4408abb686ec1d) включает предыдущую вершину №186 `a8df84e` и актуальный №185 `5e61335`. Собственный diff №186 совпадает с прежним побайтово. Объём относительно новой базы составляет 2 997 строк в 13 файлах, из них 2 996 добавлены и одна удалена. Три файла с исправлениями CTR совпадают с №185. [Сравнение с актуальной базой](https://github.com/v1docq/FedCore/compare/5e61335261cfb510d28f9090fedb4593643e6109...9cb781d1af194c75648d087e8e4408abb686ec1d)\n\nПрошли 240 целевых CPU-проверок, включая ранний отказ CTR при неверном ранге и повторном сжатии, сохранение порядка полей при восстановлении, ARS, Dobi-SVD и RankDyna. Отдельно проверены `plan_method` и `transform_method` для трёх обучаемых профилей с реальными шагами Adam на малых тестовых входах. Восстановление `ZeroLinear` без переданного шаблона входит в следующий PR. [Исправления CTR в №185](https://github.com/v1docq/FedCore/pull/185#issuecomment-7802556589) · [Интеграция в №187](https://github.com/v1docq/FedCore/pull/187)\n\nПолный CI прошёл на `9cb781d`. Успешны все пять заданий, включая Linux и Windows с Python 3.10 и 3.11, сборку и установку пакета, тесты экспорта и сервиса. [GitHub Actions](https://github.com/v1docq/FedCore/actions/runs/50029694946)",
+      "createdAt": "2026-12-17T10:26:38Z",
+      "updatedAt": "2026-12-17T10:26:38Z",
+      "publishedAt": "2026-12-17T10:26:38Z",
+      "lastEditedAt": null,
+      "url": "https://github.com/v1docq/FedCore/pull/186#issuecomment-7802919354",
+      "isMinimized": false,
+      "minimizedReason": null
+    }
+  ],
+  "reviews": [],
+  "reviewThreads": [],
+  "timeline": [
+    {
+      "__typename": "CrossReferencedEvent",
+      "id": "CRE_kwDOLUl0f88AAAAG0nl3kw",
+      "actor": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "createdAt": "2026-12-11T09:48:57Z",
+      "isCrossRepository": false,
+      "url": "https://github.com/v1docq/FedCore/pull/186#ref-pullrequest-6941741699",
+      "referencedAt": "2026-12-11T09:48:56Z",
+      "willCloseTarget": false,
+      "source": {
+        "__typename": "PullRequest",
+        "number": 187,
+        "url": "https://github.com/v1docq/FedCore/pull/187"
+      }
+    },
+    {
+      "__typename": "CrossReferencedEvent",
+      "id": "CRE_kwDOLUl0f88AAAAG0n_GZg",
+      "actor": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "createdAt": "2026-12-11T09:51:01Z",
+      "isCrossRepository": false,
+      "url": "https://github.com/v1docq/FedCore/pull/186#ref-pullrequest-5778500086",
+      "referencedAt": "2026-12-11T09:51:00Z",
+      "willCloseTarget": false,
+      "source": {
+        "__typename": "PullRequest",
+        "number": 140,
+        "url": "https://github.com/v1docq/FedCore/pull/140"
+      }
+    },
+    {
+      "__typename": "IssueComment",
+      "id": "IC_kwDOLUl0f88AAAAByyhXeA",
+      "url": "https://github.com/v1docq/FedCore/pull/186#issuecomment-7703385976",
+      "createdAt": "2026-12-14T15:02:41Z"
+    },
+    {
+      "__typename": "IssueComment",
+      "id": "IC_kwDOLUl0f88AAAABzLWK1w",
+      "url": "https://github.com/v1docq/FedCore/pull/186#issuecomment-7729416919",
+      "createdAt": "2026-12-15T09:03:06Z"
+    },
+    {
+      "__typename": "IssueComment",
+      "id": "IC_kwDOLUl0f88AAAAB0RcZug",
+      "url": "https://github.com/v1docq/FedCore/pull/186#issuecomment-7802919354",
+      "createdAt": "2026-12-17T10:26:38Z"
+    },
+    {
+      "__typename": "ReadyForReviewEvent",
+      "id": "RFRE_lADOLUl0f88AAAABncKQjM8AAAAJPnM1MA",
+      "actor": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "createdAt": "2026-12-17T10:26:45Z",
+      "url": "https://github.com/v1docq/FedCore/pull/186#event-39702443312"
+    },
+    {
+      "__typename": "ReviewRequestedEvent",
+      "id": "RRE_lADOLUl0f88AAAABncKQjM8AAAAJPnNhOw",
+      "actor": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "createdAt": "2026-12-17T10:26:52Z",
+      "requestedReviewer": {
+        "__typename": "User",
+        "id": "U_kgDOBjFGTw",
+        "login": "leostre",
+        "url": "https://github.com/leostre"
+      }
+    }
+  ],
+  "counts": {
+    "comments": 3,
+    "reviews": 0,
+    "reviewThreads": 0,
+    "timeline": 7,
+    "reviewComments": 0
+  }
+}

@@ -1,0 +1,182 @@
+{
+  "schemaVersion": 1,
+  "repository": "v1docq/FedCore",
+  "capturedAt": "2026-12-22T13:28:25Z",
+  "pullRequest": {
+    "id": "PR_kwDOLUl0f88AAAABWBH5HQ",
+    "databaseId": 5772540189,
+    "fullDatabaseId": "5772540189",
+    "number": 191,
+    "title": "Смешанная точность и преобразование Dobi-SVD",
+    "url": "https://github.com/v1docq/FedCore/pull/191",
+    "permalink": "https://github.com/v1docq/FedCore/pull/191",
+    "body": "Смешанная точность и преобразование Dobi-SVD. Изменения перенесены из зафиксированной ревизии. Объём по локальному Git составляет 1 636 строк в 18 файлах.\n\nЦелевая ветка содержит предыдущие изменения серии. [PR №190](https://github.com/v1docq/FedCore/pull/190)\n\nВ числе файлов «dobi_remapping.py», «dobi_remapping_export.py». Подробности применения и проверок закреплены в исходном этапе.\n\n[Задача №135](https://github.com/v1docq/FedCore/issues/135)\n\n[Исходный PR №140](https://github.com/v1docq/FedCore/pull/140) · [Коммиты этапа fd18b67..844114f](https://github.com/v1docq/FedCore/compare/fd18b67...844114f) · [Ревью, архив и история решений](https://github.com/v1docq/FedCore/pull/178)",
+    "author": {
+      "__typename": "User",
+      "login": "v1docq",
+      "url": "https://github.com/v1docq",
+      "id": "MDQ6VXNlcjQ4ODY3Njgw"
+    },
+    "authorAssociation": "OWNER",
+    "createdAt": "2026-12-11T09:49:03Z",
+    "updatedAt": "2026-12-17T11:34:10Z",
+    "publishedAt": "2026-12-11T09:49:03Z",
+    "lastEditedAt": null,
+    "closedAt": null,
+    "mergedAt": null,
+    "state": "OPEN",
+    "isDraft": false,
+    "reviewDecision": null,
+    "isCrossRepository": false,
+    "baseRefName": "split/140-plus/svd-architectures-03",
+    "baseRefOid": "36c7fa9f167d9af42c86f9fe2268b8463c9a579b",
+    "baseRepository": {
+      "nameWithOwner": "v1docq/FedCore",
+      "url": "https://github.com/v1docq/FedCore",
+      "visibility": "PUBLIC"
+    },
+    "headRefName": "split/140-plus/dobi-remapping",
+    "headRefOid": "047c98ca3669d24634240d84f672f569531d1589",
+    "headRepository": {
+      "nameWithOwner": "v1docq/FedCore",
+      "url": "https://github.com/v1docq/FedCore",
+      "visibility": "PUBLIC"
+    },
+    "labels": [],
+    "assignees": []
+  },
+  "comments": [
+    {
+      "id": "IC_kwDOLUl0f88AAAABzLWReQ",
+      "databaseId": 7729418617,
+      "fullDatabaseId": "7729418617",
+      "author": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "authorAssociation": "OWNER",
+      "body": "Ветка наследует актуальный №190. Экспорт Dobi-SVD использует независимые копии входа. Для `RemappedLinear` добавлена проверка хранилищ, размеров и лишних ключей до выделения слоя или изменения его состояния. Интеграционный набор повторно проверил контракты P3, P5 и совместимость обычных контрольных точек.\n\nНа CPU 483 теста прошли, один тест CUDA пропущен. Объём относительно базы — 1 763 строк. [Проверенная ревизия `fd77d4c`](https://github.com/v1docq/FedCore/commit/fd77d4c4ce8bda7a74ca57988485f2c6518638b7).",
+      "createdAt": "2026-12-15T09:03:10Z",
+      "updatedAt": "2026-12-15T09:03:10Z",
+      "publishedAt": "2026-12-15T09:03:10Z",
+      "lastEditedAt": null,
+      "url": "https://github.com/v1docq/FedCore/pull/191#issuecomment-7729418617",
+      "isMinimized": false,
+      "minimizedReason": null
+    },
+    {
+      "id": "IC_kwDOLUl0f88AAAAB0TCC7A",
+      "databaseId": 7804584684,
+      "fullDatabaseId": "7804584684",
+      "author": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "authorAssociation": "OWNER",
+      "body": "№191 обновлён от текущей базы `36c7fa9` и включает исправления CTR из №185. Итоговая вершина `047c98c`, объём PR — 1 794 изменённых строк.\n\nПодтверждена проверка вычислительной точности Dobi-SVD до загрузки весов. Четыре новые регрессии покрывают корневую и вложенную модель через `model=` и `model_factory=`. Правильный шаблон и восстановление без шаблона сохраняют FP64. Старые `state_dict` без описания используют заданную шаблоном точность. Две ссылки обновлены на [закреплённый численный отчёт](https://github.com/v1docq/FedCore/blob/8cfa54d2abdc1e56fc3dbbd457a06588fe4d6e52/docs/svd_compression/dobi-remapping-results.json). Один CUDA-тест пропущен в CPU-окружении.\n\nУспешных целевых CPU-проверок — 226. Полный CI завершился успешно, прошли все пять заданий. [GitHub Actions](https://github.com/v1docq/FedCore/actions/runs/50039833773) · [Сводка очереди](https://github.com/v1docq/FedCore/pull/187#issuecomment-7804578714)",
+      "createdAt": "2026-12-17T11:33:44Z",
+      "updatedAt": "2026-12-17T11:33:44Z",
+      "publishedAt": "2026-12-17T11:33:44Z",
+      "lastEditedAt": null,
+      "url": "https://github.com/v1docq/FedCore/pull/191#issuecomment-7804584684",
+      "isMinimized": false,
+      "minimizedReason": null
+    }
+  ],
+  "reviews": [],
+  "reviewThreads": [],
+  "timeline": [
+    {
+      "__typename": "CrossReferencedEvent",
+      "id": "CRE_kwDOLUl0f88AAAAG0n_Gaw",
+      "actor": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "createdAt": "2026-12-11T09:51:01Z",
+      "isCrossRepository": false,
+      "url": "https://github.com/v1docq/FedCore/pull/191#ref-pullrequest-5778500086",
+      "referencedAt": "2026-12-11T09:51:00Z",
+      "willCloseTarget": false,
+      "source": {
+        "__typename": "PullRequest",
+        "number": 140,
+        "url": "https://github.com/v1docq/FedCore/pull/140"
+      }
+    },
+    {
+      "__typename": "IssueComment",
+      "id": "IC_kwDOLUl0f88AAAABzLWReQ",
+      "url": "https://github.com/v1docq/FedCore/pull/191#issuecomment-7729418617",
+      "createdAt": "2026-12-15T09:03:10Z"
+    },
+    {
+      "__typename": "CrossReferencedEvent",
+      "id": "CRE_kwDOLUl0f88AAAAHQRQk0w",
+      "actor": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "createdAt": "2026-12-17T11:33:30Z",
+      "isCrossRepository": false,
+      "url": "https://github.com/v1docq/FedCore/pull/191#ref-pullrequest-6941741699",
+      "referencedAt": "2026-12-17T11:33:29Z",
+      "willCloseTarget": false,
+      "source": {
+        "__typename": "PullRequest",
+        "number": 187,
+        "url": "https://github.com/v1docq/FedCore/pull/187"
+      }
+    },
+    {
+      "__typename": "IssueComment",
+      "id": "IC_kwDOLUl0f88AAAAB0TCC7A",
+      "url": "https://github.com/v1docq/FedCore/pull/191#issuecomment-7804584684",
+      "createdAt": "2026-12-17T11:33:44Z"
+    },
+    {
+      "__typename": "ReadyForReviewEvent",
+      "id": "RFRE_lADOLUl0f88AAAABncKaQM8AAAAJPtoYNA",
+      "actor": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "createdAt": "2026-12-17T11:34:00Z",
+      "url": "https://github.com/v1docq/FedCore/pull/191#event-39709186100"
+    },
+    {
+      "__typename": "ReviewRequestedEvent",
+      "id": "RRE_lADOLUl0f88AAAABncKaQM8AAAAJPtpXKw",
+      "actor": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "createdAt": "2026-12-17T11:34:10Z",
+      "requestedReviewer": {
+        "__typename": "User",
+        "id": "U_kgDOBjFGTw",
+        "login": "leostre",
+        "url": "https://github.com/leostre"
+      }
+    }
+  ],
+  "counts": {
+    "comments": 2,
+    "reviews": 0,
+    "reviewThreads": 0,
+    "timeline": 6,
+    "reviewComments": 0
+  }
+}

@@ -1,0 +1,267 @@
+{
+  "schemaVersion": 1,
+  "repository": "v1docq/FedCore",
+  "capturedAt": "2026-12-22T13:28:22Z",
+  "pullRequest": {
+    "id": "PR_kwDOLUl0f88AAAABWBHt0w",
+    "databaseId": 5772537299,
+    "fullDatabaseId": "5772537299",
+    "number": 184,
+    "title": "Численные ядра проекций и согласованные преобразования P3",
+    "url": "https://github.com/v1docq/FedCore/pull/184",
+    "permalink": "https://github.com/v1docq/FedCore/pull/184",
+    "body": "Первая часть P3 содержит численные ядра ESPACE, PELA, LASER и CTR, модели проекционных слоёв и публичный исполнитель согласованных преобразований FLAT/MoDeGPT. Проверки этой части используют малые синтетические входы на CPU.\n\nСобственные изменения занимают 2 326 строк. [Базовый PR](https://github.com/v1docq/FedCore/pull/183)\n\nПубличное исполнение ESPACE, PELA, LASER и CTR с зависимыми проверками находится в следующем PR. [PR №185](https://github.com/v1docq/FedCore/pull/185)\n\n[Задача №127](https://github.com/v1docq/FedCore/issues/127) · [Задача №128](https://github.com/v1docq/FedCore/issues/128) · [Задача №129](https://github.com/v1docq/FedCore/issues/129) · [Задача №130](https://github.com/v1docq/FedCore/issues/130) · [Задача №131](https://github.com/v1docq/FedCore/issues/131) · [Задача №132](https://github.com/v1docq/FedCore/issues/132) · [Задача №133](https://github.com/v1docq/FedCore/issues/133)\n\n[Исходный PR №140](https://github.com/v1docq/FedCore/pull/140) · [Коммиты этапа 73c87d3..2cde971](https://github.com/v1docq/FedCore/compare/73c87d3...2cde971) · [Ревью, архив и история решений](https://github.com/v1docq/FedCore/pull/178)",
+    "author": {
+      "__typename": "User",
+      "login": "v1docq",
+      "url": "https://github.com/v1docq",
+      "id": "MDQ6VXNlcjQ4ODY3Njgw"
+    },
+    "authorAssociation": "OWNER",
+    "createdAt": "2026-12-11T09:48:51Z",
+    "updatedAt": "2026-12-17T09:25:00Z",
+    "publishedAt": "2026-12-11T09:48:51Z",
+    "lastEditedAt": "2026-12-11T13:36:43Z",
+    "closedAt": null,
+    "mergedAt": null,
+    "state": "OPEN",
+    "isDraft": false,
+    "reviewDecision": null,
+    "isCrossRepository": false,
+    "baseRefName": "split/140-plus/svd-profiles-03",
+    "baseRefOid": "38ab69c93c80227d224a1b4c81cfcdc9bd44c34f",
+    "baseRepository": {
+      "nameWithOwner": "v1docq/FedCore",
+      "url": "https://github.com/v1docq/FedCore",
+      "visibility": "PUBLIC"
+    },
+    "headRefName": "split/140-plus/svd-projections-01",
+    "headRefOid": "0b4d5365eb9c286324bb0b21e634f0d7c1352cd5",
+    "headRepository": {
+      "nameWithOwner": "v1docq/FedCore",
+      "url": "https://github.com/v1docq/FedCore",
+      "visibility": "PUBLIC"
+    },
+    "labels": [],
+    "assignees": []
+  },
+  "comments": [
+    {
+      "id": "IC_kwDOLUl0f88AAAABxk8fCg",
+      "databaseId": 7622041354,
+      "fullDatabaseId": "7622041354",
+      "author": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "authorAssociation": "OWNER",
+      "body": "Ветка №184 обновлена от `8fa5b5a` из №183. Проверенный коммит — `486dac3`. Собственный патч №184 совпадает с исходным и занимает **2 489 строк в 13 файлах**. `git diff --check` прошёл. В ветке сохранились все три исправления №182 и тесты, демонстрация и уточнённая документация №183. [№182](https://github.com/v1docq/FedCore/pull/182#issuecomment-7619447935) · [№183](https://github.com/v1docq/FedCore/pull/183#issuecomment-7620189854)\n\n**Локальные проверки на CPU**\n\n- Прошли **462 унаследованных теста**, в том числе 10 регрессий №182 и 17 тестов №183. Демонстрация P2 прошла сохранение, загрузку и сверку TorchScript для всех 13 профилей.\n- В P3 прошли все 42 теста согласованных преобразований. В расширенном наборе pytest отметил 18 успешных случаев и 8 падений. Для трёх успешных проверок геометрии отдельно воспроизвёл отказ на исправных контрольных точках: загрузчик останавливается на отсутствующем конструкторе до проверки геометрии. [Проверки геометрии](https://github.com/v1docq/FedCore/blob/486dac3bebd3eb73f0d0b17ea7bb2b75f6a78107/tests/refactoring/test_svd_p3_review_regressions.py#L378-L392)\n\n**Что блокирует готовность к ревью**\n\n1. Три проверки LASER, CTR и восстановления ESPACE завершаются с `ModuleNotFoundError`. Публичный `plan_method(..., ESPACE())` даёт ту же ошибку. Вызовы проекций добавлены в №184, а `projection_execution.py` находится в №185. [Вызов проекций](https://github.com/v1docq/FedCore/blob/486dac3bebd3eb73f0d0b17ea7bb2b75f6a78107/fedcore/algorithm/low_rank/method_execution.py#L89-L102) · [№185](https://github.com/v1docq/FedCore/pull/185/files)\n2. Пять проверок `ReferenceAttention` принимают повреждённые `head_map` или `group_coordinates`. Проверки состояния P3 в `CheckpointManager` находятся в №185. [Регрессии загрузки](https://github.com/v1docq/FedCore/blob/486dac3bebd3eb73f0d0b17ea7bb2b75f6a78107/tests/refactoring/test_svd_p3_review_regressions.py#L357-L374)\n3. `parse_method(\"laser\", {\"rho\": 10**1000})` и `parse_method(\"flat_mlp\", {\"ridge\": 10**1000})` выбрасывают `OverflowError`. Обе проверки числовых параметров должны возвращать `MethodSpecError`. [Проекции](https://github.com/v1docq/FedCore/blob/486dac3bebd3eb73f0d0b17ea7bb2b75f6a78107/fedcore/algorithm/low_rank/projection_specs.py#L13-L16) · [Связанные преобразования](https://github.com/v1docq/FedCore/blob/486dac3bebd3eb73f0d0b17ea7bb2b75f6a78107/fedcore/algorithm/low_rank/coupled_specs.py#L11-L15)\n\n№184 остаётся черновиком. Для устранения разрыва предлагаю сохранить здесь численные ядра и согласованные преобразования, а публичные вызовы проекций и зависимые тесты перенести в №185 вместе с их исполнителем, загрузчиком и восстановлением. Перенос двух файлов в обратную сторону увеличил бы №184 до 3 273 строк ещё до зависимостей восстановления. [Зависимые тесты](https://github.com/v1docq/FedCore/blob/486dac3bebd3eb73f0d0b17ea7bb2b75f6a78107/tests/refactoring/test_svd_p3_review_regressions.py#L233-L392)",
+      "createdAt": "2026-12-11T13:30:28Z",
+      "updatedAt": "2026-12-11T13:30:28Z",
+      "publishedAt": "2026-12-11T13:30:28Z",
+      "lastEditedAt": null,
+      "url": "https://github.com/v1docq/FedCore/pull/184#issuecomment-7622041354",
+      "isMinimized": false,
+      "minimizedReason": null
+    },
+    {
+      "id": "IC_kwDOLUl0f88AAAABxlVOLg",
+      "databaseId": 7622446638,
+      "fullDatabaseId": "7622446638",
+      "author": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "authorAssociation": "OWNER",
+      "body": "На коммите `3721e85` №184 содержит численные ядра проекций и исполнитель согласованных преобразований. Публичное исполнение ESPACE, PELA, LASER и CTR и **11 зависимых проверок** перешли в №185. В №184 планирование и запуск этих проекций возвращают `MethodProfileError`. Отдельно проверены все десять сочетаний вызова и профиля. [PR №185](https://github.com/v1docq/FedCore/pull/185)\n\n- Сохранил исправления №182 и изменения №183. Переполнение при разборе числовых параметров P3 преобразуется в `MethodSpecError`. Две новые регрессии воспроизвели прежний `OverflowError`.\n- Прошёл **521 локальный тест на CPU**, включая **59 проверок P3**. Набор PETRA полностью прошёл в отдельных процессах после аварийного завершения Python в общем локальном прогоне.\n- `git diff --check` прошёл. GitHub подтвердил **2 326 строк** (2 318 добавлений и 8 удалений).\n\nВсе 5 заданий GitHub Actions для этого коммита прошли на Ubuntu и Windows. [Запуск CI](https://github.com/v1docq/FedCore/actions/runs/48793677080)",
+      "createdAt": "2026-12-11T13:46:11Z",
+      "updatedAt": "2026-12-11T13:46:11Z",
+      "publishedAt": "2026-12-11T13:46:11Z",
+      "lastEditedAt": null,
+      "url": "https://github.com/v1docq/FedCore/pull/184#issuecomment-7622446638",
+      "isMinimized": false,
+      "minimizedReason": null
+    },
+    {
+      "id": "IC_kwDOLUl0f88AAAAByz7Y0A",
+      "databaseId": 7704860880,
+      "fullDatabaseId": "7704860880",
+      "author": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "authorAssociation": "OWNER",
+      "body": "Исправлены замечания №184.1–3. PELA сохраняет выход слоя до возможного изменения на месте. MoDeGPT вычисляет невязку устойчиво при почти совпадающих произведениях. ESPACE сохраняет корректную нормировку при большом масштабе.\n\nВетка наследует актуальный №183 и через него исправления №182 и №86. На опубликованной вершине прошли 70 тестов на CPU. Объём относительно базы — 2 379 строк. [Проверенная ревизия `f78e53b`](https://github.com/v1docq/FedCore/commit/f78e53b6c31b26f09bbfbd2db7da5c9c2e21ceb9).",
+      "createdAt": "2026-12-14T15:50:20Z",
+      "updatedAt": "2026-12-14T15:50:20Z",
+      "publishedAt": "2026-12-14T15:50:20Z",
+      "lastEditedAt": null,
+      "url": "https://github.com/v1docq/FedCore/pull/184#issuecomment-7704860880",
+      "isMinimized": false,
+      "minimizedReason": null
+    },
+    {
+      "id": "IC_kwDOLUl0f88AAAAB0P9Zsw",
+      "databaseId": 7801362867,
+      "fullDatabaseId": "7801362867",
+      "author": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "authorAssociation": "OWNER",
+      "body": "Полный CI на текущем коммите `0b4d536` прошёл. Успешны все пять заданий, включая Linux и Windows с Python 3.10 и 3.11, сборку и установку пакета, проверки экспорта и сервиса.\n\nВ CPU-набор входят регрессии численных ядер P3 и согласованных преобразований. Публичные вызовы проекций и их интеграционные проверки относятся к №185.\n\n[Запуск GitHub Actions](https://github.com/v1docq/FedCore/actions/runs/50016604292) · [Сводка первой очереди](https://github.com/v1docq/FedCore/pull/178#issuecomment-7801357214)",
+      "createdAt": "2026-12-17T09:24:52Z",
+      "updatedAt": "2026-12-17T09:24:52Z",
+      "publishedAt": "2026-12-17T09:24:52Z",
+      "lastEditedAt": null,
+      "url": "https://github.com/v1docq/FedCore/pull/184#issuecomment-7801362867",
+      "isMinimized": false,
+      "minimizedReason": null
+    }
+  ],
+  "reviews": [],
+  "reviewThreads": [],
+  "timeline": [
+    {
+      "__typename": "CrossReferencedEvent",
+      "id": "CRE_kwDOLUl0f88AAAAG0n_GZA",
+      "actor": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "createdAt": "2026-12-11T09:51:01Z",
+      "isCrossRepository": false,
+      "url": "https://github.com/v1docq/FedCore/pull/184#ref-pullrequest-5778500086",
+      "referencedAt": "2026-12-11T09:51:00Z",
+      "willCloseTarget": false,
+      "source": {
+        "__typename": "PullRequest",
+        "number": 140,
+        "url": "https://github.com/v1docq/FedCore/pull/140"
+      }
+    },
+    {
+      "__typename": "IssueComment",
+      "id": "IC_kwDOLUl0f88AAAABxk8fCg",
+      "url": "https://github.com/v1docq/FedCore/pull/184#issuecomment-7622041354",
+      "createdAt": "2026-12-11T13:30:28Z"
+    },
+    {
+      "__typename": "RenamedTitleEvent",
+      "id": "RTE_lADOLUl0f88AAAABncKM8M8AAAAJFhXNyg",
+      "actor": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "createdAt": "2026-12-11T13:36:43Z",
+      "previousTitle": "Реализация проекций и связанных преобразований P3",
+      "currentTitle": "Численные ядра проекций и согласованные преобразования P3"
+    },
+    {
+      "__typename": "CrossReferencedEvent",
+      "id": "CRE_kwDOLUl0f88AAAAG1VaqCw",
+      "actor": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "createdAt": "2026-12-11T13:36:45Z",
+      "isCrossRepository": false,
+      "url": "https://github.com/v1docq/FedCore/pull/184#ref-pullrequest-6941740716",
+      "referencedAt": "2026-12-11T13:36:16Z",
+      "willCloseTarget": false,
+      "source": {
+        "__typename": "PullRequest",
+        "number": 185,
+        "url": "https://github.com/v1docq/FedCore/pull/185"
+      }
+    },
+    {
+      "__typename": "IssueComment",
+      "id": "IC_kwDOLUl0f88AAAABxlVOLg",
+      "url": "https://github.com/v1docq/FedCore/pull/184#issuecomment-7622446638",
+      "createdAt": "2026-12-11T13:46:11Z"
+    },
+    {
+      "__typename": "ReadyForReviewEvent",
+      "id": "RFRE_lADOLUl0f88AAAABncKM8M8AAAAJFiRj0w",
+      "actor": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "createdAt": "2026-12-11T13:46:18Z",
+      "url": "https://github.com/v1docq/FedCore/pull/184#event-39026189267"
+    },
+    {
+      "__typename": "IssueComment",
+      "id": "IC_kwDOLUl0f88AAAAByz7Y0A",
+      "url": "https://github.com/v1docq/FedCore/pull/184#issuecomment-7704860880",
+      "createdAt": "2026-12-14T15:50:20Z"
+    },
+    {
+      "__typename": "CrossReferencedEvent",
+      "id": "CRE_kwDOLUl0f88AAAAHP030Vg",
+      "actor": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "createdAt": "2026-12-17T09:24:39Z",
+      "isCrossRepository": false,
+      "url": "https://github.com/v1docq/FedCore/pull/184#ref-pullrequest-6941731159",
+      "referencedAt": "2026-12-17T09:24:38Z",
+      "willCloseTarget": false,
+      "source": {
+        "__typename": "PullRequest",
+        "number": 178,
+        "url": "https://github.com/v1docq/FedCore/pull/178"
+      }
+    },
+    {
+      "__typename": "IssueComment",
+      "id": "IC_kwDOLUl0f88AAAAB0P9Zsw",
+      "url": "https://github.com/v1docq/FedCore/pull/184#issuecomment-7801362867",
+      "createdAt": "2026-12-17T09:24:52Z"
+    },
+    {
+      "__typename": "ReviewRequestedEvent",
+      "id": "RRE_lADOLUl0f88AAAABncKM8M8AAAAJPhLM6w",
+      "actor": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "createdAt": "2026-12-17T09:25:00Z",
+      "requestedReviewer": {
+        "__typename": "User",
+        "id": "U_kgDOBjFGTw",
+        "login": "leostre",
+        "url": "https://github.com/leostre"
+      }
+    }
+  ],
+  "counts": {
+    "comments": 4,
+    "reviews": 0,
+    "reviewThreads": 0,
+    "timeline": 10,
+    "reviewComments": 0
+  }
+}

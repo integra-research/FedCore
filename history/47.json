@@ -1,0 +1,113 @@
+{
+  "apiBaseSha": "eca2831f368f5c24dea61ef3cfe5997e619c505b",
+  "capturedAt": "2026-12-22T13:28:57+00:00",
+  "commits": [
+    {
+      "author": "chertila1",
+      "date": "2025-11-28T10:45:36Z",
+      "parents": [
+        "eca2831f368f5c24dea61ef3cfe5997e619c505b"
+      ],
+      "sha": "f2a44c010b6eb421a2a3ead56a0e9ea609bd9c37",
+      "url": "https://github.com/v1docq/FedCore/commit/f2a44c010b6eb421a2a3ead56a0e9ea609bd9c37"
+    },
+    {
+      "author": "chertila1",
+      "date": "2025-12-01T13:00:26Z",
+      "parents": [
+        "f2a44c010b6eb421a2a3ead56a0e9ea609bd9c37"
+      ],
+      "sha": "1ca0654c93f9469fc9382c3ba82ac261c3879afb",
+      "url": "https://github.com/v1docq/FedCore/commit/1ca0654c93f9469fc9382c3ba82ac261c3879afb"
+    },
+    {
+      "author": "chertila1",
+      "date": "2025-12-03T14:09:08Z",
+      "parents": [
+        "1ca0654c93f9469fc9382c3ba82ac261c3879afb"
+      ],
+      "sha": "fbefb49789507ec137c15dcd4f35c814afba030d",
+      "url": "https://github.com/v1docq/FedCore/commit/fbefb49789507ec137c15dcd4f35c814afba030d"
+    },
+    {
+      "author": "chertila1",
+      "date": "2025-12-08T15:01:51Z",
+      "parents": [
+        "fbefb49789507ec137c15dcd4f35c814afba030d"
+      ],
+      "sha": "2636113da736a2b76d28e7918d13d91a0cc3506b",
+      "url": "https://github.com/v1docq/FedCore/commit/2636113da736a2b76d28e7918d13d91a0cc3506b"
+    },
+    {
+      "author": "chertila1",
+      "date": "2025-12-09T10:30:10Z",
+      "parents": [
+        "2636113da736a2b76d28e7918d13d91a0cc3506b"
+      ],
+      "sha": "57d3f99f6ab754556342e1459cbf3f814884a0b7",
+      "url": "https://github.com/v1docq/FedCore/commit/57d3f99f6ab754556342e1459cbf3f814884a0b7"
+    },
+    {
+      "author": "chertila1",
+      "date": "2025-12-17T10:15:53Z",
+      "parents": [
+        "57d3f99f6ab754556342e1459cbf3f814884a0b7"
+      ],
+      "sha": "bac2c4eadac5daa2d297e323f0d7f1699cd53213",
+      "url": "https://github.com/v1docq/FedCore/commit/bac2c4eadac5daa2d297e323f0d7f1699cd53213"
+    },
+    {
+      "author": "chertila1",
+      "date": "2025-12-17T10:59:09Z",
+      "parents": [
+        "bac2c4eadac5daa2d297e323f0d7f1699cd53213"
+      ],
+      "sha": "a9f0660e66e720667c91b3d81306d7d603400343",
+      "url": "https://github.com/v1docq/FedCore/commit/a9f0660e66e720667c91b3d81306d7d603400343"
+    },
+    {
+      "author": "leostre",
+      "date": "2025-12-17T14:36:06Z",
+      "parents": [
+        "a9f0660e66e720667c91b3d81306d7d603400343"
+      ],
+      "sha": "81a418e0d6eb8a4c9a6acbcc2a7edd69ad8b3092",
+      "url": "https://github.com/v1docq/FedCore/commit/81a418e0d6eb8a4c9a6acbcc2a7edd69ad8b3092"
+    },
+    {
+      "author": "leostre",
+      "date": "2025-12-18T14:14:26Z",
+      "parents": [
+        "81a418e0d6eb8a4c9a6acbcc2a7edd69ad8b3092"
+      ],
+      "sha": "4597dcc781ba4c80b031c46a22ad3b446ff3b0a0",
+      "url": "https://github.com/v1docq/FedCore/commit/4597dcc781ba4c80b031c46a22ad3b446ff3b0a0"
+    },
+    {
+      "author": "chertila1",
+      "date": "2025-12-22T15:33:30Z",
+      "parents": [
+        "4597dcc781ba4c80b031c46a22ad3b446ff3b0a0"
+      ],
+      "sha": "6d6015b3646d9e7d7dbf7148d88bf6892d7a03b1",
+      "url": "https://github.com/v1docq/FedCore/commit/6d6015b3646d9e7d7dbf7148d88bf6892d7a03b1"
+    }
+  ],
+  "currentBaseSha": "eca2831f368f5c24dea61ef3cfe5997e619c505b",
+  "currentGitRange": [
+    "f2a44c010b6eb421a2a3ead56a0e9ea609bd9c37",
+    "1ca0654c93f9469fc9382c3ba82ac261c3879afb",
+    "fbefb49789507ec137c15dcd4f35c814afba030d",
+    "2636113da736a2b76d28e7918d13d91a0cc3506b",
+    "57d3f99f6ab754556342e1459cbf3f814884a0b7",
+    "bac2c4eadac5daa2d297e323f0d7f1699cd53213",
+    "a9f0660e66e720667c91b3d81306d7d603400343",
+    "81a418e0d6eb8a4c9a6acbcc2a7edd69ad8b3092",
+    "4597dcc781ba4c80b031c46a22ad3b446ff3b0a0",
+    "6d6015b3646d9e7d7dbf7148d88bf6892d7a03b1"
+  ],
+  "headSha": "6d6015b3646d9e7d7dbf7148d88bf6892d7a03b1",
+  "mergeBase": "eca2831f368f5c24dea61ef3cfe5997e619c505b",
+  "number": 47,
+  "workflows": []
+}

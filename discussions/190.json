@@ -1,0 +1,202 @@
+{
+  "schemaVersion": 1,
+  "repository": "v1docq/FedCore",
+  "capturedAt": "2026-12-22T13:28:24Z",
+  "pullRequest": {
+    "id": "PR_kwDOLUl0f88AAAABWBH3TQ",
+    "databaseId": 5772539725,
+    "fullDatabaseId": "5772539725",
+    "number": 190,
+    "title": "Независимая проверка архитектурных преобразований P5",
+    "url": "https://github.com/v1docq/FedCore/pull/190",
+    "permalink": "https://github.com/v1docq/FedCore/pull/190",
+    "body": "Независимая проверка архитектурных преобразований P5. Изменения перенесены из зафиксированной ревизии. Объём по локальному Git составляет 368 строк в 1 файлах.\n\nЦелевая ветка содержит предыдущие изменения серии. [split/140-plus/svd-architectures-02](https://github.com/v1docq/FedCore/tree/split/140-plus/svd-architectures-02)\n\nВ числе файлов «test_svd_p5_independent.py». Подробности применения и проверок закреплены в исходном этапе.\n\nЭто часть 3 из 3 этапа. Часть входов и прикладных проверок может появляться в соседних черновиках этапа.\n\n[Задача №137](https://github.com/v1docq/FedCore/issues/137) · [Задача №138](https://github.com/v1docq/FedCore/issues/138) · [Задача №139](https://github.com/v1docq/FedCore/issues/139)\n\n[Исходный PR №140](https://github.com/v1docq/FedCore/pull/140) · [Коммиты этапа e8f39d7..fd18b67](https://github.com/v1docq/FedCore/compare/e8f39d7...fd18b67) · [Ревью, архив и история решений](https://github.com/v1docq/FedCore/pull/178)",
+    "author": {
+      "__typename": "User",
+      "login": "v1docq",
+      "url": "https://github.com/v1docq",
+      "id": "MDQ6VXNlcjQ4ODY3Njgw"
+    },
+    "authorAssociation": "OWNER",
+    "createdAt": "2026-12-11T09:49:02Z",
+    "updatedAt": "2026-12-17T11:34:15Z",
+    "publishedAt": "2026-12-11T09:49:02Z",
+    "lastEditedAt": null,
+    "closedAt": null,
+    "mergedAt": null,
+    "state": "OPEN",
+    "isDraft": false,
+    "reviewDecision": null,
+    "isCrossRepository": false,
+    "baseRefName": "split/140-plus/svd-architectures-02",
+    "baseRefOid": "19623bdb68e5542427612c6231043115cd9adbb6",
+    "baseRepository": {
+      "nameWithOwner": "v1docq/FedCore",
+      "url": "https://github.com/v1docq/FedCore",
+      "visibility": "PUBLIC"
+    },
+    "headRefName": "split/140-plus/svd-architectures-03",
+    "headRefOid": "36c7fa9f167d9af42c86f9fe2268b8463c9a579b",
+    "headRepository": {
+      "nameWithOwner": "v1docq/FedCore",
+      "url": "https://github.com/v1docq/FedCore",
+      "visibility": "PUBLIC"
+    },
+    "labels": [],
+    "assignees": []
+  },
+  "comments": [
+    {
+      "id": "IC_kwDOLUl0f88AAAABzLWOCw",
+      "databaseId": 7729417739,
+      "fullDatabaseId": "7729417739",
+      "author": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "authorAssociation": "OWNER",
+      "body": "Ветка наследует актуальный №189. Независимые проверки P5 задают начальное состояние генератора CPU без вызова `torch.cuda.manual_seed_all`. Проверено через подмену вызова. Состояние реального генератора CUDA не измерялось.\n\nНа CPU 26 тестов прошли. Объём относительно базы — 370 строк. [Проверенная ревизия `381abcd`](https://github.com/v1docq/FedCore/commit/381abcd379149a4b0a379c5e9b976e62f1b8117d).",
+      "createdAt": "2026-12-15T09:03:08Z",
+      "updatedAt": "2026-12-15T09:03:08Z",
+      "publishedAt": "2026-12-15T09:03:08Z",
+      "lastEditedAt": null,
+      "url": "https://github.com/v1docq/FedCore/pull/190#issuecomment-7729417739",
+      "isMinimized": false,
+      "minimizedReason": null
+    },
+    {
+      "id": "IC_kwDOLUl0f88AAAAB0TCA1g",
+      "databaseId": 7804584150,
+      "fullDatabaseId": "7804584150",
+      "author": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "authorAssociation": "OWNER",
+      "body": "№190 обновлён от текущей базы `19623bd` и включает исправления CTR из №185. Итоговая вершина `36c7fa9`, объём PR — 370 изменённых строк.\n\nПрошли независимые проверки P5, интеграционные проверки архитектурных преобразований и регрессии CTR. Собственный вклад по-прежнему составляет 370 строк.\n\nУспешных целевых CPU-проверок — 56. Полный CI завершился успешно, прошли все пять заданий. [GitHub Actions](https://github.com/v1docq/FedCore/actions/runs/50039833382) · [Сводка очереди](https://github.com/v1docq/FedCore/pull/187#issuecomment-7804578714)",
+      "createdAt": "2026-12-17T11:33:42Z",
+      "updatedAt": "2026-12-17T11:33:42Z",
+      "publishedAt": "2026-12-17T11:33:42Z",
+      "lastEditedAt": null,
+      "url": "https://github.com/v1docq/FedCore/pull/190#issuecomment-7804584150",
+      "isMinimized": false,
+      "minimizedReason": null
+    }
+  ],
+  "reviews": [],
+  "reviewThreads": [],
+  "timeline": [
+    {
+      "__typename": "CrossReferencedEvent",
+      "id": "CRE_kwDOLUl0f88AAAAG0nnSow",
+      "actor": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "createdAt": "2026-12-11T09:49:04Z",
+      "isCrossRepository": false,
+      "url": "https://github.com/v1docq/FedCore/pull/190#ref-pullrequest-6941743680",
+      "referencedAt": "2026-12-11T09:49:03Z",
+      "willCloseTarget": false,
+      "source": {
+        "__typename": "PullRequest",
+        "number": 191,
+        "url": "https://github.com/v1docq/FedCore/pull/191"
+      }
+    },
+    {
+      "__typename": "CrossReferencedEvent",
+      "id": "CRE_kwDOLUl0f88AAAAG0n_Gag",
+      "actor": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "createdAt": "2026-12-11T09:51:01Z",
+      "isCrossRepository": false,
+      "url": "https://github.com/v1docq/FedCore/pull/190#ref-pullrequest-5778500086",
+      "referencedAt": "2026-12-11T09:51:00Z",
+      "willCloseTarget": false,
+      "source": {
+        "__typename": "PullRequest",
+        "number": 140,
+        "url": "https://github.com/v1docq/FedCore/pull/140"
+      }
+    },
+    {
+      "__typename": "IssueComment",
+      "id": "IC_kwDOLUl0f88AAAABzLWOCw",
+      "url": "https://github.com/v1docq/FedCore/pull/190#issuecomment-7729417739",
+      "createdAt": "2026-12-15T09:03:08Z"
+    },
+    {
+      "__typename": "CrossReferencedEvent",
+      "id": "CRE_kwDOLUl0f88AAAAHQRQk0g",
+      "actor": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "createdAt": "2026-12-17T11:33:30Z",
+      "isCrossRepository": false,
+      "url": "https://github.com/v1docq/FedCore/pull/190#ref-pullrequest-6941741699",
+      "referencedAt": "2026-12-17T11:33:29Z",
+      "willCloseTarget": false,
+      "source": {
+        "__typename": "PullRequest",
+        "number": 187,
+        "url": "https://github.com/v1docq/FedCore/pull/187"
+      }
+    },
+    {
+      "__typename": "IssueComment",
+      "id": "IC_kwDOLUl0f88AAAAB0TCA1g",
+      "url": "https://github.com/v1docq/FedCore/pull/190#issuecomment-7804584150",
+      "createdAt": "2026-12-17T11:33:42Z"
+    },
+    {
+      "__typename": "ReadyForReviewEvent",
+      "id": "RFRE_lADOLUl0f88AAAABncKYHs8AAAAJPtoOgQ",
+      "actor": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "createdAt": "2026-12-17T11:33:59Z",
+      "url": "https://github.com/v1docq/FedCore/pull/190#event-39709183617"
+    },
+    {
+      "__typename": "ReviewRequestedEvent",
+      "id": "RRE_lADOLUl0f88AAAABncKYHs8AAAAJPtp2Eg",
+      "actor": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "createdAt": "2026-12-17T11:34:15Z",
+      "requestedReviewer": {
+        "__typename": "User",
+        "id": "U_kgDOBjFGTw",
+        "login": "leostre",
+        "url": "https://github.com/leostre"
+      }
+    }
+  ],
+  "counts": {
+    "comments": 2,
+    "reviews": 0,
+    "reviewThreads": 0,
+    "timeline": 7,
+    "reviewComments": 0
+  }
+}

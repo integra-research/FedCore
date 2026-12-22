@@ -1,0 +1,193 @@
+{
+  "schemaVersion": 1,
+  "repository": "v1docq/FedCore",
+  "capturedAt": "2026-12-22T13:28:39Z",
+  "pullRequest": {
+    "id": "PR_kwDOLUl0f88AAAABWBI77Q",
+    "databaseId": 5772557293,
+    "fullDatabaseId": "5772557293",
+    "number": 234,
+    "title": "Вычислительный эталон первого блока на CPU",
+    "url": "https://github.com/v1docq/FedCore/pull/234",
+    "permalink": "https://github.com/v1docq/FedCore/pull/234",
+    "body": "Вычислительный эталон первого блока на CPU. Изменения перенесены из зафиксированной ревизии. Объём по локальному Git составляет 1 363 строк в 7 файлах.\n\nЦелевая ветка содержит предыдущие изменения серии. [split/140-plus/cv-qdq-diagnostics](https://github.com/v1docq/FedCore/tree/split/140-plus/cv-qdq-diagnostics)\n\nВ числе файлов «heterogeneous_block_oracle.py», «run_heterogeneous_block_oracle.py». Подробности применения и проверок закреплены в исходном этапе.\n\n[Задача №168](https://github.com/v1docq/FedCore/issues/168)\n\n[Запись 1](https://github.com/v1docq/FedCore/pull/140#issuecomment-6661721788)\n\n[Исходный PR №167](https://github.com/v1docq/FedCore/pull/167) · [Коммиты этапа 190a19a..a171d52](https://github.com/v1docq/FedCore/compare/190a19a...a171d52) · [Ревью, архив и история решений](https://github.com/v1docq/FedCore/pull/178)",
+    "author": {
+      "__typename": "User",
+      "login": "v1docq",
+      "url": "https://github.com/v1docq",
+      "id": "MDQ6VXNlcjQ4ODY3Njgw"
+    },
+    "authorAssociation": "OWNER",
+    "createdAt": "2026-12-11T09:50:16Z",
+    "updatedAt": "2026-12-16T14:05:32Z",
+    "publishedAt": "2026-12-11T09:50:16Z",
+    "lastEditedAt": null,
+    "closedAt": null,
+    "mergedAt": null,
+    "state": "OPEN",
+    "isDraft": true,
+    "reviewDecision": null,
+    "isCrossRepository": false,
+    "baseRefName": "split/140-plus/cv-qdq-diagnostics",
+    "baseRefOid": "68f2cb74b527aae05b91b34d7cd304207b302941",
+    "baseRepository": {
+      "nameWithOwner": "v1docq/FedCore",
+      "url": "https://github.com/v1docq/FedCore",
+      "visibility": "PUBLIC"
+    },
+    "headRefName": "split/140-plus/cv-cpu-oracle",
+    "headRefOid": "9187de483aa0dd1e9e0afe5395ba18a39f7680e0",
+    "headRepository": {
+      "nameWithOwner": "v1docq/FedCore",
+      "url": "https://github.com/v1docq/FedCore",
+      "visibility": "PUBLIC"
+    },
+    "labels": [],
+    "assignees": []
+  },
+  "comments": [
+    {
+      "id": "IC_kwDOLUl0f88AAAABzwGN0A",
+      "databaseId": 7767952848,
+      "fullDatabaseId": "7767952848",
+      "author": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "authorAssociation": "OWNER",
+      "body": "Исправил №234.1 и его повтор №167.20. Относительные пути вычисляются от каталога вызова и попадают в план и команду рабочего процесса в одинаковой абсолютной форме. 14 целевых CPU-проверок прошли, включая подставной запуск вне корня репозитория. При полном локальном прогоне отдельно проявился унаследованный нестабильный нативный тест завершения Windows-процесса. [`f1f3e70`](https://github.com/v1docq/FedCore/commit/f1f3e70bf310f9a6c0ff4587b527b86e6ad61928) · [№167](https://github.com/v1docq/FedCore/pull/167) · [Таблица соответствий в №178](https://github.com/v1docq/FedCore/pull/178#issuecomment-7767911042)",
+      "createdAt": "2026-12-16T10:48:20Z",
+      "updatedAt": "2026-12-16T10:48:20Z",
+      "publishedAt": "2026-12-16T10:48:20Z",
+      "lastEditedAt": null,
+      "url": "https://github.com/v1docq/FedCore/pull/234#issuecomment-7767952848",
+      "isMinimized": false,
+      "minimizedReason": null
+    },
+    {
+      "id": "IC_kwDOLUl0f88AAAABz1QcXg",
+      "databaseId": 7773363294,
+      "fullDatabaseId": "7773363294",
+      "author": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "authorAssociation": "OWNER",
+      "body": "В [`9187de4`](https://github.com/v1docq/FedCore/commit/9187de483aa0dd1e9e0afe5395ba18a39f7680e0) сохранено исправление абсолютных путей. И план, и команда рабочего процесса получают одинаковые значения. Регрессия с вызовом вне корня репозитория прошла на №243. [CI №242](https://github.com/v1docq/FedCore/actions/runs/49809576841) · [CI №243](https://github.com/v1docq/FedCore/actions/runs/49809657210)\n\n[Сводка и все 36 ревизий](https://github.com/v1docq/FedCore/pull/208#issuecomment-7773351532)",
+      "createdAt": "2026-12-16T14:05:32Z",
+      "updatedAt": "2026-12-16T14:05:32Z",
+      "publishedAt": "2026-12-16T14:05:32Z",
+      "lastEditedAt": null,
+      "url": "https://github.com/v1docq/FedCore/pull/234#issuecomment-7773363294",
+      "isMinimized": false,
+      "minimizedReason": null
+    }
+  ],
+  "reviews": [],
+  "reviewThreads": [],
+  "timeline": [
+    {
+      "__typename": "CrossReferencedEvent",
+      "id": "CRE_kwDOLUl0f88AAAAG0n2cjw",
+      "actor": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "createdAt": "2026-12-11T09:50:19Z",
+      "isCrossRepository": false,
+      "url": "https://github.com/v1docq/FedCore/pull/234#ref-pullrequest-6941764430",
+      "referencedAt": "2026-12-11T09:50:18Z",
+      "willCloseTarget": false,
+      "source": {
+        "__typename": "PullRequest",
+        "number": 235,
+        "url": "https://github.com/v1docq/FedCore/pull/235"
+      }
+    },
+    {
+      "__typename": "CrossReferencedEvent",
+      "id": "CRE_kwDOLUl0f88AAAAG0n_hCw",
+      "actor": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "createdAt": "2026-12-11T09:51:03Z",
+      "isCrossRepository": false,
+      "url": "https://github.com/v1docq/FedCore/pull/234#ref-pullrequest-6166738268",
+      "referencedAt": "2026-12-11T09:51:02Z",
+      "willCloseTarget": false,
+      "source": {
+        "__typename": "PullRequest",
+        "number": 167,
+        "url": "https://github.com/v1docq/FedCore/pull/167"
+      }
+    },
+    {
+      "__typename": "CrossReferencedEvent",
+      "id": "CRE_kwDOLUl0f88AAAAHLGO5Sg",
+      "actor": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "createdAt": "2026-12-16T10:46:54Z",
+      "isCrossRepository": false,
+      "url": "https://github.com/v1docq/FedCore/pull/234#ref-pullrequest-6941731159",
+      "referencedAt": "2026-12-16T10:46:53Z",
+      "willCloseTarget": false,
+      "source": {
+        "__typename": "PullRequest",
+        "number": 178,
+        "url": "https://github.com/v1docq/FedCore/pull/178"
+      }
+    },
+    {
+      "__typename": "IssueComment",
+      "id": "IC_kwDOLUl0f88AAAABzwGN0A",
+      "url": "https://github.com/v1docq/FedCore/pull/234#issuecomment-7767952848",
+      "createdAt": "2026-12-16T10:48:20Z"
+    },
+    {
+      "__typename": "CrossReferencedEvent",
+      "id": "CRE_kwDOLUl0f88AAAAHL0EioQ",
+      "actor": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "createdAt": "2026-12-16T14:05:08Z",
+      "isCrossRepository": false,
+      "url": "https://github.com/v1docq/FedCore/pull/234#ref-pullrequest-6941751875",
+      "referencedAt": "2026-12-16T14:05:07Z",
+      "willCloseTarget": false,
+      "source": {
+        "__typename": "PullRequest",
+        "number": 208,
+        "url": "https://github.com/v1docq/FedCore/pull/208"
+      }
+    },
+    {
+      "__typename": "IssueComment",
+      "id": "IC_kwDOLUl0f88AAAABz1QcXg",
+      "url": "https://github.com/v1docq/FedCore/pull/234#issuecomment-7773363294",
+      "createdAt": "2026-12-16T14:05:32Z"
+    }
+  ],
+  "counts": {
+    "comments": 2,
+    "reviews": 0,
+    "reviewThreads": 0,
+    "timeline": 6,
+    "reviewComments": 0
+  }
+}

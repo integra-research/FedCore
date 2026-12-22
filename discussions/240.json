@@ -1,0 +1,210 @@
+{
+  "schemaVersion": 1,
+  "repository": "v1docq/FedCore",
+  "capturedAt": "2026-12-22T13:28:41Z",
+  "pullRequest": {
+    "id": "PR_kwDOLUl0f88AAAABWBJFJw",
+    "databaseId": 5772559655,
+    "fullDatabaseId": "5772559655",
+    "number": 240,
+    "title": "Точный эталон и сравнение правил отбора",
+    "url": "https://github.com/v1docq/FedCore/pull/240",
+    "permalink": "https://github.com/v1docq/FedCore/pull/240",
+    "body": "Точный эталон и сравнение правил отбора. Изменения перенесены из зафиксированной ревизии. Объём по локальному Git составляет 1 296 строк в 12 файлах.\n\nЦелевая ветка содержит предыдущие изменения серии. [split/140-plus/local-inference-pareto](https://github.com/v1docq/FedCore/tree/split/140-plus/local-inference-pareto)\n\nВ числе файлов «search.py», «search_selection.py». Сохраняет точный эталон, сравнение правил отбора на двух семенах и независимую проверку финалистов. Это исходный пилот.\n\n[Задача №171](https://github.com/v1docq/FedCore/issues/171) · [Задача №172](https://github.com/v1docq/FedCore/issues/172)\n\n[Исходный PR №176](https://github.com/v1docq/FedCore/pull/176) · [Коммиты этапа 626df8e..78d1df2](https://github.com/v1docq/FedCore/compare/626df8e...78d1df2) · [Ревью, архив и история решений](https://github.com/v1docq/FedCore/pull/178)",
+    "author": {
+      "__typename": "User",
+      "login": "v1docq",
+      "url": "https://github.com/v1docq",
+      "id": "MDQ6VXNlcjQ4ODY3Njgw"
+    },
+    "authorAssociation": "OWNER",
+    "createdAt": "2026-12-11T09:50:27Z",
+    "updatedAt": "2026-12-16T13:36:36Z",
+    "publishedAt": "2026-12-11T09:50:27Z",
+    "lastEditedAt": null,
+    "closedAt": null,
+    "mergedAt": null,
+    "state": "OPEN",
+    "isDraft": true,
+    "reviewDecision": null,
+    "isCrossRepository": false,
+    "baseRefName": "split/140-plus/local-inference-pareto",
+    "baseRefOid": "5b3786159cdbdf7f2d172ac8a7be7d6f721df3c8",
+    "baseRepository": {
+      "nameWithOwner": "v1docq/FedCore",
+      "url": "https://github.com/v1docq/FedCore",
+      "visibility": "PUBLIC"
+    },
+    "headRefName": "split/140-plus/pareto-survivors",
+    "headRefOid": "d5be17e3f923a4cf1dd8d2693aad46729d99d8dd",
+    "headRepository": {
+      "nameWithOwner": "v1docq/FedCore",
+      "url": "https://github.com/v1docq/FedCore",
+      "visibility": "PUBLIC"
+    },
+    "labels": [],
+    "assignees": []
+  },
+  "comments": [
+    {
+      "id": "IC_kwDOLUl0f88AAAABzUcAnQ",
+      "databaseId": 7738949789,
+      "fullDatabaseId": "7738949789",
+      "author": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "authorAssociation": "OWNER",
+      "body": "Исправления повторного ревью в `54a864e`. Проверка малого каталога связывает запись журнала с конкретным манифестом и рецептом ONNX-пакета, включая ширины, ранги Conv2, цели PTQ и размещение Q/DQ. Запуск поиска и его рабочий процесс проверяют квитанцию супервизора. Проверенный профиль экспорта использует самодостаточные ONNX-файлы.\n\nВсе 10 проверок CPU-набора прошли, включая две проверки AGE-MOEA-II с закреплёнными версиями `pymoo` и `numba`. Сверка точного архива подтвердила все девять ячеек малого каталога. Объём PR составляет 1 375 строк. [Исходный PR №176](https://github.com/v1docq/FedCore/pull/176)\n\nПолный CPU CI прошёл на Linux и Windows с Python 3.10 и 3.11. Сборка и установка wheel и sdist вне исходного дерева прошли. [CI на №242](https://github.com/v1docq/FedCore/actions/runs/49564250689) · [CI на №243](https://github.com/v1docq/FedCore/actions/runs/49564250681)",
+      "createdAt": "2026-12-15T14:50:05Z",
+      "updatedAt": "2026-12-15T14:50:05Z",
+      "publishedAt": "2026-12-15T14:50:05Z",
+      "lastEditedAt": null,
+      "url": "https://github.com/v1docq/FedCore/pull/240#issuecomment-7738949789",
+      "isMinimized": false,
+      "minimizedReason": null
+    },
+    {
+      "id": "IC_kwDOLUl0f88AAAABzwGmmw",
+      "databaseId": 7767959195,
+      "fullDatabaseId": "7767959195",
+      "author": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "authorAssociation": "OWNER",
+      "body": "Связал №176.1 с проверкой девяти ячеек точного каталога и соответствия фактического ONNX рецепту. На `fb28747` целевые проверки и отдельный набор AGE-MOEA-II прошли. [№176](https://github.com/v1docq/FedCore/pull/176) · [Таблица соответствий в №178](https://github.com/v1docq/FedCore/pull/178#issuecomment-7767911042)",
+      "createdAt": "2026-12-16T10:48:32Z",
+      "updatedAt": "2026-12-16T10:48:32Z",
+      "publishedAt": "2026-12-16T10:48:32Z",
+      "lastEditedAt": null,
+      "url": "https://github.com/v1docq/FedCore/pull/240#issuecomment-7767959195",
+      "isMinimized": false,
+      "minimizedReason": null
+    }
+  ],
+  "reviews": [],
+  "reviewThreads": [],
+  "timeline": [
+    {
+      "__typename": "CrossReferencedEvent",
+      "id": "CRE_kwDOLUl0f88AAAAG0n5SlQ",
+      "actor": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "createdAt": "2026-12-11T09:50:33Z",
+      "isCrossRepository": false,
+      "url": "https://github.com/v1docq/FedCore/pull/240#ref-pullrequest-6941768498",
+      "referencedAt": "2026-12-11T09:50:32Z",
+      "willCloseTarget": false,
+      "source": {
+        "__typename": "PullRequest",
+        "number": 243,
+        "url": "https://github.com/v1docq/FedCore/pull/243"
+      }
+    },
+    {
+      "__typename": "CrossReferencedEvent",
+      "id": "CRE_kwDOLUl0f88AAAAG0oAAXw",
+      "actor": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "createdAt": "2026-12-11T09:51:06Z",
+      "isCrossRepository": false,
+      "url": "https://github.com/v1docq/FedCore/pull/240#ref-pullrequest-6765568729",
+      "referencedAt": "2026-12-11T09:51:05Z",
+      "willCloseTarget": false,
+      "source": {
+        "__typename": "PullRequest",
+        "number": 176,
+        "url": "https://github.com/v1docq/FedCore/pull/176"
+      }
+    },
+    {
+      "__typename": "IssueComment",
+      "id": "IC_kwDOLUl0f88AAAABzUcAnQ",
+      "url": "https://github.com/v1docq/FedCore/pull/240#issuecomment-7738949789",
+      "createdAt": "2026-12-15T14:50:05Z"
+    },
+    {
+      "__typename": "CrossReferencedEvent",
+      "id": "CRE_kwDOLUl0f88AAAAHLGO5UA",
+      "actor": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "createdAt": "2026-12-16T10:46:54Z",
+      "isCrossRepository": false,
+      "url": "https://github.com/v1docq/FedCore/pull/240#ref-pullrequest-6941731159",
+      "referencedAt": "2026-12-16T10:46:53Z",
+      "willCloseTarget": false,
+      "source": {
+        "__typename": "PullRequest",
+        "number": 178,
+        "url": "https://github.com/v1docq/FedCore/pull/178"
+      }
+    },
+    {
+      "__typename": "IssueComment",
+      "id": "IC_kwDOLUl0f88AAAABzwGmmw",
+      "url": "https://github.com/v1docq/FedCore/pull/240#issuecomment-7767959195",
+      "createdAt": "2026-12-16T10:48:32Z"
+    },
+    {
+      "__typename": "ReferencedEvent",
+      "id": "REFE_lADOLUl0f88AAAABncL0ys8AAAAJN2Y_sw",
+      "actor": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "createdAt": "2026-12-16T13:33:29Z",
+      "isCrossRepository": false,
+      "isDirectReference": true,
+      "commit": {
+        "oid": "58fc25d9bb34b716dec6a53898af03448ccf0231",
+        "url": "https://github.com/v1docq/FedCore/commit/58fc25d9bb34b716dec6a53898af03448ccf0231"
+      }
+    },
+    {
+      "__typename": "CrossReferencedEvent",
+      "id": "CRE_kwDOLUl0f88AAAAHL0Eipw",
+      "actor": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "createdAt": "2026-12-16T14:05:08Z",
+      "isCrossRepository": false,
+      "url": "https://github.com/v1docq/FedCore/pull/240#ref-pullrequest-6941751875",
+      "referencedAt": "2026-12-16T14:05:07Z",
+      "willCloseTarget": false,
+      "source": {
+        "__typename": "PullRequest",
+        "number": 208,
+        "url": "https://github.com/v1docq/FedCore/pull/208"
+      }
+    }
+  ],
+  "counts": {
+    "comments": 2,
+    "reviews": 0,
+    "reviewThreads": 0,
+    "timeline": 7,
+    "reviewComments": 0
+  }
+}

@@ -1,0 +1,199 @@
+{
+  "schemaVersion": 1,
+  "repository": "v1docq/FedCore",
+  "capturedAt": "2026-12-22T13:28:41Z",
+  "pullRequest": {
+    "id": "PR_kwDOLUl0f88AAAABWBJDqA",
+    "databaseId": 5772559272,
+    "fullDatabaseId": "5772559272",
+    "number": 239,
+    "title": "Измерение пакетов ORT и отбор по фронту Парето",
+    "url": "https://github.com/v1docq/FedCore/pull/239",
+    "permalink": "https://github.com/v1docq/FedCore/pull/239",
+    "body": "Измерение пакетов ORT и отбор по фронту Парето. Изменения перенесены из зафиксированной ревизии. Объём по локальному Git составляет 1 363 строк в 17 файлах.\n\nЦелевая ветка содержит предыдущие изменения серии. [PR №237](https://github.com/v1docq/FedCore/pull/237)\n\nВ числе файлов «contracts.py», «backend.py». Исправлен порядок проверки допустимости на полной истории. Для старого архива без полной истории исход выбора остаётся неоднозначным. p95 и throughput имеют отдельные допуски.\n\n[Задача №169](https://github.com/v1docq/FedCore/issues/169) · [Задача №170](https://github.com/v1docq/FedCore/issues/170)\n\n[Исходный PR №175](https://github.com/v1docq/FedCore/pull/175) · [Коммиты этапа 45b50d7..626df8e](https://github.com/v1docq/FedCore/compare/45b50d7...626df8e) · [Ревью, архив и история решений](https://github.com/v1docq/FedCore/pull/178)",
+    "author": {
+      "__typename": "User",
+      "login": "v1docq",
+      "url": "https://github.com/v1docq",
+      "id": "MDQ6VXNlcjQ4ODY3Njgw"
+    },
+    "authorAssociation": "OWNER",
+    "createdAt": "2026-12-11T09:50:25Z",
+    "updatedAt": "2026-12-16T14:05:35Z",
+    "publishedAt": "2026-12-11T09:50:25Z",
+    "lastEditedAt": null,
+    "closedAt": null,
+    "mergedAt": null,
+    "state": "OPEN",
+    "isDraft": true,
+    "reviewDecision": null,
+    "isCrossRepository": false,
+    "baseRefName": "split/140-plus/local-qonly",
+    "baseRefOid": "8b5140b07da50204c07465ca7e50c7d09702b5c7",
+    "baseRepository": {
+      "nameWithOwner": "v1docq/FedCore",
+      "url": "https://github.com/v1docq/FedCore",
+      "visibility": "PUBLIC"
+    },
+    "headRefName": "split/140-plus/local-inference-pareto",
+    "headRefOid": "5b3786159cdbdf7f2d172ac8a7be7d6f721df3c8",
+    "headRepository": {
+      "nameWithOwner": "v1docq/FedCore",
+      "url": "https://github.com/v1docq/FedCore",
+      "visibility": "PUBLIC"
+    },
+    "labels": [],
+    "assignees": []
+  },
+  "comments": [
+    {
+      "id": "IC_kwDOLUl0f88AAAABzUb8mQ",
+      "databaseId": 7738948761,
+      "fullDatabaseId": "7738948761",
+      "author": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "authorAssociation": "OWNER",
+      "body": "Исправления повторного ревью в `eb4353b`. Отбор требует полного журнала оплаченных оценок. Если в архиве есть пропуск или неизвестный исход, итог сравнения остаётся неопределённым. Квитанции измерений проверяются по исходной конфигурации, двум окнам и роли пакета. В старом архиве повторная сверка отклонила p95 для пакета из одного входа и подтвердила допуск пропускной способности для пакета из 128 входов.\n\nНа CPU прошли 48 проверок отбора, измерений и серии. После последней правки повторно прошли 16 целевых проверок. В унаследованной проверке установки пакета калибровка MoE теперь гарантированно охватывает обоих сохраняемых экспертов. Сборка wheel и sdist, установка и проверка вне исходного дерева прошли локально. Исправлена гонка при штатном завершении дочернего дерева на Windows. Супервизор сохраняет известные процессы под надзором и отклоняет новые живые процессы, если родитель исчез до подтверждения. Прошли 18 регрессий супервизора и 30 повторных вызовов нативной проверки. Объём PR составляет 1 531 строку. [Исходный PR №175](https://github.com/v1docq/FedCore/pull/175)\n\nПолный CPU CI прошёл на Linux и Windows с Python 3.10 и 3.11. Сборка и установка wheel и sdist вне исходного дерева прошли. [CI на №242](https://github.com/v1docq/FedCore/actions/runs/49564250689) · [CI на №243](https://github.com/v1docq/FedCore/actions/runs/49564250681)",
+      "createdAt": "2026-12-15T14:50:02Z",
+      "updatedAt": "2026-12-15T14:50:02Z",
+      "publishedAt": "2026-12-15T14:50:02Z",
+      "lastEditedAt": null,
+      "url": "https://github.com/v1docq/FedCore/pull/239#issuecomment-7738948761",
+      "isMinimized": false,
+      "minimizedReason": null
+    },
+    {
+      "id": "IC_kwDOLUl0f88AAAABzwGj-A",
+      "databaseId": 7767958520,
+      "fullDatabaseId": "7767958520",
+      "author": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "authorAssociation": "OWNER",
+      "body": "Связал №175.3 с повторной проверкой исходных окон измерения, а №167.9 — с восстановлением допустимого кандидата до расчёта доминирования. Целевые CPU-проверки прошли. [№167](https://github.com/v1docq/FedCore/pull/167) · [№175](https://github.com/v1docq/FedCore/pull/175) · [Таблица соответствий в №178](https://github.com/v1docq/FedCore/pull/178#issuecomment-7767911042)",
+      "createdAt": "2026-12-16T10:48:31Z",
+      "updatedAt": "2026-12-16T10:48:31Z",
+      "publishedAt": "2026-12-16T10:48:31Z",
+      "lastEditedAt": null,
+      "url": "https://github.com/v1docq/FedCore/pull/239#issuecomment-7767958520",
+      "isMinimized": false,
+      "minimizedReason": null
+    },
+    {
+      "id": "IC_kwDOLUl0f88AAAABz1QiSg",
+      "databaseId": 7773364810,
+      "fullDatabaseId": "7773364810",
+      "author": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "authorAssociation": "OWNER",
+      "body": "В [`5b37861`](https://github.com/v1docq/FedCore/commit/5b3786159cdbdf7f2d172ac8a7be7d6f721df3c8) исправлена гонка штатного завершения супервизора Windows. При успешном выходе запускающего процесса допускается ещё один опрос через 50 мс внутри исходного срока. Реальный живой потомок по-прежнему приводит к отказу и очистке. Прошли 22 теста супервизора и 24 повтора нативного сценария. Обе финальные ветки включают это исправление. [CI №242](https://github.com/v1docq/FedCore/actions/runs/49809576841) · [CI №243](https://github.com/v1docq/FedCore/actions/runs/49809657210)\n\n[Сводка и все 36 ревизий](https://github.com/v1docq/FedCore/pull/208#issuecomment-7773351532)",
+      "createdAt": "2026-12-16T14:05:35Z",
+      "updatedAt": "2026-12-16T14:05:35Z",
+      "publishedAt": "2026-12-16T14:05:35Z",
+      "lastEditedAt": null,
+      "url": "https://github.com/v1docq/FedCore/pull/239#issuecomment-7773364810",
+      "isMinimized": false,
+      "minimizedReason": null
+    }
+  ],
+  "reviews": [],
+  "reviewThreads": [],
+  "timeline": [
+    {
+      "__typename": "CrossReferencedEvent",
+      "id": "CRE_kwDOLUl0f88AAAAG0n_t-g",
+      "actor": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "createdAt": "2026-12-11T09:51:04Z",
+      "isCrossRepository": false,
+      "url": "https://github.com/v1docq/FedCore/pull/239#ref-pullrequest-6765568002",
+      "referencedAt": "2026-12-11T09:51:03Z",
+      "willCloseTarget": false,
+      "source": {
+        "__typename": "PullRequest",
+        "number": 175,
+        "url": "https://github.com/v1docq/FedCore/pull/175"
+      }
+    },
+    {
+      "__typename": "IssueComment",
+      "id": "IC_kwDOLUl0f88AAAABzUb8mQ",
+      "url": "https://github.com/v1docq/FedCore/pull/239#issuecomment-7738948761",
+      "createdAt": "2026-12-15T14:50:02Z"
+    },
+    {
+      "__typename": "CrossReferencedEvent",
+      "id": "CRE_kwDOLUl0f88AAAAHLGO5Tw",
+      "actor": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "createdAt": "2026-12-16T10:46:54Z",
+      "isCrossRepository": false,
+      "url": "https://github.com/v1docq/FedCore/pull/239#ref-pullrequest-6941731159",
+      "referencedAt": "2026-12-16T10:46:53Z",
+      "willCloseTarget": false,
+      "source": {
+        "__typename": "PullRequest",
+        "number": 178,
+        "url": "https://github.com/v1docq/FedCore/pull/178"
+      }
+    },
+    {
+      "__typename": "IssueComment",
+      "id": "IC_kwDOLUl0f88AAAABzwGj-A",
+      "url": "https://github.com/v1docq/FedCore/pull/239#issuecomment-7767958520",
+      "createdAt": "2026-12-16T10:48:31Z"
+    },
+    {
+      "__typename": "CrossReferencedEvent",
+      "id": "CRE_kwDOLUl0f88AAAAHL0Eipg",
+      "actor": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "createdAt": "2026-12-16T14:05:08Z",
+      "isCrossRepository": false,
+      "url": "https://github.com/v1docq/FedCore/pull/239#ref-pullrequest-6941751875",
+      "referencedAt": "2026-12-16T14:05:07Z",
+      "willCloseTarget": false,
+      "source": {
+        "__typename": "PullRequest",
+        "number": 208,
+        "url": "https://github.com/v1docq/FedCore/pull/208"
+      }
+    },
+    {
+      "__typename": "IssueComment",
+      "id": "IC_kwDOLUl0f88AAAABz1QiSg",
+      "url": "https://github.com/v1docq/FedCore/pull/239#issuecomment-7773364810",
+      "createdAt": "2026-12-16T14:05:35Z"
+    }
+  ],
+  "counts": {
+    "comments": 3,
+    "reviews": 0,
+    "reviewThreads": 0,
+    "timeline": 6,
+    "reviewComments": 0
+  }
+}

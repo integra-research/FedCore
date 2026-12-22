@@ -1,0 +1,286 @@
+{
+  "schemaVersion": 1,
+  "repository": "v1docq/FedCore",
+  "capturedAt": "2026-12-22T13:28:18Z",
+  "pullRequest": {
+    "id": "PR_kwDOLUl0f88AAAABTzduNQ",
+    "databaseId": 5624000053,
+    "fullDatabaseId": "5624000053",
+    "number": 175,
+    "title": "Локальный протокол Q-only, фронта Парето и инференса",
+    "url": "https://github.com/v1docq/FedCore/pull/175",
+    "permalink": "https://github.com/v1docq/FedCore/pull/175",
+    "body": "## Реализация\n\n- Исполнитель Q-only использует прежние M0, роли данных и ленту восстановления. Он сравнивает два варианта размещения Q/DQ на одних восстановленных весах.\n- Замеры ORT сохраняют задержки запросов batch 1 и длительности блоков batch 128. Допуск проверяет фактическое размещение операций и повторяемость двух независимых окон.\n- Фронт учитывает качество, физические байты и принадлежность к профилю. Отбор по лимитам связывает финалистов с проверенными квитанциями `Vsearch`.\n\n## Локальные результаты 3 декабря\n\n- При batch 128 гибрид прунинг → SVD → PTQ увеличил пропускную способность с 119,62 до 167,95 изображений/с на CPU. Результат прошёл A/A и межоконный допуск. Прирост составил 40,4%.\n- Наблюдаемые p95 при batch 1 составили 11,242 мс у Dense и 7,046 мс у гибрида. Итоговый A/A гибрида во втором окне вышел за порог. p95 остаётся диагностикой.\n- Трёхцелевой фронт по CE, полным байтам и пропускной способности включает две измеренные модели. Прежний двумерный отбор проверен по 11 сохранённым пакетам.\n- После разрешённого отключения порога по проценту загрузки Q-only прошёл допуск RTX 4080. Выполнены 200 SGD, два экспорта на одних восстановленных весах и две оценки по 4 000 строк `Vsearch`. Собраны все 12 циклов. Самый долгий стандартный цикл занял 63,760 с при пороге 100 с. Пилот открыл перебор 3×3 и поиск.\n\n[Результаты первого пакета](docs/heterogeneous_compression/LOCAL_PARETO_FIRST_RUN_2026-12-03.md) · [Протокол измерений](docs/heterogeneous_compression/LOCAL_PARETO_METRICS.md)\n\nСвязанные задачи #168, #169 и #170. От этой ветки зависит #176.",
+    "author": {
+      "__typename": "User",
+      "login": "v1docq",
+      "url": "https://github.com/v1docq",
+      "id": "MDQ6VXNlcjQ4ODY3Njgw"
+    },
+    "authorAssociation": "OWNER",
+    "createdAt": "2026-12-03T09:47:59Z",
+    "updatedAt": "2026-12-16T10:48:05Z",
+    "publishedAt": "2026-12-03T09:47:59Z",
+    "lastEditedAt": "2026-12-03T11:49:39Z",
+    "closedAt": null,
+    "mergedAt": null,
+    "state": "OPEN",
+    "isDraft": true,
+    "reviewDecision": null,
+    "isCrossRepository": false,
+    "baseRefName": "integration/heterogeneous-compression",
+    "baseRefOid": "f9567f960fce9ab5698ca3d89db812e4267868ec",
+    "baseRepository": {
+      "nameWithOwner": "v1docq/FedCore",
+      "url": "https://github.com/v1docq/FedCore",
+      "visibility": "PUBLIC"
+    },
+    "headRefName": "docs/fedcore-pareto-measurement",
+    "headRefOid": "626df8e22e31f6278ce0aa3a0572253b5eb390ee",
+    "headRepository": {
+      "nameWithOwner": "v1docq/FedCore",
+      "url": "https://github.com/v1docq/FedCore",
+      "visibility": "PUBLIC"
+    },
+    "labels": [],
+    "assignees": []
+  },
+  "comments": [
+    {
+      "id": "IC_kwDOLUl0f88AAAABxfuQTg",
+      "databaseId": 7616565326,
+      "fullDatabaseId": "7616565326",
+      "author": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "authorAssociation": "OWNER",
+      "body": "### Декомпозиция исходного PR №175\n\nВыделены допуск Q-only и измерение инференса с отбором по фронту Парето. Ревью зафиксировало неоднозначность выбора по прежнему архиву без полной истории.\n\nНовые связанные черновики\n\n- [№237 Проверка допуска и продолжение Q-only](https://github.com/v1docq/FedCore/pull/237) · 324 строк\n\n- [№239 Измерение пакетов ORT и отбор по фронту Парето](https://github.com/v1docq/FedCore/pull/239) · 1 363 строк\n\n[Отчёт ревью, указатель исходных комментариев и каталог архива](https://github.com/v1docq/FedCore/pull/178).",
+      "createdAt": "2026-12-11T09:51:03Z",
+      "updatedAt": "2026-12-11T09:51:03Z",
+      "publishedAt": "2026-12-11T09:51:03Z",
+      "lastEditedAt": null,
+      "url": "https://github.com/v1docq/FedCore/pull/175#issuecomment-7616565326",
+      "isMinimized": false,
+      "minimizedReason": null
+    },
+    {
+      "id": "IC_kwDOLUl0f88AAAABzwF0HA",
+      "databaseId": 7767946268,
+      "fullDatabaseId": "7767946268",
+      "author": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "authorAssociation": "OWNER",
+      "body": "Сверка исходного №175 зафиксировала владельцев трёх замечаний. №175.1 и №175.2 относятся к №237. Проверки отклоняют подмену длительности и последовательности входов для восстановления. №175.3 относится к №239. При повторном отборе допуск метрики пересчитывается по квитанциям двух окон. Целевые CPU-проверки прошли на `fb28747`. [№237](https://github.com/v1docq/FedCore/pull/237) · [№239](https://github.com/v1docq/FedCore/pull/239) · [Таблица соответствий в №178](https://github.com/v1docq/FedCore/pull/178#issuecomment-7767911042)",
+      "createdAt": "2026-12-16T10:48:05Z",
+      "updatedAt": "2026-12-16T10:48:05Z",
+      "publishedAt": "2026-12-16T10:48:05Z",
+      "lastEditedAt": null,
+      "url": "https://github.com/v1docq/FedCore/pull/175#issuecomment-7767946268",
+      "isMinimized": false,
+      "minimizedReason": null
+    }
+  ],
+  "reviews": [],
+  "reviewThreads": [],
+  "timeline": [
+    {
+      "__typename": "CrossReferencedEvent",
+      "id": "CRE_kwDOLUl0f88AAAAGSSthBA",
+      "actor": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "createdAt": "2026-12-03T09:48:02Z",
+      "isCrossRepository": false,
+      "url": "https://github.com/v1docq/FedCore/pull/175#ref-pullrequest-6765568729",
+      "referencedAt": "2026-12-03T09:48:01Z",
+      "willCloseTarget": false,
+      "source": {
+        "__typename": "PullRequest",
+        "number": 176,
+        "url": "https://github.com/v1docq/FedCore/pull/176"
+      }
+    },
+    {
+      "__typename": "CrossReferencedEvent",
+      "id": "CRE_kwDOLUl0f88AAAAGSSuBGQ",
+      "actor": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "createdAt": "2026-12-03T09:48:04Z",
+      "isCrossRepository": false,
+      "url": "https://github.com/v1docq/FedCore/pull/175#ref-pullrequest-6765569335",
+      "referencedAt": "2026-12-03T09:48:03Z",
+      "willCloseTarget": false,
+      "source": {
+        "__typename": "PullRequest",
+        "number": 177,
+        "url": "https://github.com/v1docq/FedCore/pull/177"
+      }
+    },
+    {
+      "__typename": "CrossReferencedEvent",
+      "id": "CRE_kwDOLUl0f88AAAAGSS1TxQ",
+      "actor": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "createdAt": "2026-12-03T09:48:37Z",
+      "isCrossRepository": false,
+      "url": "https://github.com/v1docq/FedCore/pull/175#ref-issue-6765433413",
+      "referencedAt": "2026-12-03T09:48:36Z",
+      "willCloseTarget": false,
+      "source": {
+        "__typename": "Issue",
+        "number": 168,
+        "url": "https://github.com/v1docq/FedCore/issues/168"
+      }
+    },
+    {
+      "__typename": "CrossReferencedEvent",
+      "id": "CRE_kwDOLUl0f88AAAAGSS1qFg",
+      "actor": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "createdAt": "2026-12-03T09:48:38Z",
+      "isCrossRepository": false,
+      "url": "https://github.com/v1docq/FedCore/pull/175#ref-issue-6765453848",
+      "referencedAt": "2026-12-03T09:48:37Z",
+      "willCloseTarget": false,
+      "source": {
+        "__typename": "Issue",
+        "number": 169,
+        "url": "https://github.com/v1docq/FedCore/issues/169"
+      }
+    },
+    {
+      "__typename": "CrossReferencedEvent",
+      "id": "CRE_kwDOLUl0f88AAAAGSS15rg",
+      "actor": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "createdAt": "2026-12-03T09:48:39Z",
+      "isCrossRepository": false,
+      "url": "https://github.com/v1docq/FedCore/pull/175#ref-issue-6765454236",
+      "referencedAt": "2026-12-03T09:48:39Z",
+      "willCloseTarget": false,
+      "source": {
+        "__typename": "Issue",
+        "number": 170,
+        "url": "https://github.com/v1docq/FedCore/issues/170"
+      }
+    },
+    {
+      "__typename": "RenamedTitleEvent",
+      "id": "RTE_lADOLUl0f88AAAABk0JgAs8AAAAI3U6hKg",
+      "actor": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "createdAt": "2026-12-03T10:17:10Z",
+      "previousTitle": "[Спецификация] Локальный протокол Q-only, фронта и инференса",
+      "currentTitle": "Локальный протокол Q-only, фронта Парето и инференса"
+    },
+    {
+      "__typename": "CrossReferencedEvent",
+      "id": "CRE_kwDOLUl0f88AAAAG0ndl9w",
+      "actor": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "createdAt": "2026-12-11T09:48:19Z",
+      "isCrossRepository": false,
+      "url": "https://github.com/v1docq/FedCore/pull/175#ref-pullrequest-6941731159",
+      "referencedAt": "2026-12-11T09:48:18Z",
+      "willCloseTarget": false,
+      "source": {
+        "__typename": "PullRequest",
+        "number": 178,
+        "url": "https://github.com/v1docq/FedCore/pull/178"
+      }
+    },
+    {
+      "__typename": "CrossReferencedEvent",
+      "id": "CRE_kwDOLUl0f88AAAAG0n3PTQ",
+      "actor": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "createdAt": "2026-12-11T09:50:23Z",
+      "isCrossRepository": false,
+      "url": "https://github.com/v1docq/FedCore/pull/175#ref-pullrequest-6941765365",
+      "referencedAt": "2026-12-11T09:50:22Z",
+      "willCloseTarget": false,
+      "source": {
+        "__typename": "PullRequest",
+        "number": 237,
+        "url": "https://github.com/v1docq/FedCore/pull/237"
+      }
+    },
+    {
+      "__typename": "CrossReferencedEvent",
+      "id": "CRE_kwDOLUl0f88AAAAG0n35LA",
+      "actor": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "createdAt": "2026-12-11T09:50:26Z",
+      "isCrossRepository": false,
+      "url": "https://github.com/v1docq/FedCore/pull/175#ref-pullrequest-6941766378",
+      "referencedAt": "2026-12-11T09:50:25Z",
+      "willCloseTarget": false,
+      "source": {
+        "__typename": "PullRequest",
+        "number": 239,
+        "url": "https://github.com/v1docq/FedCore/pull/239"
+      }
+    },
+    {
+      "__typename": "IssueComment",
+      "id": "IC_kwDOLUl0f88AAAABxfuQTg",
+      "url": "https://github.com/v1docq/FedCore/pull/175#issuecomment-7616565326",
+      "createdAt": "2026-12-11T09:51:03Z"
+    },
+    {
+      "__typename": "IssueComment",
+      "id": "IC_kwDOLUl0f88AAAABzwF0HA",
+      "url": "https://github.com/v1docq/FedCore/pull/175#issuecomment-7767946268",
+      "createdAt": "2026-12-16T10:48:05Z"
+    }
+  ],
+  "counts": {
+    "comments": 2,
+    "reviews": 0,
+    "reviewThreads": 0,
+    "timeline": 11,
+    "reviewComments": 0
+  }
+}

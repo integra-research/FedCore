@@ -1,0 +1,160 @@
+{
+  "schemaVersion": 1,
+  "repository": "v1docq/FedCore",
+  "capturedAt": "2026-12-22T13:28:37Z",
+  "pullRequest": {
+    "id": "PR_kwDOLUl0f88AAAABWBI2CQ",
+    "databaseId": 5772555785,
+    "fullDatabaseId": "5772555785",
+    "number": 230,
+    "title": "Контракты, рецепты и поддержка экспорта гетерогенного CV-сжатия",
+    "url": "https://github.com/v1docq/FedCore/pull/230",
+    "permalink": "https://github.com/v1docq/FedCore/pull/230",
+    "body": "Контракты, рецепты и поддержка экспорта гетерогенного CV-сжатия. Изменения перенесены из зафиксированной ревизии. Объём по локальному Git составляет 2 856 строк в 20 файлах.\n\nЦелевая ветка содержит предыдущие изменения серии. [split/140-plus/quant-pilots-02](https://github.com/v1docq/FedCore/tree/split/140-plus/quant-pilots-02)\n\nВ числе файлов «contracts.py», «policy.py». Исходный выбор финалистов в №167 теряет часть точек при проверке Top-1 после доминирования. Исправление для полной истории входит в серию №175.\n\nЭто часть 1 из 2 этапа. Часть входов и прикладных проверок может появляться в соседних черновиках этапа.\n\n[Исходный PR №167](https://github.com/v1docq/FedCore/pull/167) · [Коммиты этапа 7431c1c..0b062cb](https://github.com/v1docq/FedCore/compare/7431c1c...0b062cb) · [Ревью, архив и история решений](https://github.com/v1docq/FedCore/pull/178)",
+    "author": {
+      "__typename": "User",
+      "login": "v1docq",
+      "url": "https://github.com/v1docq",
+      "id": "MDQ6VXNlcjQ4ODY3Njgw"
+    },
+    "authorAssociation": "OWNER",
+    "createdAt": "2026-12-11T09:50:10Z",
+    "updatedAt": "2026-12-16T13:32:50Z",
+    "publishedAt": "2026-12-11T09:50:10Z",
+    "lastEditedAt": null,
+    "closedAt": null,
+    "mergedAt": null,
+    "state": "OPEN",
+    "isDraft": true,
+    "reviewDecision": null,
+    "isCrossRepository": false,
+    "baseRefName": "split/140-plus/quant-pilots-02",
+    "baseRefOid": "0a832da1cb5c9e54e51b51fc103614e24395ce7d",
+    "baseRepository": {
+      "nameWithOwner": "v1docq/FedCore",
+      "url": "https://github.com/v1docq/FedCore",
+      "visibility": "PUBLIC"
+    },
+    "headRefName": "split/140-plus/cv-recipes-01",
+    "headRefOid": "3961461acbe4679001cba4c6e6198aa2efd72e93",
+    "headRepository": {
+      "nameWithOwner": "v1docq/FedCore",
+      "url": "https://github.com/v1docq/FedCore",
+      "visibility": "PUBLIC"
+    },
+    "labels": [],
+    "assignees": []
+  },
+  "comments": [],
+  "reviews": [],
+  "reviewThreads": [],
+  "timeline": [
+    {
+      "__typename": "CrossReferencedEvent",
+      "id": "CRE_kwDOLUl0f88AAAAG0n1JBQ",
+      "actor": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "createdAt": "2026-12-11T09:50:13Z",
+      "isCrossRepository": false,
+      "url": "https://github.com/v1docq/FedCore/pull/230#ref-pullrequest-6941762617",
+      "referencedAt": "2026-12-11T09:50:12Z",
+      "willCloseTarget": false,
+      "source": {
+        "__typename": "PullRequest",
+        "number": 231,
+        "url": "https://github.com/v1docq/FedCore/pull/231"
+      }
+    },
+    {
+      "__typename": "CrossReferencedEvent",
+      "id": "CRE_kwDOLUl0f88AAAAG0n_hBw",
+      "actor": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "createdAt": "2026-12-11T09:51:03Z",
+      "isCrossRepository": false,
+      "url": "https://github.com/v1docq/FedCore/pull/230#ref-pullrequest-6166738268",
+      "referencedAt": "2026-12-11T09:51:02Z",
+      "willCloseTarget": false,
+      "source": {
+        "__typename": "PullRequest",
+        "number": 167,
+        "url": "https://github.com/v1docq/FedCore/pull/167"
+      }
+    },
+    {
+      "__typename": "CrossReferencedEvent",
+      "id": "CRE_kwDOLUl0f88AAAAHLGO5Rg",
+      "actor": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "createdAt": "2026-12-16T10:46:54Z",
+      "isCrossRepository": false,
+      "url": "https://github.com/v1docq/FedCore/pull/230#ref-pullrequest-6941731159",
+      "referencedAt": "2026-12-16T10:46:53Z",
+      "willCloseTarget": false,
+      "source": {
+        "__typename": "PullRequest",
+        "number": 178,
+        "url": "https://github.com/v1docq/FedCore/pull/178"
+      }
+    },
+    {
+      "__typename": "CrossReferencedEvent",
+      "id": "CRE_kwDOLUl0f88AAAAHLGhZkw",
+      "actor": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "createdAt": "2026-12-16T10:48:09Z",
+      "isCrossRepository": false,
+      "url": "https://github.com/v1docq/FedCore/pull/230#ref-pullrequest-6041934293",
+      "referencedAt": "2026-12-16T10:48:08Z",
+      "willCloseTarget": false,
+      "source": {
+        "__typename": "PullRequest",
+        "number": 166,
+        "url": "https://github.com/v1docq/FedCore/pull/166"
+      }
+    },
+    {
+      "__typename": "CrossReferencedEvent",
+      "id": "CRE_kwDOLUl0f88AAAAHL0EinQ",
+      "actor": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "createdAt": "2026-12-16T14:05:08Z",
+      "isCrossRepository": false,
+      "url": "https://github.com/v1docq/FedCore/pull/230#ref-pullrequest-6941751875",
+      "referencedAt": "2026-12-16T14:05:07Z",
+      "willCloseTarget": false,
+      "source": {
+        "__typename": "PullRequest",
+        "number": 208,
+        "url": "https://github.com/v1docq/FedCore/pull/208"
+      }
+    }
+  ],
+  "counts": {
+    "comments": 0,
+    "reviews": 0,
+    "reviewThreads": 0,
+    "timeline": 5,
+    "reviewComments": 0
+  }
+}

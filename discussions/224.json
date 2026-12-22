@@ -1,0 +1,193 @@
+{
+  "schemaVersion": 1,
+  "repository": "v1docq/FedCore",
+  "capturedAt": "2026-12-22T13:28:35Z",
+  "pullRequest": {
+    "id": "PR_kwDOLUl0f88AAAABWBIsUg",
+    "databaseId": 5772553298,
+    "fullDatabaseId": "5772553298",
+    "number": 224,
+    "title": "PTQ, QAT и восстановление факторов",
+    "url": "https://github.com/v1docq/FedCore/pull/224",
+    "permalink": "https://github.com/v1docq/FedCore/pull/224",
+    "body": "PTQ, QAT и восстановление факторов. Изменения перенесены из зафиксированной ревизии. Объём по локальному Git составляет 475 строк в 7 файлах.\n\nЦелевая ветка содержит предыдущие изменения серии. [split/140-plus/quant-storage](https://github.com/v1docq/FedCore/tree/split/140-plus/quant-storage)\n\nВ числе файлов «backend.py», «checkpoint.py». Ревью воспроизвело ошибку broadcasting у целей LoRA для предсказаний [B,1] и целей [B].\n\n[Задача №73](https://github.com/v1docq/FedCore/issues/73) · [Задача №164](https://github.com/v1docq/FedCore/issues/164)\n\n[Исходный PR №166](https://github.com/v1docq/FedCore/pull/166) · [Коммиты этапа 75f83e7..e23344d](https://github.com/v1docq/FedCore/compare/75f83e7...e23344d) · [Ревью, архив и история решений](https://github.com/v1docq/FedCore/pull/178)",
+    "author": {
+      "__typename": "User",
+      "login": "v1docq",
+      "url": "https://github.com/v1docq",
+      "id": "MDQ6VXNlcjQ4ODY3Njgw"
+    },
+    "authorAssociation": "OWNER",
+    "createdAt": "2026-12-11T09:49:59Z",
+    "updatedAt": "2026-12-16T14:05:21Z",
+    "publishedAt": "2026-12-11T09:49:59Z",
+    "lastEditedAt": null,
+    "closedAt": null,
+    "mergedAt": null,
+    "state": "OPEN",
+    "isDraft": true,
+    "reviewDecision": null,
+    "isCrossRepository": false,
+    "baseRefName": "split/140-plus/quant-storage",
+    "baseRefOid": "1062839d40a3597dca8c989135fc5f2f0c19ec17",
+    "baseRepository": {
+      "nameWithOwner": "v1docq/FedCore",
+      "url": "https://github.com/v1docq/FedCore",
+      "visibility": "PUBLIC"
+    },
+    "headRefName": "split/140-plus/quant-program",
+    "headRefOid": "d626a0a6324a5465c131ef8fa06d3bfdd783a43a",
+    "headRepository": {
+      "nameWithOwner": "v1docq/FedCore",
+      "url": "https://github.com/v1docq/FedCore",
+      "visibility": "PUBLIC"
+    },
+    "labels": [],
+    "assignees": []
+  },
+  "comments": [
+    {
+      "id": "IC_kwDOLUl0f88AAAABzwGWUQ",
+      "databaseId": 7767955025,
+      "fullDatabaseId": "7767955025",
+      "author": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "authorAssociation": "OWNER",
+      "body": "Исправил №224.1 и его повторы №166.2 и №167.10. Для MSE проверяю совпадение форм предсказаний и целей до шага оптимизатора. Оба исходных сценария с формами `[2,1]` и `[2]` доходили до SGD. Шесть CPU-проверок прошли после правки. [`fb28aec`](https://github.com/v1docq/FedCore/commit/fb28aec7c3aa119334c9b350a9d195a756be7946) · [№166](https://github.com/v1docq/FedCore/pull/166) · [№167](https://github.com/v1docq/FedCore/pull/167) · [Таблица соответствий в №178](https://github.com/v1docq/FedCore/pull/178#issuecomment-7767911042)",
+      "createdAt": "2026-12-16T10:48:24Z",
+      "updatedAt": "2026-12-16T10:48:24Z",
+      "publishedAt": "2026-12-16T10:48:24Z",
+      "lastEditedAt": null,
+      "url": "https://github.com/v1docq/FedCore/pull/224#issuecomment-7767955025",
+      "isMinimized": false,
+      "minimizedReason": null
+    },
+    {
+      "id": "IC_kwDOLUl0f88AAAABz1QIkA",
+      "databaseId": 7773358224,
+      "fullDatabaseId": "7773358224",
+      "author": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "authorAssociation": "OWNER",
+      "body": "В [`d626a0a`](https://github.com/v1docq/FedCore/commit/d626a0a6324a5465c131ef8fa06d3bfdd783a43a) совместил отказ при несовпадении формы MSE с обработкой первого пакета одноразового итератора и учётом шагов QAT. Целевые проверки QAT и восстановления факторов вошли в успешный CPU-набор №225. [CI №242](https://github.com/v1docq/FedCore/actions/runs/49809576841) · [CI №243](https://github.com/v1docq/FedCore/actions/runs/49809657210)\n\n[Сводка и все 36 ревизий](https://github.com/v1docq/FedCore/pull/208#issuecomment-7773351532)",
+      "createdAt": "2026-12-16T14:05:21Z",
+      "updatedAt": "2026-12-16T14:05:21Z",
+      "publishedAt": "2026-12-16T14:05:21Z",
+      "lastEditedAt": null,
+      "url": "https://github.com/v1docq/FedCore/pull/224#issuecomment-7773358224",
+      "isMinimized": false,
+      "minimizedReason": null
+    }
+  ],
+  "reviews": [],
+  "reviewThreads": [],
+  "timeline": [
+    {
+      "__typename": "CrossReferencedEvent",
+      "id": "CRE_kwDOLUl0f88AAAAG0n_QZQ",
+      "actor": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "createdAt": "2026-12-11T09:51:02Z",
+      "isCrossRepository": false,
+      "url": "https://github.com/v1docq/FedCore/pull/224#ref-pullrequest-6041934293",
+      "referencedAt": "2026-12-11T09:51:01Z",
+      "willCloseTarget": false,
+      "source": {
+        "__typename": "PullRequest",
+        "number": 166,
+        "url": "https://github.com/v1docq/FedCore/pull/166"
+      }
+    },
+    {
+      "__typename": "CrossReferencedEvent",
+      "id": "CRE_kwDOLUl0f88AAAAHLGO5Qw",
+      "actor": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "createdAt": "2026-12-16T10:46:54Z",
+      "isCrossRepository": false,
+      "url": "https://github.com/v1docq/FedCore/pull/224#ref-pullrequest-6941731159",
+      "referencedAt": "2026-12-16T10:46:53Z",
+      "willCloseTarget": false,
+      "source": {
+        "__typename": "PullRequest",
+        "number": 178,
+        "url": "https://github.com/v1docq/FedCore/pull/178"
+      }
+    },
+    {
+      "__typename": "CrossReferencedEvent",
+      "id": "CRE_kwDOLUl0f88AAAAHLGhIPw",
+      "actor": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "createdAt": "2026-12-16T10:48:08Z",
+      "isCrossRepository": false,
+      "url": "https://github.com/v1docq/FedCore/pull/224#ref-pullrequest-6166738268",
+      "referencedAt": "2026-12-16T10:48:07Z",
+      "willCloseTarget": false,
+      "source": {
+        "__typename": "PullRequest",
+        "number": 167,
+        "url": "https://github.com/v1docq/FedCore/pull/167"
+      }
+    },
+    {
+      "__typename": "IssueComment",
+      "id": "IC_kwDOLUl0f88AAAABzwGWUQ",
+      "url": "https://github.com/v1docq/FedCore/pull/224#issuecomment-7767955025",
+      "createdAt": "2026-12-16T10:48:24Z"
+    },
+    {
+      "__typename": "CrossReferencedEvent",
+      "id": "CRE_kwDOLUl0f88AAAAHL0Eilw",
+      "actor": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "createdAt": "2026-12-16T14:05:08Z",
+      "isCrossRepository": false,
+      "url": "https://github.com/v1docq/FedCore/pull/224#ref-pullrequest-6941751875",
+      "referencedAt": "2026-12-16T14:05:07Z",
+      "willCloseTarget": false,
+      "source": {
+        "__typename": "PullRequest",
+        "number": 208,
+        "url": "https://github.com/v1docq/FedCore/pull/208"
+      }
+    },
+    {
+      "__typename": "IssueComment",
+      "id": "IC_kwDOLUl0f88AAAABz1QIkA",
+      "url": "https://github.com/v1docq/FedCore/pull/224#issuecomment-7773358224",
+      "createdAt": "2026-12-16T14:05:21Z"
+    }
+  ],
+  "counts": {
+    "comments": 2,
+    "reviews": 0,
+    "reviewThreads": 0,
+    "timeline": 6,
+    "reviewComments": 0
+  }
+}

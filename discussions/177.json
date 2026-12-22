@@ -1,0 +1,219 @@
+{
+  "schemaVersion": 1,
+  "repository": "v1docq/FedCore",
+  "capturedAt": "2026-12-22T13:28:20Z",
+  "pullRequest": {
+    "id": "PR_kwDOLUl0f88AAAABTzdyrQ",
+    "databaseId": 5624001197,
+    "fullDatabaseId": "5624001197",
+    "number": 177,
+    "title": "Ветвь компенсации Conv2 и общие спектры весов G1",
+    "url": "https://github.com/v1docq/FedCore/pull/177",
+    "permalink": "https://github.com/v1docq/FedCore/pull/177",
+    "body": "## Реализация\n\n- В одном Conv2 можно задать основную низкоранговую ветвь и поправку. Они получают один вход и складываются в FP32 перед BatchNorm и штатной остаточной связью. В режиме PTQ поправка хранит вещественные веса.\n- Экспорт и независимая загрузка ONNX проверяют связи ветвей, физические формы факторов, остаточный переход и достижимость выхода модели. Контрольная точка с поправкой хранит конфигурацию версии 2. Загрузчик поддерживает существующие точки версии 1.\n- Ограниченное хранилище повторно использует тонкое SVD замороженных весов M0 для разных рангов. Паспорт связывает снимок с областью, точными координатами, версиями и калибровочными входами. При отказе построения новые записи откатываются.\n\n## Проверки\n\nНа общей вершине трёх черновиков прошла 151 проверка CPU в трёх отдельных процессах. Единый расширенный прогон ранее прервался с ошибкой доступа к памяти в Windows. Целевые проверки подтвердили совпадение логитов с основой при нулевой поправке, действительный ONNX с двумя ветвями в FP32 и PTQ, совпадение SVD с переиспользованием и без него, отказ при подмене координат и откат при ошибке.\n\nКачество при равных байтах, скорость инференса и окупаемость хранения спектров предстоит оценить на обученной модели.\n\n[Контракты, формулы и протокол](docs/heterogeneous_compression/LOCAL_PARETO_GRAPH.md)\n\nСвязанные задачи #173 и #174. База этого черновика — #176.",
+    "author": {
+      "__typename": "User",
+      "login": "v1docq",
+      "url": "https://github.com/v1docq",
+      "id": "MDQ6VXNlcjQ4ODY3Njgw"
+    },
+    "authorAssociation": "OWNER",
+    "createdAt": "2026-12-03T09:48:03Z",
+    "updatedAt": "2026-12-16T10:48:04Z",
+    "publishedAt": "2026-12-03T09:48:03Z",
+    "lastEditedAt": "2026-12-03T10:43:28Z",
+    "closedAt": null,
+    "mergedAt": null,
+    "state": "OPEN",
+    "isDraft": true,
+    "reviewDecision": null,
+    "isCrossRepository": false,
+    "baseRefName": "docs/fedcore-pareto-search",
+    "baseRefOid": "78d1df2d1f53b8923f939432db67c33b19c4ff84",
+    "baseRepository": {
+      "nameWithOwner": "v1docq/FedCore",
+      "url": "https://github.com/v1docq/FedCore",
+      "visibility": "PUBLIC"
+    },
+    "headRefName": "docs/fedcore-pareto-branches",
+    "headRefOid": "aa661cd297855ed83bcbaf07a6080c37711d33f3",
+    "headRepository": {
+      "nameWithOwner": "v1docq/FedCore",
+      "url": "https://github.com/v1docq/FedCore",
+      "visibility": "PUBLIC"
+    },
+    "labels": [],
+    "assignees": []
+  },
+  "comments": [
+    {
+      "id": "IC_kwDOLUl0f88AAAABxfuTOw",
+      "databaseId": 7616566075,
+      "fullDatabaseId": "7616566075",
+      "author": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "authorAssociation": "OWNER",
+      "body": "### Декомпозиция исходного PR №177\n\nПереносится одним черновиком от общего кода поиска, без зависимости от H1/H2. Замечание по независимой проверке FP32 и пространственной сетки ONNX сохранено в отчёте ревью.\n\nНовые связанные черновики\n\n- [№243 Остаточная ветвь Conv2 и общие спектры](https://github.com/v1docq/FedCore/pull/243) · 718 строк\n\n[Отчёт ревью, указатель исходных комментариев и каталог архива](https://github.com/v1docq/FedCore/pull/178).",
+      "createdAt": "2026-12-11T09:51:06Z",
+      "updatedAt": "2026-12-11T09:51:06Z",
+      "publishedAt": "2026-12-11T09:51:06Z",
+      "lastEditedAt": null,
+      "url": "https://github.com/v1docq/FedCore/pull/177#issuecomment-7616566075",
+      "isMinimized": false,
+      "minimizedReason": null
+    },
+    {
+      "id": "IC_kwDOLUl0f88AAAABzwFySg",
+      "databaseId": 7767945802,
+      "fullDatabaseId": "7767945802",
+      "author": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "authorAssociation": "OWNER",
+      "body": "Ветка базы `docs/fedcore-pareto-search` сейчас на `064ccec9`, общий предок исходного №177 — `78d1df2`. Узкий №243 ответвляется от №240. Все три замечания о FP32, пространственных координатах поправки Conv2 и происхождении спектров связаны с `ecbd99f`. Восемь проверок с ONNX Runtime прошли на `de89c31`. [№243](https://github.com/v1docq/FedCore/pull/243) · [Таблица соответствий в №178](https://github.com/v1docq/FedCore/pull/178#issuecomment-7767911042)",
+      "createdAt": "2026-12-16T10:48:04Z",
+      "updatedAt": "2026-12-16T10:48:04Z",
+      "publishedAt": "2026-12-16T10:48:04Z",
+      "lastEditedAt": null,
+      "url": "https://github.com/v1docq/FedCore/pull/177#issuecomment-7767945802",
+      "isMinimized": false,
+      "minimizedReason": null
+    }
+  ],
+  "reviews": [],
+  "reviewThreads": [],
+  "timeline": [
+    {
+      "__typename": "CrossReferencedEvent",
+      "id": "CRE_kwDOLUl0f88AAAAGSS23MA",
+      "actor": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "createdAt": "2026-12-03T09:48:44Z",
+      "isCrossRepository": false,
+      "url": "https://github.com/v1docq/FedCore/pull/177#ref-issue-6765479989",
+      "referencedAt": "2026-12-03T09:48:43Z",
+      "willCloseTarget": false,
+      "source": {
+        "__typename": "Issue",
+        "number": 173,
+        "url": "https://github.com/v1docq/FedCore/issues/173"
+      }
+    },
+    {
+      "__typename": "CrossReferencedEvent",
+      "id": "CRE_kwDOLUl0f88AAAAGSS3Mgg",
+      "actor": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "createdAt": "2026-12-03T09:48:45Z",
+      "isCrossRepository": false,
+      "url": "https://github.com/v1docq/FedCore/pull/177#ref-issue-6765480378",
+      "referencedAt": "2026-12-03T09:48:44Z",
+      "willCloseTarget": false,
+      "source": {
+        "__typename": "Issue",
+        "number": 174,
+        "url": "https://github.com/v1docq/FedCore/issues/174"
+      }
+    },
+    {
+      "__typename": "BaseRefChangedEvent",
+      "id": "BRCE_lADOLUl0f88AAAABk0JlN88AAAAI3XU_IQ",
+      "actor": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "createdAt": "2026-12-03T10:41:46Z",
+      "previousRefName": "integration/heterogeneous-compression",
+      "currentRefName": "docs/fedcore-pareto-search"
+    },
+    {
+      "__typename": "RenamedTitleEvent",
+      "id": "RTE_lADOLUl0f88AAAABk0JlN88AAAAI3XU6AQ",
+      "actor": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "createdAt": "2026-12-03T10:41:46Z",
+      "previousTitle": "[Спецификация] Проверить остаточную ветвь Conv и общую статистику",
+      "currentTitle": "Ветвь компенсации Conv2 и общие спектры весов G1"
+    },
+    {
+      "__typename": "CrossReferencedEvent",
+      "id": "CRE_kwDOLUl0f88AAAAG0ndl-Q",
+      "actor": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "createdAt": "2026-12-11T09:48:19Z",
+      "isCrossRepository": false,
+      "url": "https://github.com/v1docq/FedCore/pull/177#ref-pullrequest-6941731159",
+      "referencedAt": "2026-12-11T09:48:18Z",
+      "willCloseTarget": false,
+      "source": {
+        "__typename": "PullRequest",
+        "number": 178,
+        "url": "https://github.com/v1docq/FedCore/pull/178"
+      }
+    },
+    {
+      "__typename": "CrossReferencedEvent",
+      "id": "CRE_kwDOLUl0f88AAAAG0n5Skw",
+      "actor": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "createdAt": "2026-12-11T09:50:33Z",
+      "isCrossRepository": false,
+      "url": "https://github.com/v1docq/FedCore/pull/177#ref-pullrequest-6941768498",
+      "referencedAt": "2026-12-11T09:50:32Z",
+      "willCloseTarget": false,
+      "source": {
+        "__typename": "PullRequest",
+        "number": 243,
+        "url": "https://github.com/v1docq/FedCore/pull/243"
+      }
+    },
+    {
+      "__typename": "IssueComment",
+      "id": "IC_kwDOLUl0f88AAAABxfuTOw",
+      "url": "https://github.com/v1docq/FedCore/pull/177#issuecomment-7616566075",
+      "createdAt": "2026-12-11T09:51:06Z"
+    },
+    {
+      "__typename": "IssueComment",
+      "id": "IC_kwDOLUl0f88AAAABzwFySg",
+      "url": "https://github.com/v1docq/FedCore/pull/177#issuecomment-7767945802",
+      "createdAt": "2026-12-16T10:48:04Z"
+    }
+  ],
+  "counts": {
+    "comments": 2,
+    "reviews": 0,
+    "reviewThreads": 0,
+    "timeline": 8,
+    "reviewComments": 0
+  }
+}

@@ -1,0 +1,199 @@
+{
+  "schemaVersion": 1,
+  "repository": "v1docq/FedCore",
+  "capturedAt": "2026-12-22T13:28:42Z",
+  "pullRequest": {
+    "id": "PR_kwDOLUl0f88AAAABWBJKeg",
+    "databaseId": 5772561018,
+    "fullDatabaseId": "5772561018",
+    "number": 243,
+    "title": "Остаточная ветвь Conv2 и общие спектры",
+    "url": "https://github.com/v1docq/FedCore/pull/243",
+    "permalink": "https://github.com/v1docq/FedCore/pull/243",
+    "body": "Остаточная ветвь Conv2 и общие спектры. Изменения перенесены из зафиксированной ревизии. Объём по локальному Git составляет 718 строк в 11 файлах.\n\nЦелевая ветка содержит предыдущие изменения серии. [PR №240](https://github.com/v1docq/FedCore/pull/240)\n\nВ числе файлов «contracts.py», «compression_graph.py». Выделено отдельное ответвление от общего кода поиска. Ревью выявило, что независимая проверка ONNX должна закреплять FP32 поправки и параметры пространственной сетки. Численный выигрыш H3/H4 остаётся открытым.\n\n[Задача №173](https://github.com/v1docq/FedCore/issues/173) · [Задача №174](https://github.com/v1docq/FedCore/issues/174)\n\n[Исходный PR №177](https://github.com/v1docq/FedCore/pull/177) · [Коммиты этапа 78d1df2..aa661cd](https://github.com/v1docq/FedCore/compare/78d1df2...aa661cd) · [Ревью, архив и история решений](https://github.com/v1docq/FedCore/pull/178)",
+    "author": {
+      "__typename": "User",
+      "login": "v1docq",
+      "url": "https://github.com/v1docq",
+      "id": "MDQ6VXNlcjQ4ODY3Njgw"
+    },
+    "authorAssociation": "OWNER",
+    "createdAt": "2026-12-11T09:50:32Z",
+    "updatedAt": "2026-12-16T14:05:30Z",
+    "publishedAt": "2026-12-11T09:50:32Z",
+    "lastEditedAt": null,
+    "closedAt": null,
+    "mergedAt": null,
+    "state": "OPEN",
+    "isDraft": true,
+    "reviewDecision": null,
+    "isCrossRepository": false,
+    "baseRefName": "split/140-plus/pareto-survivors",
+    "baseRefOid": "d5be17e3f923a4cf1dd8d2693aad46729d99d8dd",
+    "baseRepository": {
+      "nameWithOwner": "v1docq/FedCore",
+      "url": "https://github.com/v1docq/FedCore",
+      "visibility": "PUBLIC"
+    },
+    "headRefName": "split/140-plus/cv-branches",
+    "headRefOid": "8683d603823b7877b36dbe5320fb9c33f143dd9d",
+    "headRepository": {
+      "nameWithOwner": "v1docq/FedCore",
+      "url": "https://github.com/v1docq/FedCore",
+      "visibility": "PUBLIC"
+    },
+    "labels": [],
+    "assignees": []
+  },
+  "comments": [
+    {
+      "id": "IC_kwDOLUl0f88AAAABzUb-pg",
+      "databaseId": 7738949286,
+      "fullDatabaseId": "7738949286",
+      "author": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "authorAssociation": "OWNER",
+      "body": "Исправления повторного ревью в `de89c31`. Проверка ONNX требует FP32 в ветви поправки Conv2, прямые соединения факторов и совпадающую геометрию обеих ветвей перед сложением. Кэш спектров принимает снимок только из расчёта по проверенным весам. Проверены эквивалентность вычисления с холодным и прогретым кэшем и отклонение подменённого снимка.\n\nВосемь CPU-регрессий прошли с реальным экспортом ONNX и ONNX Runtime. Объём PR составляет 757 строк. [Исходный PR №177](https://github.com/v1docq/FedCore/pull/177)\n\nПолный CPU CI прошёл на Linux и Windows с Python 3.10 и 3.11. Сборка и установка wheel и sdist вне исходного дерева прошли. [CI на №243](https://github.com/v1docq/FedCore/actions/runs/49564250681)",
+      "createdAt": "2026-12-15T14:50:03Z",
+      "updatedAt": "2026-12-15T14:50:03Z",
+      "publishedAt": "2026-12-15T14:50:03Z",
+      "lastEditedAt": null,
+      "url": "https://github.com/v1docq/FedCore/pull/243#issuecomment-7738949286",
+      "isMinimized": false,
+      "minimizedReason": null
+    },
+    {
+      "id": "IC_kwDOLUl0f88AAAABzwGoxg",
+      "databaseId": 7767959750,
+      "fullDatabaseId": "7767959750",
+      "author": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "authorAssociation": "OWNER",
+      "body": "Связал №177.1–3 с проверками вещественной поправки Conv2 и общего спектра. Восемь CPU-проверок с реальным ONNX Runtime прошли на `de89c31`. Исходная база №177 и фактическая ветка №243 зафиксированы в общей таблице. [№177](https://github.com/v1docq/FedCore/pull/177) · [Таблица соответствий в №178](https://github.com/v1docq/FedCore/pull/178#issuecomment-7767911042)",
+      "createdAt": "2026-12-16T10:48:34Z",
+      "updatedAt": "2026-12-16T10:48:34Z",
+      "publishedAt": "2026-12-16T10:48:34Z",
+      "lastEditedAt": null,
+      "url": "https://github.com/v1docq/FedCore/pull/243#issuecomment-7767959750",
+      "isMinimized": false,
+      "minimizedReason": null
+    },
+    {
+      "id": "IC_kwDOLUl0f88AAAABz1QZzg",
+      "databaseId": 7773362638,
+      "fullDatabaseId": "7773362638",
+      "author": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "authorAssociation": "OWNER",
+      "body": "На [`8683d60`](https://github.com/v1docq/FedCore/commit/8683d603823b7877b36dbe5320fb9c33f143dd9d) восстановлены общая база №240 и предки до №207. Прошли 43 проверки Conv2, ONNX Runtime, артефактов и супервизора. Отдельно прошли восемь проверок наследования, включая семь регрессий SVD. Полный CI прошёл на Linux и Windows с Python 3.10 и 3.11. [CI №243](https://github.com/v1docq/FedCore/actions/runs/49809657210)\n\n[Сводка и все 36 ревизий](https://github.com/v1docq/FedCore/pull/208#issuecomment-7773351532)",
+      "createdAt": "2026-12-16T14:05:30Z",
+      "updatedAt": "2026-12-16T14:05:30Z",
+      "publishedAt": "2026-12-16T14:05:30Z",
+      "lastEditedAt": null,
+      "url": "https://github.com/v1docq/FedCore/pull/243#issuecomment-7773362638",
+      "isMinimized": false,
+      "minimizedReason": null
+    }
+  ],
+  "reviews": [],
+  "reviewThreads": [],
+  "timeline": [
+    {
+      "__typename": "CrossReferencedEvent",
+      "id": "CRE_kwDOLUl0f88AAAAG0oANYA",
+      "actor": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "createdAt": "2026-12-11T09:51:07Z",
+      "isCrossRepository": false,
+      "url": "https://github.com/v1docq/FedCore/pull/243#ref-pullrequest-6765569335",
+      "referencedAt": "2026-12-11T09:51:06Z",
+      "willCloseTarget": false,
+      "source": {
+        "__typename": "PullRequest",
+        "number": 177,
+        "url": "https://github.com/v1docq/FedCore/pull/177"
+      }
+    },
+    {
+      "__typename": "IssueComment",
+      "id": "IC_kwDOLUl0f88AAAABzUb-pg",
+      "url": "https://github.com/v1docq/FedCore/pull/243#issuecomment-7738949286",
+      "createdAt": "2026-12-15T14:50:03Z"
+    },
+    {
+      "__typename": "CrossReferencedEvent",
+      "id": "CRE_kwDOLUl0f88AAAAHLGO5Uw",
+      "actor": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "createdAt": "2026-12-16T10:46:54Z",
+      "isCrossRepository": false,
+      "url": "https://github.com/v1docq/FedCore/pull/243#ref-pullrequest-6941731159",
+      "referencedAt": "2026-12-16T10:46:53Z",
+      "willCloseTarget": false,
+      "source": {
+        "__typename": "PullRequest",
+        "number": 178,
+        "url": "https://github.com/v1docq/FedCore/pull/178"
+      }
+    },
+    {
+      "__typename": "IssueComment",
+      "id": "IC_kwDOLUl0f88AAAABzwGoxg",
+      "url": "https://github.com/v1docq/FedCore/pull/243#issuecomment-7767959750",
+      "createdAt": "2026-12-16T10:48:34Z"
+    },
+    {
+      "__typename": "CrossReferencedEvent",
+      "id": "CRE_kwDOLUl0f88AAAAHL0Eiqg",
+      "actor": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "createdAt": "2026-12-16T14:05:08Z",
+      "isCrossRepository": false,
+      "url": "https://github.com/v1docq/FedCore/pull/243#ref-pullrequest-6941751875",
+      "referencedAt": "2026-12-16T14:05:07Z",
+      "willCloseTarget": false,
+      "source": {
+        "__typename": "PullRequest",
+        "number": 208,
+        "url": "https://github.com/v1docq/FedCore/pull/208"
+      }
+    },
+    {
+      "__typename": "IssueComment",
+      "id": "IC_kwDOLUl0f88AAAABz1QZzg",
+      "url": "https://github.com/v1docq/FedCore/pull/243#issuecomment-7773362638",
+      "createdAt": "2026-12-16T14:05:30Z"
+    }
+  ],
+  "counts": {
+    "comments": 3,
+    "reviews": 0,
+    "reviewThreads": 0,
+    "timeline": 6,
+    "reviewComments": 0
+  }
+}

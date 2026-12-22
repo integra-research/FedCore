@@ -1,0 +1,242 @@
+{
+  "schemaVersion": 1,
+  "repository": "v1docq/FedCore",
+  "capturedAt": "2026-12-22T13:28:31Z",
+  "pullRequest": {
+    "id": "PR_kwDOLUl0f88AAAABWBIVrw",
+    "databaseId": 5772547503,
+    "fullDatabaseId": "5772547503",
+    "number": 209,
+    "title": "Разреженные архитектуры, MoE и восстановление моделей",
+    "url": "https://github.com/v1docq/FedCore/pull/209",
+    "permalink": "https://github.com/v1docq/FedCore/pull/209",
+    "body": "Разреженные архитектуры, MoE и восстановление моделей. Изменения перенесены из зафиксированной ревизии. Объём по локальному Git составляет 2 422 строк в 23 файлах.\n\nЦелевая ветка содержит предыдущие изменения серии. [split/140-plus/sparse-01](https://github.com/v1docq/FedCore/tree/split/140-plus/sparse-01)\n\nВ числе файлов «moe.py», «test_sparse_architectures.py». Подробности применения и проверок закреплены в исходном этапе.\n\nЭто часть 2 из 4 этапа. Часть входов и прикладных проверок может появляться в соседних черновиках этапа.\n\n[Задача №141](https://github.com/v1docq/FedCore/issues/141) · [Задача №156](https://github.com/v1docq/FedCore/issues/156)\n\n[Исходный PR №140](https://github.com/v1docq/FedCore/pull/140) · [Коммиты этапа cd29823..03dbc0c](https://github.com/v1docq/FedCore/compare/cd29823...03dbc0c) · [Ревью, архив и история решений](https://github.com/v1docq/FedCore/pull/178)",
+    "author": {
+      "__typename": "User",
+      "login": "v1docq",
+      "url": "https://github.com/v1docq",
+      "id": "MDQ6VXNlcjQ4ODY3Njgw"
+    },
+    "authorAssociation": "OWNER",
+    "createdAt": "2026-12-11T09:49:35Z",
+    "updatedAt": "2026-12-21T12:20:37Z",
+    "publishedAt": "2026-12-11T09:49:35Z",
+    "lastEditedAt": null,
+    "closedAt": null,
+    "mergedAt": null,
+    "state": "OPEN",
+    "isDraft": false,
+    "reviewDecision": null,
+    "isCrossRepository": false,
+    "baseRefName": "split/140-plus/sparse-01",
+    "baseRefOid": "72532964557417f0952ee87b2890a3b4451ecf99",
+    "baseRepository": {
+      "nameWithOwner": "v1docq/FedCore",
+      "url": "https://github.com/v1docq/FedCore",
+      "visibility": "PUBLIC"
+    },
+    "headRefName": "split/140-plus/sparse-02",
+    "headRefOid": "794bfcd48ee09e28592c99e58b6be35512e9ce84",
+    "headRepository": {
+      "nameWithOwner": "v1docq/FedCore",
+      "url": "https://github.com/v1docq/FedCore",
+      "visibility": "PUBLIC"
+    },
+    "labels": [],
+    "assignees": []
+  },
+  "comments": [
+    {
+      "id": "IC_kwDOLUl0f88AAAAByyjwmg",
+      "databaseId": 7703425178,
+      "fullDatabaseId": "7703425178",
+      "author": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "authorAssociation": "OWNER",
+      "body": "**Самостоятельность Sparse и CI · `a9a6390`**\n\nДобавлен пакетный `__init__.py`. Задание `optional-llm` перечисляет тесты, уже доступные в №209. Проверка загрузки v4 перенесена к её регистрации в №210, сценарий исследования и проверки предобученных моделей — к исполнителям в №211.\n\nС закреплённой версией Transformers 4.44.2 прошли 70 CPU-проверок, включая Mixtral. Вклад составляет 2 158 строк.",
+      "createdAt": "2026-12-14T15:03:55Z",
+      "updatedAt": "2026-12-14T15:03:55Z",
+      "publishedAt": "2026-12-14T15:03:55Z",
+      "lastEditedAt": null,
+      "url": "https://github.com/v1docq/FedCore/pull/209#issuecomment-7703425178",
+      "isMinimized": false,
+      "minimizedReason": null
+    },
+    {
+      "id": "IC_kwDOLUl0f88AAAAB15RqlQ",
+      "databaseId": 7911795349,
+      "fullDatabaseId": "7911795349",
+      "author": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "authorAssociation": "OWNER",
+      "body": "### Подготовка к ревью по реестру исправлений\n\nВетка наследует актуальный №208 (`72532964`). Проверяемая ревизия `794bfcd48ee09e28592c99e58b6be35512e9ce84`, объём относительно базы — **2 208 строк**.\n\n- №209.1–2. Перепроверены ранее исправленные автономность задания `optional-llm`, пути трёх файлов тестов, состав `wheel` и `sdist` и публичные версии контракта (1–3). Все 81 обязательный путь присутствует в обоих архивах.\n- №209.3. Каждый калибровочный проход получает отдельную копию тензора. Размер копии проверяется до исполнения модели в профилях с ограничением рабочей памяти. Три регрессии подтверждают сохранность исходного входа при успехе и отказе, а также отказ при превышении бюджета.\n- №209.4. Проверена поставка связанных сценариев ограниченного запуска. Оба сценария появляются вместе с исполнителем в №211.\n\n**CPU.** Все три новых случая падали на прежнем коде и прошли после исправления. На объединённой ревизии 309 успешных локальных тестов, в том числе Sparse, MoE, LoSparse и наследуемые проверки. Для необязательных LLM-интеграций использована закреплённая версия `transformers 4.44.2`.\n\n**Полный CI.** [6 из 6 заданий успешно](https://github.com/v1docq/FedCore/actions/runs/50797037208) на указанной ревизии, включая установку пакета и `optional-llm`.\n\nПредыдущий этап — [№208](https://github.com/v1docq/FedCore/pull/208). Следующий — [№210](https://github.com/v1docq/FedCore/pull/210). Новые эксперименты не проводились.",
+      "createdAt": "2026-12-21T12:20:24Z",
+      "updatedAt": "2026-12-21T12:20:24Z",
+      "publishedAt": "2026-12-21T12:20:24Z",
+      "lastEditedAt": null,
+      "url": "https://github.com/v1docq/FedCore/pull/209#issuecomment-7911795349",
+      "isMinimized": false,
+      "minimizedReason": null
+    }
+  ],
+  "reviews": [],
+  "reviewThreads": [],
+  "timeline": [
+    {
+      "__typename": "CrossReferencedEvent",
+      "id": "CRE_kwDOLUl0f88AAAAG0n_GfQ",
+      "actor": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "createdAt": "2026-12-11T09:51:01Z",
+      "isCrossRepository": false,
+      "url": "https://github.com/v1docq/FedCore/pull/209#ref-pullrequest-5778500086",
+      "referencedAt": "2026-12-11T09:51:00Z",
+      "willCloseTarget": false,
+      "source": {
+        "__typename": "PullRequest",
+        "number": 140,
+        "url": "https://github.com/v1docq/FedCore/pull/140"
+      }
+    },
+    {
+      "__typename": "IssueComment",
+      "id": "IC_kwDOLUl0f88AAAAByyjwmg",
+      "url": "https://github.com/v1docq/FedCore/pull/209#issuecomment-7703425178",
+      "createdAt": "2026-12-14T15:03:55Z"
+    },
+    {
+      "__typename": "CrossReferencedEvent",
+      "id": "CRE_kwDOLUl0f88AAAAHLGO5NA",
+      "actor": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "createdAt": "2026-12-16T10:46:54Z",
+      "isCrossRepository": false,
+      "url": "https://github.com/v1docq/FedCore/pull/209#ref-pullrequest-6941731159",
+      "referencedAt": "2026-12-16T10:46:53Z",
+      "willCloseTarget": false,
+      "source": {
+        "__typename": "PullRequest",
+        "number": 178,
+        "url": "https://github.com/v1docq/FedCore/pull/178"
+      }
+    },
+    {
+      "__typename": "CrossReferencedEvent",
+      "id": "CRE_kwDOLUl0f88AAAAHL0EiiA",
+      "actor": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "createdAt": "2026-12-16T14:05:08Z",
+      "isCrossRepository": false,
+      "url": "https://github.com/v1docq/FedCore/pull/209#ref-pullrequest-6941751875",
+      "referencedAt": "2026-12-16T14:05:07Z",
+      "willCloseTarget": false,
+      "source": {
+        "__typename": "PullRequest",
+        "number": 208,
+        "url": "https://github.com/v1docq/FedCore/pull/208"
+      }
+    },
+    {
+      "__typename": "IssueComment",
+      "id": "IC_kwDOLUl0f88AAAAB15RqlQ",
+      "url": "https://github.com/v1docq/FedCore/pull/209#issuecomment-7911795349",
+      "createdAt": "2026-12-21T12:20:24Z"
+    },
+    {
+      "__typename": "ReadyForReviewEvent",
+      "id": "RFRE_lADOLUl0f88AAAABncK8Dc8AAAAJVwG0ig",
+      "actor": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "createdAt": "2026-12-21T12:20:32Z",
+      "url": "https://github.com/v1docq/FedCore/pull/209#event-40114435210"
+    },
+    {
+      "__typename": "ReviewRequestedEvent",
+      "id": "RRE_lADOLUl0f88AAAABncK8Dc8AAAAJVwHYYw",
+      "actor": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "createdAt": "2026-12-21T12:20:37Z",
+      "requestedReviewer": {
+        "__typename": "User",
+        "id": "U_kgDOBjFGTw",
+        "login": "leostre",
+        "url": "https://github.com/leostre"
+      }
+    },
+    {
+      "__typename": "CrossReferencedEvent",
+      "id": "CRE_kwDOLUl0f88AAAAHhcZdqw",
+      "actor": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "createdAt": "2026-12-21T12:22:45Z",
+      "isCrossRepository": false,
+      "url": "https://github.com/v1docq/FedCore/pull/209#ref-pullrequest-6941752730",
+      "referencedAt": "2026-12-21T12:22:44Z",
+      "willCloseTarget": false,
+      "source": {
+        "__typename": "PullRequest",
+        "number": 210,
+        "url": "https://github.com/v1docq/FedCore/pull/210"
+      }
+    },
+    {
+      "__typename": "CrossReferencedEvent",
+      "id": "CRE_kwDOLUl0f88AAAAHhcje6g",
+      "actor": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "createdAt": "2026-12-21T12:23:26Z",
+      "isCrossRepository": false,
+      "url": "https://github.com/v1docq/FedCore/pull/209#ref-pullrequest-6941753231",
+      "referencedAt": "2026-12-21T12:23:25Z",
+      "willCloseTarget": false,
+      "source": {
+        "__typename": "PullRequest",
+        "number": 211,
+        "url": "https://github.com/v1docq/FedCore/pull/211"
+      }
+    }
+  ],
+  "counts": {
+    "comments": 2,
+    "reviews": 0,
+    "reviewThreads": 0,
+    "timeline": 9,
+    "reviewComments": 0
+  }
+}

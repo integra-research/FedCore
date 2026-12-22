@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "repository": "v1docq/FedCore",
+  "capturedAt": "2026-12-22T13:28:39Z",
+  "pullRequest": {
+    "id": "PR_kwDOLUl0f88AAAABWBI3cw",
+    "databaseId": 5772556147,
+    "fullDatabaseId": "5772556147",
+    "number": 231,
+    "title": "Исполнитель и контроль ограничений гетерогенной CV-серии",
+    "url": "https://github.com/v1docq/FedCore/pull/231",
+    "permalink": "https://github.com/v1docq/FedCore/pull/231",
+    "body": "Исполнитель и контроль ограничений гетерогенной CV-серии. Изменения перенесены из зафиксированной ревизии. Объём по локальному Git составляет 2 271 строк в 10 файлах.\n\nЦелевая ветка содержит предыдущие изменения серии. [PR №230](https://github.com/v1docq/FedCore/pull/230)\n\nВ числе файлов «test_heterogeneous_direct_host.py», «heterogeneous_runtime.py». Исходный выбор финалистов в №167 теряет часть точек при проверке Top-1 после доминирования. Исправление для полной истории входит в серию №175.\n\nЭто часть 2 из 2 этапа. Часть входов и прикладных проверок может появляться в соседних черновиках этапа.\n\n[Исходный PR №167](https://github.com/v1docq/FedCore/pull/167) · [Коммиты этапа 7431c1c..0b062cb](https://github.com/v1docq/FedCore/compare/7431c1c...0b062cb) · [Ревью, архив и история решений](https://github.com/v1docq/FedCore/pull/178)",
+    "author": {
+      "__typename": "User",
+      "login": "v1docq",
+      "url": "https://github.com/v1docq",
+      "id": "MDQ6VXNlcjQ4ODY3Njgw"
+    },
+    "authorAssociation": "OWNER",
+    "createdAt": "2026-12-11T09:50:12Z",
+    "updatedAt": "2026-12-16T13:32:48Z",
+    "publishedAt": "2026-12-11T09:50:12Z",
+    "lastEditedAt": null,
+    "closedAt": null,
+    "mergedAt": null,
+    "state": "OPEN",
+    "isDraft": true,
+    "reviewDecision": null,
+    "isCrossRepository": false,
+    "baseRefName": "split/140-plus/cv-recipes-01",
+    "baseRefOid": "3961461acbe4679001cba4c6e6198aa2efd72e93",
+    "baseRepository": {
+      "nameWithOwner": "v1docq/FedCore",
+      "url": "https://github.com/v1docq/FedCore",
+      "visibility": "PUBLIC"
+    },
+    "headRefName": "split/140-plus/cv-recipes-02",
+    "headRefOid": "a9877eb95d0cd5b8c09d15f613ef49fc34ff3210",
+    "headRepository": {
+      "nameWithOwner": "v1docq/FedCore",
+      "url": "https://github.com/v1docq/FedCore",
+      "visibility": "PUBLIC"
+    },
+    "labels": [],
+    "assignees": []
+  },
+  "comments": [],
+  "reviews": [],
+  "reviewThreads": [],
+  "timeline": [
+    {
+      "__typename": "CrossReferencedEvent",
+      "id": "CRE_kwDOLUl0f88AAAAG0n_hCA",
+      "actor": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "createdAt": "2026-12-11T09:51:03Z",
+      "isCrossRepository": false,
+      "url": "https://github.com/v1docq/FedCore/pull/231#ref-pullrequest-6166738268",
+      "referencedAt": "2026-12-11T09:51:02Z",
+      "willCloseTarget": false,
+      "source": {
+        "__typename": "PullRequest",
+        "number": 167,
+        "url": "https://github.com/v1docq/FedCore/pull/167"
+      }
+    },
+    {
+      "__typename": "CrossReferencedEvent",
+      "id": "CRE_kwDOLUl0f88AAAAHLGO5Rw",
+      "actor": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "createdAt": "2026-12-16T10:46:54Z",
+      "isCrossRepository": false,
+      "url": "https://github.com/v1docq/FedCore/pull/231#ref-pullrequest-6941731159",
+      "referencedAt": "2026-12-16T10:46:53Z",
+      "willCloseTarget": false,
+      "source": {
+        "__typename": "PullRequest",
+        "number": 178,
+        "url": "https://github.com/v1docq/FedCore/pull/178"
+      }
+    },
+    {
+      "__typename": "CrossReferencedEvent",
+      "id": "CRE_kwDOLUl0f88AAAAHL0Eing",
+      "actor": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "createdAt": "2026-12-16T14:05:08Z",
+      "isCrossRepository": false,
+      "url": "https://github.com/v1docq/FedCore/pull/231#ref-pullrequest-6941751875",
+      "referencedAt": "2026-12-16T14:05:07Z",
+      "willCloseTarget": false,
+      "source": {
+        "__typename": "PullRequest",
+        "number": 208,
+        "url": "https://github.com/v1docq/FedCore/pull/208"
+      }
+    }
+  ],
+  "counts": {
+    "comments": 0,
+    "reviews": 0,
+    "reviewThreads": 0,
+    "timeline": 3,
+    "reviewComments": 0
+  }
+}

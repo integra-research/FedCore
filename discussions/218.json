@@ -1,0 +1,187 @@
+{
+  "schemaVersion": 1,
+  "repository": "v1docq/FedCore",
+  "capturedAt": "2026-12-22T13:28:34Z",
+  "pullRequest": {
+    "id": "PR_kwDOLUl0f88AAAABWBIjNg",
+    "databaseId": 5772550966,
+    "fullDatabaseId": "5772550966",
+    "number": 218,
+    "title": "Восстановление пяти семейств моделей и квитанции",
+    "url": "https://github.com/v1docq/FedCore/pull/218",
+    "permalink": "https://github.com/v1docq/FedCore/pull/218",
+    "body": "Восстановление пяти семейств моделей и квитанции. Изменения перенесены из зафиксированной ревизии. Объём по локальному Git составляет 2 768 строк в 53 файлах.\n\nЦелевая ветка содержит предыдущие изменения серии. [split/140-plus/sparse-cv-bn](https://github.com/v1docq/FedCore/tree/split/140-plus/sparse-cv-bn)\n\nВ числе файлов «cv_sparse_recovery_protocol.py», «cv_sparse_recovery.py». Подробности применения и проверок закреплены в исходном этапе.\n\nЭто часть 1 из 2 этапа. Часть входов и прикладных проверок может появляться в соседних черновиках этапа.\n\n[Исходный PR №140](https://github.com/v1docq/FedCore/pull/140) · [Коммиты этапа ca85726..5ce3103](https://github.com/v1docq/FedCore/compare/ca85726...5ce3103) · [Ревью, архив и история решений](https://github.com/v1docq/FedCore/pull/178)",
+    "author": {
+      "__typename": "User",
+      "login": "v1docq",
+      "url": "https://github.com/v1docq",
+      "id": "MDQ6VXNlcjQ4ODY3Njgw"
+    },
+    "authorAssociation": "OWNER",
+    "createdAt": "2026-12-11T09:49:49Z",
+    "updatedAt": "2026-12-16T13:32:48Z",
+    "publishedAt": "2026-12-11T09:49:49Z",
+    "lastEditedAt": null,
+    "closedAt": null,
+    "mergedAt": null,
+    "state": "OPEN",
+    "isDraft": true,
+    "reviewDecision": null,
+    "isCrossRepository": false,
+    "baseRefName": "split/140-plus/sparse-cv-bn",
+    "baseRefOid": "2adfd05ab9503e6f42aa4cf1ebf1c67e4af81f55",
+    "baseRepository": {
+      "nameWithOwner": "v1docq/FedCore",
+      "url": "https://github.com/v1docq/FedCore",
+      "visibility": "PUBLIC"
+    },
+    "headRefName": "split/140-plus/sparse-cv-recovery-01",
+    "headRefOid": "b6586784754528798f0ec4fb352c5dccdf7c8882",
+    "headRepository": {
+      "nameWithOwner": "v1docq/FedCore",
+      "url": "https://github.com/v1docq/FedCore",
+      "visibility": "PUBLIC"
+    },
+    "labels": [],
+    "assignees": []
+  },
+  "comments": [
+    {
+      "id": "IC_kwDOLUl0f88AAAABzPa1mA",
+      "databaseId": 7733687704,
+      "fullDatabaseId": "7733687704",
+      "author": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "authorAssociation": "OWNER",
+      "body": "В `71f0be1` CPU-тесты восстановления читают исходные отчёты через `FEDCORE_A100_TEST_ARCHIVES`. Подготовка и проверка SHA‑256 выполняются общим загрузчиком из №215. В чистой копии №237 прошли все 40 тестов восстановления и полный CI. [№215](https://github.com/v1docq/FedCore/pull/215) · [Полный CI №237](https://github.com/v1docq/FedCore/actions/runs/49531834322)",
+      "createdAt": "2026-12-15T11:43:34Z",
+      "updatedAt": "2026-12-15T11:59:03Z",
+      "publishedAt": "2026-12-15T11:43:34Z",
+      "lastEditedAt": "2026-12-15T11:59:03Z",
+      "url": "https://github.com/v1docq/FedCore/pull/218#issuecomment-7733687704",
+      "isMinimized": false,
+      "minimizedReason": null
+    }
+  ],
+  "reviews": [],
+  "reviewThreads": [],
+  "timeline": [
+    {
+      "__typename": "CrossReferencedEvent",
+      "id": "CRE_kwDOLUl0f88AAAAG0n_Ghg",
+      "actor": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "createdAt": "2026-12-11T09:51:01Z",
+      "isCrossRepository": false,
+      "url": "https://github.com/v1docq/FedCore/pull/218#ref-pullrequest-5778500086",
+      "referencedAt": "2026-12-11T09:51:00Z",
+      "willCloseTarget": false,
+      "source": {
+        "__typename": "PullRequest",
+        "number": 140,
+        "url": "https://github.com/v1docq/FedCore/pull/140"
+      }
+    },
+    {
+      "__typename": "IssueComment",
+      "id": "IC_kwDOLUl0f88AAAABzPa1mA",
+      "url": "https://github.com/v1docq/FedCore/pull/218#issuecomment-7733687704",
+      "createdAt": "2026-12-15T11:43:34Z"
+    },
+    {
+      "__typename": "CrossReferencedEvent",
+      "id": "CRE_kwDOLUl0f88AAAAHGD1nzg",
+      "actor": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "createdAt": "2026-12-15T11:43:36Z",
+      "isCrossRepository": false,
+      "url": "https://github.com/v1docq/FedCore/pull/218#ref-pullrequest-6941756937",
+      "referencedAt": "2026-12-15T11:43:36Z",
+      "willCloseTarget": false,
+      "source": {
+        "__typename": "PullRequest",
+        "number": 219,
+        "url": "https://github.com/v1docq/FedCore/pull/219"
+      }
+    },
+    {
+      "__typename": "CrossReferencedEvent",
+      "id": "CRE_kwDOLUl0f88AAAAHGHToBQ",
+      "actor": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "createdAt": "2026-12-15T11:59:05Z",
+      "isCrossRepository": false,
+      "url": "https://github.com/v1docq/FedCore/pull/218#ref-pullrequest-6941765365",
+      "referencedAt": "2026-12-15T11:59:04Z",
+      "willCloseTarget": false,
+      "source": {
+        "__typename": "PullRequest",
+        "number": 237,
+        "url": "https://github.com/v1docq/FedCore/pull/237"
+      }
+    },
+    {
+      "__typename": "CrossReferencedEvent",
+      "id": "CRE_kwDOLUl0f88AAAAHLGO5PQ",
+      "actor": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "createdAt": "2026-12-16T10:46:54Z",
+      "isCrossRepository": false,
+      "url": "https://github.com/v1docq/FedCore/pull/218#ref-pullrequest-6941731159",
+      "referencedAt": "2026-12-16T10:46:53Z",
+      "willCloseTarget": false,
+      "source": {
+        "__typename": "PullRequest",
+        "number": 178,
+        "url": "https://github.com/v1docq/FedCore/pull/178"
+      }
+    },
+    {
+      "__typename": "CrossReferencedEvent",
+      "id": "CRE_kwDOLUl0f88AAAAHL0EikQ",
+      "actor": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "createdAt": "2026-12-16T14:05:08Z",
+      "isCrossRepository": false,
+      "url": "https://github.com/v1docq/FedCore/pull/218#ref-pullrequest-6941751875",
+      "referencedAt": "2026-12-16T14:05:07Z",
+      "willCloseTarget": false,
+      "source": {
+        "__typename": "PullRequest",
+        "number": 208,
+        "url": "https://github.com/v1docq/FedCore/pull/208"
+      }
+    }
+  ],
+  "counts": {
+    "comments": 1,
+    "reviews": 0,
+    "reviewThreads": 0,
+    "timeline": 6,
+    "reviewComments": 0
+  }
+}

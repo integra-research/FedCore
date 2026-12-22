@@ -1,0 +1,133 @@
+{
+  "schemaVersion": 1,
+  "repository": "v1docq/FedCore",
+  "capturedAt": "2026-12-22T13:28:14Z",
+  "pullRequest": {
+    "id": "PR_kwDOLUl0f87lPFEU",
+    "databaseId": 3845935380,
+    "fullDatabaseId": "3845935380",
+    "number": 48,
+    "title": "Index resolver dev",
+    "url": "https://github.com/v1docq/FedCore/pull/48",
+    "permalink": "https://github.com/v1docq/FedCore/pull/48",
+    "body": "",
+    "author": {
+      "__typename": "User",
+      "login": "chertila1",
+      "url": "https://github.com/chertila1",
+      "id": "U_kgDOBYxCtA"
+    },
+    "authorAssociation": "COLLABORATOR",
+    "createdAt": "2026-06-11T09:05:22Z",
+    "updatedAt": "2026-06-11T09:07:46Z",
+    "publishedAt": "2026-06-11T09:05:22Z",
+    "lastEditedAt": null,
+    "closedAt": null,
+    "mergedAt": null,
+    "state": "OPEN",
+    "isDraft": false,
+    "reviewDecision": null,
+    "isCrossRepository": false,
+    "baseRefName": "validation-update",
+    "baseRefOid": "d24826a9eb696ec5ecc16bf7ff792230d1a59a24",
+    "baseRepository": {
+      "nameWithOwner": "v1docq/FedCore",
+      "url": "https://github.com/v1docq/FedCore",
+      "visibility": "PUBLIC"
+    },
+    "headRefName": "index-resolver-dev",
+    "headRefOid": "44b2d5cc95986eae9a0b98c25bdabfaf14f54488",
+    "headRepository": {
+      "nameWithOwner": "v1docq/FedCore",
+      "url": "https://github.com/v1docq/FedCore",
+      "visibility": "PUBLIC"
+    },
+    "labels": [],
+    "assignees": []
+  },
+  "comments": [],
+  "reviews": [],
+  "reviewThreads": [],
+  "timeline": [
+    {
+      "__typename": "BaseRefChangedEvent",
+      "id": "BRCE_lADOLUl0f88AAAABFIDPKs8AAAAGMn4BPA",
+      "actor": {
+        "__typename": "User",
+        "login": "chertila1",
+        "url": "https://github.com/chertila1",
+        "id": "U_kgDOBYxCtA"
+      },
+      "createdAt": "2026-06-11T09:07:46Z",
+      "previousRefName": "main",
+      "currentRefName": "validation-update"
+    },
+    {
+      "__typename": "CrossReferencedEvent",
+      "id": "CRE_kwDOLUl0f88AAAADUZQViQ",
+      "actor": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "createdAt": "2026-10-05T11:21:59Z",
+      "isCrossRepository": false,
+      "url": "https://github.com/v1docq/FedCore/pull/48#ref-issue-5711090541",
+      "referencedAt": "2026-10-05T11:21:58Z",
+      "willCloseTarget": false,
+      "source": {
+        "__typename": "Issue",
+        "number": 81,
+        "url": "https://github.com/v1docq/FedCore/issues/81"
+      }
+    },
+    {
+      "__typename": "CrossReferencedEvent",
+      "id": "CRE_kwDOLUl0f88AAAADUZapig",
+      "actor": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "createdAt": "2026-10-05T11:23:36Z",
+      "isCrossRepository": false,
+      "url": "https://github.com/v1docq/FedCore/pull/48#ref-issue-5711112945",
+      "referencedAt": "2026-10-05T11:23:35Z",
+      "willCloseTarget": false,
+      "source": {
+        "__typename": "Issue",
+        "number": 84,
+        "url": "https://github.com/v1docq/FedCore/issues/84"
+      }
+    },
+    {
+      "__typename": "CrossReferencedEvent",
+      "id": "CRE_kwDOLUl0f88AAAADUZb08A",
+      "actor": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "createdAt": "2026-10-05T11:23:47Z",
+      "isCrossRepository": false,
+      "url": "https://github.com/v1docq/FedCore/pull/48#ref-issue-5711115265",
+      "referencedAt": "2026-10-05T11:23:46Z",
+      "willCloseTarget": false,
+      "source": {
+        "__typename": "Issue",
+        "number": 85,
+        "url": "https://github.com/v1docq/FedCore/issues/85"
+      }
+    }
+  ],
+  "counts": {
+    "comments": 0,
+    "reviews": 0,
+    "reviewThreads": 0,
+    "timeline": 4,
+    "reviewComments": 0
+  }
+}

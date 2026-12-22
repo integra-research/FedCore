@@ -1,0 +1,202 @@
+{
+  "schemaVersion": 1,
+  "repository": "v1docq/FedCore",
+  "capturedAt": "2026-12-22T13:28:29Z",
+  "pullRequest": {
+    "id": "PR_kwDOLUl0f88AAAABWBIJSg",
+    "databaseId": 5772544330,
+    "fullDatabaseId": "5772544330",
+    "number": 201,
+    "title": "Переходы между представлениями при композиции",
+    "url": "https://github.com/v1docq/FedCore/pull/201",
+    "permalink": "https://github.com/v1docq/FedCore/pull/201",
+    "body": "Переходы между представлениями при композиции. Изменения перенесены из зафиксированной ревизии. Объём по локальному Git составляет 1 501 строк в 10 файлах.\n\nЦелевая ветка содержит предыдущие изменения серии. [split/140-plus/graph-groups](https://github.com/v1docq/FedCore/tree/split/140-plus/graph-groups)\n\nВ числе файлов «compression_composition.py», «compression_composition.py». Подробности применения и проверок закреплены в исходном этапе.\n\n[Задача №164](https://github.com/v1docq/FedCore/issues/164)\n\n[Исходный PR №140](https://github.com/v1docq/FedCore/pull/140) · [Коммиты этапа 4f3172f..01cda88](https://github.com/v1docq/FedCore/compare/4f3172f...01cda88) · [Ревью, архив и история решений](https://github.com/v1docq/FedCore/pull/178)",
+    "author": {
+      "__typename": "User",
+      "login": "v1docq",
+      "url": "https://github.com/v1docq",
+      "id": "MDQ6VXNlcjQ4ODY3Njgw"
+    },
+    "authorAssociation": "OWNER",
+    "createdAt": "2026-12-11T09:49:21Z",
+    "updatedAt": "2026-12-17T16:37:21Z",
+    "publishedAt": "2026-12-11T09:49:21Z",
+    "lastEditedAt": null,
+    "closedAt": null,
+    "mergedAt": null,
+    "state": "OPEN",
+    "isDraft": false,
+    "reviewDecision": null,
+    "isCrossRepository": false,
+    "baseRefName": "split/140-plus/graph-groups",
+    "baseRefOid": "a35fb0887634e6d34dc4bb36401540b4ba3768a3",
+    "baseRepository": {
+      "nameWithOwner": "v1docq/FedCore",
+      "url": "https://github.com/v1docq/FedCore",
+      "visibility": "PUBLIC"
+    },
+    "headRefName": "split/140-plus/graph-composition",
+    "headRefOid": "e95d64e1c079fc06b3460d301cfebbb711945e70",
+    "headRepository": {
+      "nameWithOwner": "v1docq/FedCore",
+      "url": "https://github.com/v1docq/FedCore",
+      "visibility": "PUBLIC"
+    },
+    "labels": [],
+    "assignees": []
+  },
+  "comments": [
+    {
+      "id": "IC_kwDOLUl0f88AAAAB0ZI5fA",
+      "databaseId": 7810988412,
+      "fullDatabaseId": "7810988412",
+      "author": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "authorAssociation": "OWNER",
+      "body": "Обновление цепочки от №196\n\nБаза этого PR закреплена на коммите `d556170`. Проверенная вершина — `1acd3b30b5cf2b16ead621f91d4200553f87d0ac`. История ветки сохранена. Собственный набор изменений совпадает с прежним. Число изменённых строк по GitHub — 1 501 при лимите 3 000. `git diff --check` прошёл. [Предыдущий PR №199](https://github.com/v1docq/FedCore/pull/199).\n\n**Локальные проверки на CPU.** Число пройденных тестов — 90. 60 проверок композиции, представлений, бюджета и восстановления. Ещё 30 проверок унаследованных сценариев CTR, Dobi-SVD и освобождения дочерних процессов.\n\n**GitHub Actions** — полный CI пройден. Проверки охватывают Linux и Windows с Python 3.10 и 3.11, сборку и установку пакета, экспорт и сервисные зависимости. [Запуск для этой вершины](https://github.com/v1docq/FedCore/actions/runs/50084904228).\n\n**Замечания к прежнему коду перед слиянием**\n\n- На CPU `prepare_composition` принял `LowRank` и `QuantizeRemapped` для `FactorizedLinear.left`, а сохранение результата завершилось `CompositionExecutionFailed`. Для `FactorizedLinear.right` те же небольшие примеры прошли. [Код](https://github.com/v1docq/FedCore/blob/1acd3b30b5cf2b16ead621f91d4200553f87d0ac/fedcore/algorithm/low_rank/compression_composition.py#L390-L412).\n- По коду проверка пикового расхода памяти остаётся послойной, хотя исполнитель сохраняет промежуточные замены всех преобразованных слоёв до их установки. [Код](https://github.com/v1docq/FedCore/blob/1acd3b30b5cf2b16ead621f91d4200553f87d0ac/fedcore/algorithm/low_rank/compression_composition.py#L514-L528).\n\nРезультаты остальных этапов собраны в [№195](https://github.com/v1docq/FedCore/pull/195#issuecomment-7810982058).\n\n[История разбора и исходных изменений](https://github.com/v1docq/FedCore/pull/178).",
+      "createdAt": "2026-12-17T15:29:24Z",
+      "updatedAt": "2026-12-17T15:29:24Z",
+      "publishedAt": "2026-12-17T15:29:24Z",
+      "lastEditedAt": null,
+      "url": "https://github.com/v1docq/FedCore/pull/201#issuecomment-7810988412",
+      "isMinimized": false,
+      "minimizedReason": null
+    },
+    {
+      "id": "IC_kwDOLUl0f88AAAAB0bF-vQ",
+      "databaseId": 7813037757,
+      "fullDatabaseId": "7813037757",
+      "author": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "authorAssociation": "OWNER",
+      "body": "Исправления по результатам ревью\n\nПодготовка учитывает память накопленных замен и итоговой контрольной точки. Ограничения на представление проверяются для всех путей к заменяемому слою до SVD и квантования. Для `FactorizedLinear.left` допустим маршрут с итоговым `MaterializeDense`. Проверки композиции дополнены 30 унаследованными тестами CTR, Dobi-SVD и освобождения дочерних процессов. [compression_composition.py](https://github.com/v1docq/FedCore/blob/e95d64e1c079fc06b3460d301cfebbb711945e70/fedcore/algorithm/low_rank/compression_composition.py) · [test_compression_composition.py](https://github.com/v1docq/FedCore/blob/e95d64e1c079fc06b3460d301cfebbb711945e70/tests/refactoring/test_compression_composition.py)\n\nБаза — `a35fb08`, проверенный коммит — `e95d64e1c079fc06b3460d301cfebbb711945e70`. Число изменённых строк — 1 620 при лимите 3 000. `git diff --check` прошёл. [Коммит исправлений](https://github.com/v1docq/FedCore/commit/d43f1cf0eb35e411364fc8ef0911a6109c7d0410).\n\nЧисло пройденных локальных CPU-тестов — 98. Прошли все 5 заданий полного CI на Linux и Windows. Проверены Python 3.10 и 3.11, сборка и установка, экспорт и сервисные зависимости. [Полный CI](https://github.com/v1docq/FedCore/actions/runs/50099910155).\n\n[Сводка по цепочке](https://github.com/v1docq/FedCore/pull/195#issuecomment-7813013424).\n\n[Предыдущее ревью и примеры воспроизведения](https://github.com/v1docq/FedCore/pull/201#issuecomment-7810988412).",
+      "createdAt": "2026-12-17T16:37:21Z",
+      "updatedAt": "2026-12-17T16:37:21Z",
+      "publishedAt": "2026-12-17T16:37:21Z",
+      "lastEditedAt": null,
+      "url": "https://github.com/v1docq/FedCore/pull/201#issuecomment-7813037757",
+      "isMinimized": false,
+      "minimizedReason": null
+    }
+  ],
+  "reviews": [],
+  "reviewThreads": [],
+  "timeline": [
+    {
+      "__typename": "CrossReferencedEvent",
+      "id": "CRE_kwDOLUl0f88AAAAG0n_GdQ",
+      "actor": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "createdAt": "2026-12-11T09:51:01Z",
+      "isCrossRepository": false,
+      "url": "https://github.com/v1docq/FedCore/pull/201#ref-pullrequest-5778500086",
+      "referencedAt": "2026-12-11T09:51:00Z",
+      "willCloseTarget": false,
+      "source": {
+        "__typename": "PullRequest",
+        "number": 140,
+        "url": "https://github.com/v1docq/FedCore/pull/140"
+      }
+    },
+    {
+      "__typename": "CrossReferencedEvent",
+      "id": "CRE_kwDOLUl0f88AAAAHLGO5LQ",
+      "actor": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "createdAt": "2026-12-16T10:46:54Z",
+      "isCrossRepository": false,
+      "url": "https://github.com/v1docq/FedCore/pull/201#ref-pullrequest-6941731159",
+      "referencedAt": "2026-12-16T10:46:53Z",
+      "willCloseTarget": false,
+      "source": {
+        "__typename": "PullRequest",
+        "number": 178,
+        "url": "https://github.com/v1docq/FedCore/pull/178"
+      }
+    },
+    {
+      "__typename": "CrossReferencedEvent",
+      "id": "CRE_kwDOLUl0f88AAAAHRJZ3Eg",
+      "actor": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "createdAt": "2026-12-17T15:29:13Z",
+      "isCrossRepository": false,
+      "url": "https://github.com/v1docq/FedCore/pull/201#ref-pullrequest-6941745843",
+      "referencedAt": "2026-12-17T15:29:11Z",
+      "willCloseTarget": false,
+      "source": {
+        "__typename": "PullRequest",
+        "number": 195,
+        "url": "https://github.com/v1docq/FedCore/pull/195"
+      }
+    },
+    {
+      "__typename": "IssueComment",
+      "id": "IC_kwDOLUl0f88AAAAB0ZI5fA",
+      "url": "https://github.com/v1docq/FedCore/pull/201#issuecomment-7810988412",
+      "createdAt": "2026-12-17T15:29:24Z"
+    },
+    {
+      "__typename": "ReadyForReviewEvent",
+      "id": "RFRE_lADOLUl0f88AAAABncKtaM8AAAAJQGw0RQ",
+      "actor": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "createdAt": "2026-12-17T15:29:45Z",
+      "url": "https://github.com/v1docq/FedCore/pull/201#event-39735538757"
+    },
+    {
+      "__typename": "ReviewRequestedEvent",
+      "id": "RRE_lADOLUl0f88AAAABncKtaM8AAAAJQGyTdw",
+      "actor": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "createdAt": "2026-12-17T15:29:58Z",
+      "requestedReviewer": {
+        "__typename": "User",
+        "id": "U_kgDOBjFGTw",
+        "login": "leostre",
+        "url": "https://github.com/leostre"
+      }
+    },
+    {
+      "__typename": "IssueComment",
+      "id": "IC_kwDOLUl0f88AAAAB0bF-vQ",
+      "url": "https://github.com/v1docq/FedCore/pull/201#issuecomment-7813037757",
+      "createdAt": "2026-12-17T16:37:21Z"
+    }
+  ],
+  "counts": {
+    "comments": 2,
+    "reviews": 0,
+    "reviewThreads": 0,
+    "timeline": 7,
+    "reviewComments": 0
+  }
+}

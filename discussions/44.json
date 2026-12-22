@@ -1,0 +1,169 @@
+{
+  "schemaVersion": 1,
+  "repository": "v1docq/FedCore",
+  "capturedAt": "2026-12-22T13:28:14Z",
+  "pullRequest": {
+    "id": "PR_kwDOLUl0f862A0CS",
+    "databaseId": 3053666450,
+    "fullDatabaseId": "3053666450",
+    "number": 44,
+    "title": "Handling fixes",
+    "url": "https://github.com/v1docq/FedCore/pull/44",
+    "permalink": "https://github.com/v1docq/FedCore/pull/44",
+    "body": "",
+    "author": {
+      "__typename": "User",
+      "login": "chertila1",
+      "url": "https://github.com/chertila1",
+      "id": "U_kgDOBYxCtA"
+    },
+    "authorAssociation": "COLLABORATOR",
+    "createdAt": "2025-11-28T10:47:37Z",
+    "updatedAt": "2025-12-18T14:17:17Z",
+    "publishedAt": "2025-11-28T10:47:37Z",
+    "lastEditedAt": null,
+    "closedAt": null,
+    "mergedAt": null,
+    "state": "OPEN",
+    "isDraft": true,
+    "reviewDecision": "APPROVED",
+    "isCrossRepository": false,
+    "baseRefName": "release-0.3",
+    "baseRefOid": "eca2831f368f5c24dea61ef3cfe5997e619c505b",
+    "baseRepository": {
+      "nameWithOwner": "v1docq/FedCore",
+      "url": "https://github.com/v1docq/FedCore",
+      "visibility": "PUBLIC"
+    },
+    "headRefName": "model-handling-debug",
+    "headRefOid": "4597dcc781ba4c80b031c46a22ad3b446ff3b0a0",
+    "headRepository": {
+      "nameWithOwner": "v1docq/FedCore",
+      "url": "https://github.com/v1docq/FedCore",
+      "visibility": "PUBLIC"
+    },
+    "labels": [],
+    "assignees": []
+  },
+  "comments": [],
+  "reviews": [
+    {
+      "id": "PRR_kwDOLUl0f87SGbPS",
+      "databaseId": 3524899794,
+      "fullDatabaseId": "3524899794",
+      "author": {
+        "__typename": "User",
+        "login": "Lopa10ko",
+        "url": "https://github.com/Lopa10ko",
+        "id": "MDQ6VXNlcjgxMzI4Nzcy"
+      },
+      "authorAssociation": "COLLABORATOR",
+      "body": "🍻",
+      "createdAt": "2025-12-01T13:05:30Z",
+      "updatedAt": "2025-12-02T13:56:58Z",
+      "publishedAt": "2025-12-01T13:05:30Z",
+      "lastEditedAt": null,
+      "url": "https://github.com/v1docq/FedCore/pull/44#pullrequestreview-3524899794",
+      "isMinimized": false,
+      "minimizedReason": null,
+      "state": "APPROVED",
+      "submittedAt": "2025-12-01T13:05:30Z",
+      "commit": {
+        "oid": "1ca0654c93f9469fc9382c3ba82ac261c3879afb",
+        "url": "https://github.com/v1docq/FedCore/commit/1ca0654c93f9469fc9382c3ba82ac261c3879afb"
+      },
+      "comments": {
+        "totalCount": 0
+      }
+    }
+  ],
+  "reviewThreads": [],
+  "timeline": [
+    {
+      "__typename": "BaseRefChangedEvent",
+      "id": "BRCE_lADOLUl0f87bA9Z1zwAAAATx_9Ah",
+      "actor": {
+        "__typename": "User",
+        "login": "chertila1",
+        "url": "https://github.com/chertila1",
+        "id": "U_kgDOBYxCtA"
+      },
+      "createdAt": "2025-11-28T10:48:49Z",
+      "previousRefName": "main",
+      "currentRefName": "release-0.3"
+    },
+    {
+      "__typename": "PullRequestReview",
+      "id": "PRR_kwDOLUl0f87SGbPS",
+      "url": "https://github.com/v1docq/FedCore/pull/44#pullrequestreview-3524899794",
+      "submittedAt": "2025-12-01T13:05:30Z",
+      "state": "APPROVED"
+    },
+    {
+      "__typename": "HeadRefForcePushedEvent",
+      "id": "HRFPE_lADOLUl0f87bA9Z1zwAAAAT1-9kO",
+      "actor": {
+        "__typename": "User",
+        "login": "chertila1",
+        "url": "https://github.com/chertila1",
+        "id": "U_kgDOBYxCtA"
+      },
+      "createdAt": "2025-12-02T13:56:58Z",
+      "beforeCommit": {
+        "oid": "e13e813b039b7f5bd9bdd2946a6a2cec57fb5241",
+        "url": "https://github.com/v1docq/FedCore/commit/e13e813b039b7f5bd9bdd2946a6a2cec57fb5241"
+      },
+      "afterCommit": {
+        "oid": "1ca0654c93f9469fc9382c3ba82ac261c3879afb",
+        "url": "https://github.com/v1docq/FedCore/commit/1ca0654c93f9469fc9382c3ba82ac261c3879afb"
+      }
+    },
+    {
+      "__typename": "CrossReferencedEvent",
+      "id": "CRE_kwDOLUl0f88AAAADUY0GdA",
+      "actor": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "createdAt": "2026-10-05T11:17:35Z",
+      "isCrossRepository": false,
+      "url": "https://github.com/v1docq/FedCore/pull/44#ref-issue-5711032471",
+      "referencedAt": "2026-10-05T11:17:34Z",
+      "willCloseTarget": false,
+      "source": {
+        "__typename": "Issue",
+        "number": 63,
+        "url": "https://github.com/v1docq/FedCore/issues/63"
+      }
+    },
+    {
+      "__typename": "CrossReferencedEvent",
+      "id": "CRE_kwDOLUl0f88AAAADUZaphw",
+      "actor": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "createdAt": "2026-10-05T11:23:36Z",
+      "isCrossRepository": false,
+      "url": "https://github.com/v1docq/FedCore/pull/44#ref-issue-5711112945",
+      "referencedAt": "2026-10-05T11:23:35Z",
+      "willCloseTarget": false,
+      "source": {
+        "__typename": "Issue",
+        "number": 84,
+        "url": "https://github.com/v1docq/FedCore/issues/84"
+      }
+    }
+  ],
+  "counts": {
+    "comments": 0,
+    "reviews": 1,
+    "reviewThreads": 0,
+    "timeline": 5,
+    "reviewComments": 0
+  }
+}

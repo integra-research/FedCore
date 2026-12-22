@@ -1,0 +1,429 @@
+{
+  "schemaVersion": 1,
+  "repository": "v1docq/FedCore",
+  "capturedAt": "2026-12-22T13:28:20Z",
+  "pullRequest": {
+    "id": "PR_kwDOLUl0f88AAAABTzdwqw",
+    "databaseId": 5624000683,
+    "fullDatabaseId": "5624000683",
+    "number": 176,
+    "title": "Равнобюджетное сравнение поисковых режимов и рецептов G1",
+    "url": "https://github.com/v1docq/FedCore/pull/176",
+    "permalink": "https://github.com/v1docq/FedCore/pull/176",
+    "body": "## Реализация\n\n- В базовом GOLEM SPEA2 выбирает родителей, а поколение заменяется потомками. Два дополнительных режима формируют общий пул родителей и потомков и применяют разные правила отбора выживших. Первый использует истинное расстояние скученности из Truthful NSGA-II. Второй использует `pymoo.AGEMOEA2Survival`.\n- Точный перебор 3×3 проверяет девять оплаченных оценок, квитанции, сроки и пересчитанный фронт.\n- H1 сравнивает однородное назначение семейства с разными рецептами по областям. H2 сравнивает E0, E1 и E2. Финалисты фиксируются на `Vsearch` до чтения `Vreport`.\n\n## Локальная серия ResNet18/CIFAR-10\n\nQ-only прошёл допуск. Точный перебор дал девять пригодных оценок и шесть точек фронта. Сравнение режимов завершило 144 оплаченные оценки за 1 ч 35 мин 6 с вместе с `Vreport`.\n\n| Семя | SPEA2 | Truthful crowding | AGE-MOEA-II |\n| --- | ---: | ---: | ---: |\n| 101 | 0,225118 | 0,223125 | 0,224936 |\n| 211 | 0,212435 | 0,236465 | 0,236465 |\n\nВ таблице гиперобъём пригодного фронта CE и полных байтов. На семени 101 оба варианта немного уступили контролю. На семени 211 оба дали прирост 11,31%. Для каждого лимита 16%, 20% и 25% фиксированный рецепт дал на `Vreport` меньшую CE, чем закреплённые поисковые финалисты. При 20% вариант, найденный обоими дополнительными режимами на семени 211, занимает 7 723 823 байта и даёт CE 0,227955. Фиксированный SVD → PTQ занимает 8 687 979 байт и даёт CE 0,225019.\n\n[Численные результаты и квитанции](docs/heterogeneous_compression/LOCAL_PARETO_RESNET18_RESULTS.md) · [Протокол и команды](docs/heterogeneous_compression/LOCAL_PARETO_SEARCH.md)\n\nСвязанные задачи #171 и #172. База этого черновика — #175.",
+    "author": {
+      "__typename": "User",
+      "login": "v1docq",
+      "url": "https://github.com/v1docq",
+      "id": "MDQ6VXNlcjQ4ODY3Njgw"
+    },
+    "authorAssociation": "OWNER",
+    "createdAt": "2026-12-03T09:48:01Z",
+    "updatedAt": "2026-12-16T10:48:06Z",
+    "publishedAt": "2026-12-03T09:48:01Z",
+    "lastEditedAt": "2026-12-03T13:34:05Z",
+    "closedAt": null,
+    "mergedAt": null,
+    "state": "OPEN",
+    "isDraft": true,
+    "reviewDecision": null,
+    "isCrossRepository": false,
+    "baseRefName": "docs/fedcore-pareto-measurement",
+    "baseRefOid": "626df8e22e31f6278ce0aa3a0572253b5eb390ee",
+    "baseRepository": {
+      "nameWithOwner": "v1docq/FedCore",
+      "url": "https://github.com/v1docq/FedCore",
+      "visibility": "PUBLIC"
+    },
+    "headRefName": "docs/fedcore-pareto-search",
+    "headRefOid": "064ccec9b77240a581b0423cedffd81e5d72af6c",
+    "headRepository": {
+      "nameWithOwner": "v1docq/FedCore",
+      "url": "https://github.com/v1docq/FedCore",
+      "visibility": "PUBLIC"
+    },
+    "labels": [],
+    "assignees": []
+  },
+  "comments": [
+    {
+      "id": "IC_kwDOLUl0f88AAAABuX9yrg",
+      "databaseId": 7407104686,
+      "fullDatabaseId": "7407104686",
+      "author": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "authorAssociation": "OWNER",
+      "body": "## H1 на RTX 4080\n\nОбщий старт для однородного и смешанного режима SPEA2 теперь включает фиксированные SVD → PTQ и прунинг → SVD → PTQ. Оба режима заново оценивают все стартовые генотипы в пределах общего бюджета. Прошли 40 целевых тестов.\n\nОба численных захода остановились на стартовой популяции первого однородного прогона для семени 101. Наблюдатель обнаружил новые сторонние контексты GPU. Во втором случае контекст принадлежал `rundll32.exe`. Списано 9 оценок из общего лимита 96 и выполнено 1 800 шагов SGD. Из семи итоговых оценок одна повторила предыдущий пакет побайтно.\n\nТри завершённых кандидата уложились в лимит 16% от `S0` и превысили допустимую CE. Три кандидата с допустимой CE оказались больше лимита 25%. Смешанный режим и семя 211 остались непроверенными, поэтому парного результата H1 пока нет.\n\n[Отчёт и отпечатки журналов](https://github.com/v1docq/FedCore/blob/7cbe149/docs/heterogeneous_compression/LOCAL_PARETO_RESNET18_RESULTS.md#h1-однородные-и-смешанные-назначения-рецептов) · [Задача #172](https://github.com/v1docq/FedCore/issues/172)",
+      "createdAt": "2026-12-04T09:17:10Z",
+      "updatedAt": "2026-12-04T09:17:10Z",
+      "publishedAt": "2026-12-04T09:17:10Z",
+      "lastEditedAt": null,
+      "url": "https://github.com/v1docq/FedCore/pull/176#issuecomment-7407104686",
+      "isMinimized": false,
+      "minimizedReason": null
+    },
+    {
+      "id": "IC_kwDOLUl0f88AAAABuZkSSg",
+      "databaseId": 7408783946,
+      "fullDatabaseId": "7408783946",
+      "author": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "authorAssociation": "OWNER",
+      "body": "## H1 после перехода на NVML\n\nФоновые GPU-контексты допускаются только в H1. Проверки активных сторонних вычислений, видеопамяти и сроков действуют. Наблюдатель штатно завершил рабочее дерево. Из 96 попыток списано 92 с учётом прерываний. Прошли 48 целевых тестов.\n\n| Семя | Оценок на режим | Гиперобъём однородного | Гиперобъём смешанного |\n| --- | ---: | ---: | ---: |\n| 101 | 20 | 0,273666 | 0,269961 |\n| 211 | 16 | 0,273086 | 0,264084 |\n\nНа семени 101 смешанный режим добавил в общий фронт пакеты размером 12,45% и 13,49% от `S0`. На семени 211 он снизил CE с 0,241058 до 0,240266 по сравнению с фиксированным SVD → PTQ при росте пакета на 17 001 байт.\n\nСмешанный прогон семени 211 остановился по внутреннему таймеру GOLEM. Таблица сравнивает первые 16 оценок каждого режима. Значения качества относятся к `Vsearch`. Исполнитель оставил `Vreport` закрытой из-за неполной панели.\n\n[Отчёт, сравнение при лимитах 16/20/25% и отпечатки журналов](https://github.com/v1docq/FedCore/blob/580ee8e3c49c5fd2afe35bb547f65f988edbd657/docs/heterogeneous_compression/LOCAL_PARETO_RESNET18_RESULTS.md#парное-сравнение-после-перехода-на-nvml) · [Задача #172](https://github.com/v1docq/FedCore/issues/172)",
+      "createdAt": "2026-12-04T10:29:12Z",
+      "updatedAt": "2026-12-04T10:29:12Z",
+      "publishedAt": "2026-12-04T10:29:12Z",
+      "lastEditedAt": null,
+      "url": "https://github.com/v1docq/FedCore/pull/176#issuecomment-7408783946",
+      "isMinimized": false,
+      "minimizedReason": null
+    },
+    {
+      "id": "IC_kwDOLUl0f88AAAABuZ8UIA",
+      "databaseId": 7409177632,
+      "fullDatabaseId": "7409177632",
+      "author": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "authorAssociation": "OWNER",
+      "body": "## H1 завершён на равном бюджете\n\nСверены первые 16 оплаченных оценок каждого прогона и общий старт. Однородный режим получил больший гиперобъём на обоих семенах. Разность смешанный − однородный составила −0,009977 на семени 101 и −0,009002 на семени 211.\n\nШесть заранее закреплённых ONNX-пакетов оценены на CPU. Получены все 24 000 строк `Vreport`.\n\n- На семени 101 при лимите 16% однородный финалист получил CE 0,242197 против 0,243530 у фиксированного прунинга → SVD → PTQ.\n- На семени 211 при 20–25% смешанный пакет получил CE 0,220549 против 0,225019 у фиксированного SVD → PTQ. Пакет больше на 17 001 байт.\n- Самый компактный смешанный пакет занимает 12,45% от `S0`. Его CE на `Vreport` составила 0,266009.\n\nСверка и оценка заняли 3 мин 8 с на CPU. Прошли 37 целевых тестов.\n\n[Отчёт, полный состав финалистов и отпечатки квитанций](https://github.com/v1docq/FedCore/blob/e0afc79ba819e273891e2bb430a8d2bc7c661850/docs/heterogeneous_compression/LOCAL_PARETO_RESNET18_RESULTS.md#равный-бюджет-на-двух-семенах-и-проверка-на-vreport) · [Задача #172](https://github.com/v1docq/FedCore/issues/172)",
+      "createdAt": "2026-12-04T10:46:33Z",
+      "updatedAt": "2026-12-04T10:46:33Z",
+      "publishedAt": "2026-12-04T10:46:33Z",
+      "lastEditedAt": null,
+      "url": "https://github.com/v1docq/FedCore/pull/176#issuecomment-7409177632",
+      "isMinimized": false,
+      "minimizedReason": null
+    },
+    {
+      "id": "IC_kwDOLUl0f88AAAABuauJtQ",
+      "databaseId": 7409994165,
+      "fullDatabaseId": "7409994165",
+      "author": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "authorAssociation": "OWNER",
+      "body": "## H2. Проверка расписания и первый запуск\n\nШтатная порционная оценка GOLEM пропускала стадию уточнения E2. После привязки порций к фактическим оплатам все шесть синтетических прогонов завершились с 24 оценками, а E2 использовала стадии в соотношении 5/7/4 на обоих семенах. Прошли 60 целевых тестов.\n\nНа RTX 4080 наблюдатель остановил E0 на семени 101 после паузы 4,925 с между проверками. Списаны 23 попытки, завершились 22 оценки, выполнены 4 404 шага SGD и проверены 88 000 строк `Vsearch`. E1 и E2 не стартовали.\n\n[Квитанции и состояние H2](https://github.com/v1docq/FedCore/blob/93a83c24b1d3d7813eec050be480937c3e692aff/docs/heterogeneous_compression/LOCAL_PARETO_RESNET18_RESULTS.md#h2-политики-мутаций-e0-e1-и-e2) · [Задача #172](https://github.com/v1docq/FedCore/issues/172)",
+      "createdAt": "2026-12-04T11:21:48Z",
+      "updatedAt": "2026-12-04T11:21:48Z",
+      "publishedAt": "2026-12-04T11:21:48Z",
+      "lastEditedAt": null,
+      "url": "https://github.com/v1docq/FedCore/pull/176#issuecomment-7409994165",
+      "isMinimized": false,
+      "minimizedReason": null
+    },
+    {
+      "id": "IC_kwDOLUl0f88AAAABudH8Cw",
+      "databaseId": 7412513803,
+      "fullDatabaseId": "7412513803",
+      "author": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "authorAssociation": "OWNER",
+      "body": "## H2 завершён на равном бюджете\n\nВсе шесть прогонов завершили по 20 оценок. На каждом семени совпали восемь стартовых пакетов. В обоих прогонах E2 оплаченные потомки распределились по стадиям 4/5/3. При возобновлении E0 использованы 14 готовых оценок и завершена ранее оплаченная 15-я. Общий расход с учётом прерываний составил 143 из 144 оценок. Прошли 64 целевых теста.\n\n| Семя | Гиперобъём E0 | E1 | E2 |\n| --- | ---: | ---: | ---: |\n| 101 | 0,197213 | **0,235369** | 0,221639 |\n| 211 | 0,199245 | **0,202944** | 0,202661 |\n\nНа `Vreport` проверены 10 уникальных пакетов и 40 000 строк. Фиксированные рецепты получили меньшую CE во всех 15 доступных сравнениях. На семени 101 при 20–25% E2 улучшил CE относительно E0/E1 на 0,001337 и уменьшил пакет на 92 450 байт. На семени 211 при 20% преимущество E2 на `Vsearch` сменилось отставанием на `Vreport`.\n\n[Полный отчёт, таблицы и квитанции](https://github.com/v1docq/FedCore/blob/064ccec9b77240a581b0423cedffd81e5d72af6c/docs/heterogeneous_compression/LOCAL_PARETO_RESNET18_RESULTS.md#h2-политики-мутаций-e0-e1-и-e2) · [Задача #172](https://github.com/v1docq/FedCore/issues/172)",
+      "createdAt": "2026-12-04T13:11:39Z",
+      "updatedAt": "2026-12-04T13:11:39Z",
+      "publishedAt": "2026-12-04T13:11:39Z",
+      "lastEditedAt": null,
+      "url": "https://github.com/v1docq/FedCore/pull/176#issuecomment-7412513803",
+      "isMinimized": false,
+      "minimizedReason": null
+    },
+    {
+      "id": "IC_kwDOLUl0f88AAAABxfuR_A",
+      "databaseId": 7616565756,
+      "fullDatabaseId": "7616565756",
+      "author": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "authorAssociation": "OWNER",
+      "body": "### Декомпозиция исходного PR №176\n\nОтдельные черновики для точного эталона и правил отбора, H1 и H2. Ссылки на комментарии с запуском, остановками, возобновлением и Vreport находятся в черновиках и общем указателе.\n\nНовые связанные черновики\n\n- [№240 Точный эталон и сравнение правил отбора](https://github.com/v1docq/FedCore/pull/240) · 1 296 строк\n\n- [№241 H1 — неоднородные рецепты и независимый Vreport](https://github.com/v1docq/FedCore/pull/241) · 942 строк\n\n- [№242 H2 — мутации E0/E1/E2 и возобновление](https://github.com/v1docq/FedCore/pull/242) · 875 строк\n\n[Отчёт ревью, указатель исходных комментариев и каталог архива](https://github.com/v1docq/FedCore/pull/178).",
+      "createdAt": "2026-12-11T09:51:05Z",
+      "updatedAt": "2026-12-11T09:51:05Z",
+      "publishedAt": "2026-12-11T09:51:05Z",
+      "lastEditedAt": null,
+      "url": "https://github.com/v1docq/FedCore/pull/176#issuecomment-7616565756",
+      "isMinimized": false,
+      "minimizedReason": null
+    },
+    {
+      "id": "IC_kwDOLUl0f88AAAABzwF2SA",
+      "databaseId": 7767946824,
+      "fullDatabaseId": "7767946824",
+      "author": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "authorAssociation": "OWNER",
+      "body": "Замечания №176.1–3 привязаны к №240–242. Подтверждены соответствие рецепта экспортированному ONNX, связь генотипа с отбором Vreport и сравнение H2 при 20 оплаченных оценках на режим. Для пары с возобновлённым `101-E0` сравнение по времени исключено. Целевые проверки прошли на `fb28747`, включая отдельный набор AGE-MOEA-II с закреплёнными зависимостями. [№240](https://github.com/v1docq/FedCore/pull/240) · [№241](https://github.com/v1docq/FedCore/pull/241) · [№242](https://github.com/v1docq/FedCore/pull/242) · [Таблица соответствий в №178](https://github.com/v1docq/FedCore/pull/178#issuecomment-7767911042)",
+      "createdAt": "2026-12-16T10:48:06Z",
+      "updatedAt": "2026-12-16T10:48:06Z",
+      "publishedAt": "2026-12-16T10:48:06Z",
+      "lastEditedAt": null,
+      "url": "https://github.com/v1docq/FedCore/pull/176#issuecomment-7767946824",
+      "isMinimized": false,
+      "minimizedReason": null
+    }
+  ],
+  "reviews": [],
+  "reviewThreads": [],
+  "timeline": [
+    {
+      "__typename": "CrossReferencedEvent",
+      "id": "CRE_kwDOLUl0f88AAAAGSSuBGg",
+      "actor": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "createdAt": "2026-12-03T09:48:04Z",
+      "isCrossRepository": false,
+      "url": "https://github.com/v1docq/FedCore/pull/176#ref-pullrequest-6765569335",
+      "referencedAt": "2026-12-03T09:48:03Z",
+      "willCloseTarget": false,
+      "source": {
+        "__typename": "PullRequest",
+        "number": 177,
+        "url": "https://github.com/v1docq/FedCore/pull/177"
+      }
+    },
+    {
+      "__typename": "CrossReferencedEvent",
+      "id": "CRE_kwDOLUl0f88AAAAGSS2QNw",
+      "actor": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "createdAt": "2026-12-03T09:48:41Z",
+      "isCrossRepository": false,
+      "url": "https://github.com/v1docq/FedCore/pull/176#ref-issue-6765479346",
+      "referencedAt": "2026-12-03T09:48:40Z",
+      "willCloseTarget": false,
+      "source": {
+        "__typename": "Issue",
+        "number": 171,
+        "url": "https://github.com/v1docq/FedCore/issues/171"
+      }
+    },
+    {
+      "__typename": "CrossReferencedEvent",
+      "id": "CRE_kwDOLUl0f88AAAAGSS2krA",
+      "actor": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "createdAt": "2026-12-03T09:48:43Z",
+      "isCrossRepository": false,
+      "url": "https://github.com/v1docq/FedCore/pull/176#ref-issue-6765479704",
+      "referencedAt": "2026-12-03T09:48:42Z",
+      "willCloseTarget": false,
+      "source": {
+        "__typename": "Issue",
+        "number": 172,
+        "url": "https://github.com/v1docq/FedCore/issues/172"
+      }
+    },
+    {
+      "__typename": "CrossReferencedEvent",
+      "id": "CRE_kwDOLUl0f88AAAAGSZELnw",
+      "actor": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "createdAt": "2026-12-03T10:17:11Z",
+      "isCrossRepository": false,
+      "url": "https://github.com/v1docq/FedCore/pull/176#ref-pullrequest-6765568002",
+      "referencedAt": "2026-12-03T10:17:00Z",
+      "willCloseTarget": false,
+      "source": {
+        "__typename": "PullRequest",
+        "number": 175,
+        "url": "https://github.com/v1docq/FedCore/pull/175"
+      }
+    },
+    {
+      "__typename": "BaseRefChangedEvent",
+      "id": "BRCE_lADOLUl0f88AAAABk0Ji2c8AAAAI3XMUMA",
+      "actor": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "createdAt": "2026-12-03T10:40:27Z",
+      "previousRefName": "integration/heterogeneous-compression",
+      "currentRefName": "docs/fedcore-pareto-measurement"
+    },
+    {
+      "__typename": "RenamedTitleEvent",
+      "id": "RTE_lADOLUl0f88AAAABk0Ji2c8AAAAI3XMPWw",
+      "actor": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "createdAt": "2026-12-03T10:40:27Z",
+      "previousTitle": "[Спецификация] Сравнить оптимизаторы и политики поиска G1 локально",
+      "currentTitle": "Равнобюджетное сравнение поисковых режимов и рецептов G1"
+    },
+    {
+      "__typename": "IssueComment",
+      "id": "IC_kwDOLUl0f88AAAABuX9yrg",
+      "url": "https://github.com/v1docq/FedCore/pull/176#issuecomment-7407104686",
+      "createdAt": "2026-12-04T09:17:10Z"
+    },
+    {
+      "__typename": "IssueComment",
+      "id": "IC_kwDOLUl0f88AAAABuZkSSg",
+      "url": "https://github.com/v1docq/FedCore/pull/176#issuecomment-7408783946",
+      "createdAt": "2026-12-04T10:29:12Z"
+    },
+    {
+      "__typename": "IssueComment",
+      "id": "IC_kwDOLUl0f88AAAABuZ8UIA",
+      "url": "https://github.com/v1docq/FedCore/pull/176#issuecomment-7409177632",
+      "createdAt": "2026-12-04T10:46:33Z"
+    },
+    {
+      "__typename": "IssueComment",
+      "id": "IC_kwDOLUl0f88AAAABuauJtQ",
+      "url": "https://github.com/v1docq/FedCore/pull/176#issuecomment-7409994165",
+      "createdAt": "2026-12-04T11:21:48Z"
+    },
+    {
+      "__typename": "IssueComment",
+      "id": "IC_kwDOLUl0f88AAAABudH8Cw",
+      "url": "https://github.com/v1docq/FedCore/pull/176#issuecomment-7412513803",
+      "createdAt": "2026-12-04T13:11:39Z"
+    },
+    {
+      "__typename": "CrossReferencedEvent",
+      "id": "CRE_kwDOLUl0f88AAAAG0ndl-A",
+      "actor": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "createdAt": "2026-12-11T09:48:19Z",
+      "isCrossRepository": false,
+      "url": "https://github.com/v1docq/FedCore/pull/176#ref-pullrequest-6941731159",
+      "referencedAt": "2026-12-11T09:48:18Z",
+      "willCloseTarget": false,
+      "source": {
+        "__typename": "PullRequest",
+        "number": 178,
+        "url": "https://github.com/v1docq/FedCore/pull/178"
+      }
+    },
+    {
+      "__typename": "CrossReferencedEvent",
+      "id": "CRE_kwDOLUl0f88AAAAG0n4Neg",
+      "actor": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "createdAt": "2026-12-11T09:50:28Z",
+      "isCrossRepository": false,
+      "url": "https://github.com/v1docq/FedCore/pull/176#ref-pullrequest-6941766858",
+      "referencedAt": "2026-12-11T09:50:27Z",
+      "willCloseTarget": false,
+      "source": {
+        "__typename": "PullRequest",
+        "number": 240,
+        "url": "https://github.com/v1docq/FedCore/pull/240"
+      }
+    },
+    {
+      "__typename": "CrossReferencedEvent",
+      "id": "CRE_kwDOLUl0f88AAAAG0n4kvQ",
+      "actor": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "createdAt": "2026-12-11T09:50:29Z",
+      "isCrossRepository": false,
+      "url": "https://github.com/v1docq/FedCore/pull/176#ref-pullrequest-6941767379",
+      "referencedAt": "2026-12-11T09:50:28Z",
+      "willCloseTarget": false,
+      "source": {
+        "__typename": "PullRequest",
+        "number": 241,
+        "url": "https://github.com/v1docq/FedCore/pull/241"
+      }
+    },
+    {
+      "__typename": "CrossReferencedEvent",
+      "id": "CRE_kwDOLUl0f88AAAAG0n43RA",
+      "actor": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "createdAt": "2026-12-11T09:50:31Z",
+      "isCrossRepository": false,
+      "url": "https://github.com/v1docq/FedCore/pull/176#ref-pullrequest-6941767909",
+      "referencedAt": "2026-12-11T09:50:30Z",
+      "willCloseTarget": false,
+      "source": {
+        "__typename": "PullRequest",
+        "number": 242,
+        "url": "https://github.com/v1docq/FedCore/pull/242"
+      }
+    },
+    {
+      "__typename": "IssueComment",
+      "id": "IC_kwDOLUl0f88AAAABxfuR_A",
+      "url": "https://github.com/v1docq/FedCore/pull/176#issuecomment-7616565756",
+      "createdAt": "2026-12-11T09:51:05Z"
+    },
+    {
+      "__typename": "IssueComment",
+      "id": "IC_kwDOLUl0f88AAAABzwF2SA",
+      "url": "https://github.com/v1docq/FedCore/pull/176#issuecomment-7767946824",
+      "createdAt": "2026-12-16T10:48:06Z"
+    }
+  ],
+  "counts": {
+    "comments": 7,
+    "reviews": 0,
+    "reviewThreads": 0,
+    "timeline": 17,
+    "reviewComments": 0
+  }
+}

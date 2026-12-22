@@ -1,0 +1,254 @@
+{
+  "schemaVersion": 1,
+  "repository": "v1docq/FedCore",
+  "capturedAt": "2026-12-22T13:28:27Z",
+  "pullRequest": {
+    "id": "PR_kwDOLUl0f88AAAABWBIBow",
+    "databaseId": 5772542371,
+    "fullDatabaseId": "5772542371",
+    "number": 196,
+    "title": "Эквивалентные представления Conv и переносимый разбор",
+    "url": "https://github.com/v1docq/FedCore/pull/196",
+    "permalink": "https://github.com/v1docq/FedCore/pull/196",
+    "body": "Эквивалентные представления Conv и переносимый разбор. Изменения перенесены из зафиксированной ревизии. Объём по локальному Git составляет 2 599 строк в 18 файлах.\n\nЦелевая ветка содержит предыдущие изменения серии. [PR №194](https://github.com/v1docq/FedCore/pull/194)\n\nВ числе файлов «svd_third_timing.py», «svd_third_analysis.py». Подробности применения и проверок закреплены в исходном этапе.\n\n[Исходный PR №140](https://github.com/v1docq/FedCore/pull/140) · [Коммиты этапа f0c4bd9..424947e](https://github.com/v1docq/FedCore/compare/f0c4bd9...424947e) · [Ревью, архив и история решений](https://github.com/v1docq/FedCore/pull/178)",
+    "author": {
+      "__typename": "User",
+      "login": "v1docq",
+      "url": "https://github.com/v1docq",
+      "id": "MDQ6VXNlcjQ4ODY3Njgw"
+    },
+    "authorAssociation": "OWNER",
+    "createdAt": "2026-12-11T09:49:13Z",
+    "updatedAt": "2026-12-17T14:45:43Z",
+    "publishedAt": "2026-12-11T09:49:13Z",
+    "lastEditedAt": null,
+    "closedAt": null,
+    "mergedAt": null,
+    "state": "OPEN",
+    "isDraft": false,
+    "reviewDecision": null,
+    "isCrossRepository": false,
+    "baseRefName": "split/140-plus/svd-paired-timing",
+    "baseRefOid": "4ffb865a75bf838ac9fb95e018ce0547713eb087",
+    "baseRepository": {
+      "nameWithOwner": "v1docq/FedCore",
+      "url": "https://github.com/v1docq/FedCore",
+      "visibility": "PUBLIC"
+    },
+    "headRefName": "split/140-plus/svd-conv-export",
+    "headRefOid": "7c36408241b44c3e481f68386f6573eb0e6e7d89",
+    "headRepository": {
+      "nameWithOwner": "v1docq/FedCore",
+      "url": "https://github.com/v1docq/FedCore",
+      "visibility": "PUBLIC"
+    },
+    "labels": [],
+    "assignees": []
+  },
+  "comments": [
+    {
+      "id": "IC_kwDOLUl0f88AAAAByzwLqg",
+      "databaseId": 7704677290,
+      "fullDatabaseId": "7704677290",
+      "author": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "authorAssociation": "OWNER",
+      "body": "Исправлено замечание №196.1 из повторного ревью. Исполнитель приводит выходной каталог к абсолютному пути до записи артефактов. В индексе по-прежнему сохраняются относительные пути. Регрессия покрывает относительный и абсолютный ввод, в том числе сохранение уже записанных данных при отказе.\n\nНа CPU прошли 106 тестов, включая проверку переносимого воспроизведения. Новых замеров не проводил. Объём относительно базы — 2 627 строк. [Проверенная ревизия `dfb15a1`](https://github.com/v1docq/FedCore/commit/dfb15a118a9dc8ff8bd0f47991c3de12784675df).",
+      "createdAt": "2026-12-14T15:44:18Z",
+      "updatedAt": "2026-12-14T15:44:18Z",
+      "publishedAt": "2026-12-14T15:44:18Z",
+      "lastEditedAt": null,
+      "url": "https://github.com/v1docq/FedCore/pull/196#issuecomment-7704677290",
+      "isMinimized": false,
+      "minimizedReason": null
+    },
+    {
+      "id": "IC_kwDOLUl0f88AAAABzLWYwg",
+      "databaseId": 7729420482,
+      "fullDatabaseId": "7729420482",
+      "author": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "authorAssociation": "OWNER",
+      "body": "Ветка наследует актуальный №194. Переносимый пересчёт требует отдельный существующий эталон, если он указан явно. Архив с успешным пилотом должен содержать исход основной серии. Код завершения сверяется с подтверждением наблюдателя. Для опубликованного архива три файла анализа совпали побайтово. Новых измерений не было. [Общая проверка цепочки](https://github.com/v1docq/FedCore/actions/runs/49503421573).\n\nНа CPU 109 тестов прошли. Объём относительно базы — 2 677 строк. [Проверенная ревизия `6a11115`](https://github.com/v1docq/FedCore/commit/6a111156e82d143a15f19c79fe114989d8cb6b7d).",
+      "createdAt": "2026-12-15T09:03:15Z",
+      "updatedAt": "2026-12-15T09:03:15Z",
+      "publishedAt": "2026-12-15T09:03:15Z",
+      "lastEditedAt": null,
+      "url": "https://github.com/v1docq/FedCore/pull/196#issuecomment-7729420482",
+      "isMinimized": false,
+      "minimizedReason": null
+    },
+    {
+      "id": "IC_kwDOLUl0f88AAAABzOzd3w",
+      "databaseId": 7733042655,
+      "fullDatabaseId": "7733042655",
+      "author": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "authorAssociation": "OWNER",
+      "body": "Итоговая вершина `a9d18dc` наследует исправления №86 и численных профилей. Для локальных результатов отклоняются повторные идентификаторы случаев и данные без успешной квитанции преобразований. При ошибке наблюдения оплаченный процесс завершается и учитывается в журнале. Первая проверка CI выявила расхождение GFM. В №182 исходный отпечаток модели-учителя теперь вычисляется до заморозки рабочей копии. Семь регрессий PETRA/GFM прошли. Итоговый CI прошёл на Linux и Windows с Python 3.10 и 3.11. [Пять успешных задач CI](https://github.com/v1docq/FedCore/actions/runs/49527240667)",
+      "createdAt": "2026-12-15T11:17:39Z",
+      "updatedAt": "2026-12-15T11:24:55Z",
+      "publishedAt": "2026-12-15T11:17:39Z",
+      "lastEditedAt": "2026-12-15T11:24:54Z",
+      "url": "https://github.com/v1docq/FedCore/pull/196#issuecomment-7733042655",
+      "isMinimized": false,
+      "minimizedReason": null
+    },
+    {
+      "id": "IC_kwDOLUl0f88AAAAB0X3HoA",
+      "databaseId": 7809648544,
+      "fullDatabaseId": "7809648544",
+      "author": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "authorAssociation": "OWNER",
+      "body": "№196 обновлён от текущей базы `4ffb865` и включает исправления CTR и точности Dobi-SVD. Итоговый коммит `7c36408`, объём PR — 2 754 изменённых строк.\n\nНа CPU с подставным процессом проверены отказ записи журнала при запуске, два случая `psutil.AccessDenied` и отказ записи результата. В первых трёх случаях код остановил подставной процесс и вызвал `wait()`. Последний сценарий сохраняет списанное время в журнале. Если ОС не даёт перечислить дочерние процессы, их завершение подтвердить нельзя. Портативный пересчёт дал три побайтово совпадающих файла. [Закреплённый архив](https://github.com/v1docq/FedCore/tree/8cfa54d2abdc1e56fc3dbbd457a06588fe4d6e52/docs/svd_compression/results/third-local-2026-10-15)\n\nПрошли 139 целевых CPU-проверок и все пять заданий полного CI. [GitHub Actions](https://github.com/v1docq/FedCore/actions/runs/50074487262) · [Сводка цепочки](https://github.com/v1docq/FedCore/pull/192#issuecomment-7809642594)",
+      "createdAt": "2026-12-17T14:45:20Z",
+      "updatedAt": "2026-12-17T14:45:20Z",
+      "publishedAt": "2026-12-17T14:45:20Z",
+      "lastEditedAt": null,
+      "url": "https://github.com/v1docq/FedCore/pull/196#issuecomment-7809648544",
+      "isMinimized": false,
+      "minimizedReason": null
+    }
+  ],
+  "reviews": [],
+  "reviewThreads": [],
+  "timeline": [
+    {
+      "__typename": "CrossReferencedEvent",
+      "id": "CRE_kwDOLUl0f88AAAAG0n_GcA",
+      "actor": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "createdAt": "2026-12-11T09:51:01Z",
+      "isCrossRepository": false,
+      "url": "https://github.com/v1docq/FedCore/pull/196#ref-pullrequest-5778500086",
+      "referencedAt": "2026-12-11T09:51:00Z",
+      "willCloseTarget": false,
+      "source": {
+        "__typename": "PullRequest",
+        "number": 140,
+        "url": "https://github.com/v1docq/FedCore/pull/140"
+      }
+    },
+    {
+      "__typename": "IssueComment",
+      "id": "IC_kwDOLUl0f88AAAAByzwLqg",
+      "url": "https://github.com/v1docq/FedCore/pull/196#issuecomment-7704677290",
+      "createdAt": "2026-12-14T15:44:18Z"
+    },
+    {
+      "__typename": "IssueComment",
+      "id": "IC_kwDOLUl0f88AAAABzLWYwg",
+      "url": "https://github.com/v1docq/FedCore/pull/196#issuecomment-7729420482",
+      "createdAt": "2026-12-15T09:03:15Z"
+    },
+    {
+      "__typename": "IssueComment",
+      "id": "IC_kwDOLUl0f88AAAABzOzd3w",
+      "url": "https://github.com/v1docq/FedCore/pull/196#issuecomment-7733042655",
+      "createdAt": "2026-12-15T11:17:39Z"
+    },
+    {
+      "__typename": "CrossReferencedEvent",
+      "id": "CRE_kwDOLUl0f88AAAAHQ90MOQ",
+      "actor": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "createdAt": "2026-12-17T14:45:08Z",
+      "isCrossRepository": false,
+      "url": "https://github.com/v1docq/FedCore/pull/196#ref-pullrequest-6941744160",
+      "referencedAt": "2026-12-17T14:45:07Z",
+      "willCloseTarget": false,
+      "source": {
+        "__typename": "PullRequest",
+        "number": 192,
+        "url": "https://github.com/v1docq/FedCore/pull/192"
+      }
+    },
+    {
+      "__typename": "IssueComment",
+      "id": "IC_kwDOLUl0f88AAAAB0X3HoA",
+      "url": "https://github.com/v1docq/FedCore/pull/196#issuecomment-7809648544",
+      "createdAt": "2026-12-17T14:45:20Z"
+    },
+    {
+      "__typename": "ReadyForReviewEvent",
+      "id": "RFRE_lADOLUl0f88AAAABncKkds8AAAAJQBpD3g",
+      "actor": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "createdAt": "2026-12-17T14:45:34Z",
+      "url": "https://github.com/v1docq/FedCore/pull/196#event-39730168798"
+    },
+    {
+      "__typename": "ReviewRequestedEvent",
+      "id": "RRE_lADOLUl0f88AAAABncKkds8AAAAJQBqMQg",
+      "actor": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "createdAt": "2026-12-17T14:45:43Z",
+      "requestedReviewer": {
+        "__typename": "User",
+        "id": "U_kgDOBjFGTw",
+        "login": "leostre",
+        "url": "https://github.com/leostre"
+      }
+    },
+    {
+      "__typename": "CrossReferencedEvent",
+      "id": "CRE_kwDOLUl0f88AAAAHRJZ3DQ",
+      "actor": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "createdAt": "2026-12-17T15:29:13Z",
+      "isCrossRepository": false,
+      "url": "https://github.com/v1docq/FedCore/pull/196#ref-pullrequest-6941745843",
+      "referencedAt": "2026-12-17T15:29:11Z",
+      "willCloseTarget": false,
+      "source": {
+        "__typename": "PullRequest",
+        "number": 195,
+        "url": "https://github.com/v1docq/FedCore/pull/195"
+      }
+    }
+  ],
+  "counts": {
+    "comments": 4,
+    "reviews": 0,
+    "reviewThreads": 0,
+    "timeline": 9,
+    "reviewComments": 0
+  }
+}

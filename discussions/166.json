@@ -1,0 +1,253 @@
+{
+  "schemaVersion": 1,
+  "repository": "v1docq/FedCore",
+  "capturedAt": "2026-12-22T13:28:18Z",
+  "pullRequest": {
+    "id": "PR_kwDOLUl0f88AAAABKy0zWg",
+    "databaseId": 5019349850,
+    "fullDatabaseId": "5019349850",
+    "number": 166,
+    "title": "Объединить квантование и low-rank в исполняемом графе поиска",
+    "url": "https://github.com/v1docq/FedCore/pull/166",
+    "permalink": "https://github.com/v1docq/FedCore/pull/166",
+    "body": "FedCore получает единое исполняемое пространство гетерогенного сжатия CPU Linear: разные области модели используют SVD, квантованные факторы, CALDERA или Tender, а эволюционный поиск меняет совместимые подграфы и параметры при общем бюджете. Рецепты раскрываются в реальные зависимости вычислений; выбор готового метода доступен как базовый режим.\n\nPR реализует P0–P7 согласованного плана и зависит от #140. База — `svd_compression`; после интеграции #140 потребуется перенести её на `fedcore_refactoring`.\n\n## Изменения\n\n- Упаковка 2/4/8 бит, отдельные сетки квантования, готовые факторы без повторной SVD, проверяемые форматы и сохранение общих модулей.\n- LPLR/LPLR-SVD с регрессией по квантованному левому фактору; CALDERA CPU/scalar с LDLQ, взвешенными регрессиями и выбором лучшего кандидата; Tender Linear с целочисленным эталоном.\n- Общий каталог и прежний точный распределитель бюджета. Локальный суррогат отделён от качества всей загруженной модели.\n- `QuantizationProgram` связывает сжатие, восстановление факторов и региональные PTQ/QAT через `BaseQuantizer`. Переходы, данные и границы обучения проверяются до выполнения; предел памяти действует до последнего экспорта.\n- DAG использует общие `CompressionNode`/`ArtifactRef` и прежний `GrammarAdapter`/`FedcoreEvoOptimizer`. Есть замена совместимого префикса, скрещивание замкнутых областей и зависимый кэш. Изменение источника или данных делает оценки недействительными и исключает прежний архив.\n- Публичный фасад `fedcore.algorithm.quantization.quantize`, сквозной пример методов/обучения/поиска и документация.\n\n## Проверки\n\n<!-- review-ci-status -->\n[Полный CI ревизии `c70d379`](https://github.com/v1docq/FedCore/actions/runs/40493580579): **6/6 заданий успешны** — Linux/Windows, Python 3.10/3.11, дополнительные зависимости экспорта/сервиса и LLM. Основные серии: 3275 passed на Linux и 3255 passed на Windows; с экспортом/сервисом — 3283 passed. Это отдельные окружения, их результаты не суммируются.\n<!-- /review-ci-status -->\n\n- **128 passed**: квантование, обучение, форматы, ресурсы и новые регрессии.\n- **238 passed**: общая грамматика, поиск, G3 и CV. Серии пересекаются и не суммируются.\n- **175/175** независимых математических проверок: LDL/LDLQ, LPLR, сумма Q+LR, границы Tender, большие и субнормальные значения.\n- **4/4** независимых проверки публичных границ: предел памяти, бюджет констант и оба имени общего слоя.\n- **sdist → wheel → отдельный каталог установки**, запуск через `python -I` вне исходного дерева: методы, восстановление, QAT и поиск выполнены; пути 132 загруженных модулей и 25 хешей исходников проверены, включая общий движок поиска.\n\n[Подробный отчёт ревью](https://github.com/v1docq/FedCore/blob/c70d37914b152fd6d8886c4e692e4c8355ed05c2/docs/quantization_graph/REVIEW_2026-10-27.md) содержит контрпримеры, исправления и границы вывода. [Команды и результаты](https://github.com/v1docq/FedCore/blob/c70d37914b152fd6d8886c4e692e4c8355ed05c2/docs/quantization_graph/results/validation.json), [проверка установленного пакета](https://github.com/v1docq/FedCore/blob/c70d37914b152fd6d8886c4e692e4c8355ed05c2/docs/quantization_graph/results/installed_package.json). Исторические результаты `50f1cdf` сохранены отдельно.\n\n## Границы\n\nПроверенный профиль — CPU Linear и конечная грамматика совместимых преобразований. CALDERA использует scalar-профиль с явно описанными адаптациями инициализации и сеток; QuIP#/E8/CUDA не воспроизводились. Tender — фиксированный поканальный Linear-эталон; row-chunk/per-head/Tender(all) и аппаратные ядра требуют отдельных адаптеров. Теоретические гарантии статей на адаптации автоматически не переносятся. Ускорение, качество больших моделей и преимущество эволюции не заявляются; больших экспериментов и внешних запусков не было.\n\nСвязанные задачи: #73, #99, #157, #164. Их более широкие критерии автоматически не закрываются.",
+    "author": {
+      "__typename": "User",
+      "login": "v1docq",
+      "url": "https://github.com/v1docq",
+      "id": "MDQ6VXNlcjQ4ODY3Njgw"
+    },
+    "authorAssociation": "OWNER",
+    "createdAt": "2026-10-26T14:41:56Z",
+    "updatedAt": "2026-12-16T10:48:08Z",
+    "publishedAt": "2026-10-26T14:41:56Z",
+    "lastEditedAt": "2026-10-27T11:19:38Z",
+    "closedAt": null,
+    "mergedAt": null,
+    "state": "OPEN",
+    "isDraft": true,
+    "reviewDecision": null,
+    "isCrossRepository": false,
+    "baseRefName": "svd_compression",
+    "baseRefOid": "69458e86d8d42f37c156da67e1a333241d269790",
+    "baseRepository": {
+      "nameWithOwner": "v1docq/FedCore",
+      "url": "https://github.com/v1docq/FedCore",
+      "visibility": "PUBLIC"
+    },
+    "headRefName": "quantization_graph",
+    "headRefOid": "c70d37914b152fd6d8886c4e692e4c8355ed05c2",
+    "headRepository": {
+      "nameWithOwner": "v1docq/FedCore",
+      "url": "https://github.com/v1docq/FedCore",
+      "visibility": "PUBLIC"
+    },
+    "labels": [],
+    "assignees": []
+  },
+  "comments": [
+    {
+      "id": "IC_kwDOLUl0f88AAAABxfuMrw",
+      "databaseId": 7616564399,
+      "fullDatabaseId": "7616564399",
+      "author": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "authorAssociation": "OWNER",
+      "body": "### Декомпозиция исходного PR №166\n\nУпаковка и бюджет, обучение, граф поиска и проверки разбиты по ответственности. Для общего файла поиска использовано разрешение конфликта из исходного объединения №167, которое сохраняет более поздние изменения №140.\n\nНовые связанные черновики\n\n- [№223 Упаковка, численные ядра и бюджет квантования](https://github.com/v1docq/FedCore/pull/223) · 1 575 строк\n\n- [№224 PTQ, QAT и восстановление факторов](https://github.com/v1docq/FedCore/pull/224) · 475 строк\n\n- [№225 Типизированные подграфы квантования и внешний API](https://github.com/v1docq/FedCore/pull/225) · 1 886 строк\n\n- [№226 Исправления численных границ и происхождения квантования](https://github.com/v1docq/FedCore/pull/226) · 2 877 строк\n\n- [№227 Независимые проверки и установка квантования](https://github.com/v1docq/FedCore/pull/227) · 203 строк\n\n[Отчёт ревью, указатель исходных комментариев и каталог архива](https://github.com/v1docq/FedCore/pull/178).",
+      "createdAt": "2026-12-11T09:51:01Z",
+      "updatedAt": "2026-12-11T09:51:01Z",
+      "publishedAt": "2026-12-11T09:51:01Z",
+      "lastEditedAt": null,
+      "url": "https://github.com/v1docq/FedCore/pull/166#issuecomment-7616564399",
+      "isMinimized": false,
+      "minimizedReason": null
+    },
+    {
+      "id": "IC_kwDOLUl0f88AAAABzwF58Q",
+      "databaseId": 7767947761,
+      "fullDatabaseId": "7767947761",
+      "author": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "authorAssociation": "OWNER",
+      "body": "Фактическая база №166 — `8cfa54d2`, общий предок — `69458e8`. Прямое объединение конфликтует в `grammar_search.py`. В узкой цепочке №221 → №230 проверены списание одной попытки до неудачной компиляции, идентификатор попытки и остановка при изменении исходной модели. Регрессии прошли на `fb28747`.\n\n№166.2 исправлен в №224. QAT и восстановление факторов отклоняют несовпадающие формы до SGD. №166.3 исправлен в №223. Оценка от другой модели отклоняется до вызова функции оценки, даже если стоимость и локальная ошибка совпадают. [№221](https://github.com/v1docq/FedCore/pull/221) · [№230](https://github.com/v1docq/FedCore/pull/230) · [№224](https://github.com/v1docq/FedCore/pull/224) · [№223](https://github.com/v1docq/FedCore/pull/223) · [Таблица соответствий в №178](https://github.com/v1docq/FedCore/pull/178#issuecomment-7767911042)",
+      "createdAt": "2026-12-16T10:48:08Z",
+      "updatedAt": "2026-12-16T10:48:08Z",
+      "publishedAt": "2026-12-16T10:48:08Z",
+      "lastEditedAt": null,
+      "url": "https://github.com/v1docq/FedCore/pull/166#issuecomment-7767947761",
+      "isMinimized": false,
+      "minimizedReason": null
+    }
+  ],
+  "reviews": [],
+  "reviewThreads": [],
+  "timeline": [
+    {
+      "__typename": "CrossReferencedEvent",
+      "id": "CRE_kwDOLUl0f88AAAAEgqbq7g",
+      "actor": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "createdAt": "2026-11-02T16:37:26Z",
+      "isCrossRepository": false,
+      "url": "https://github.com/v1docq/FedCore/pull/166#ref-pullrequest-6166738268",
+      "referencedAt": "2026-11-02T16:37:25Z",
+      "willCloseTarget": false,
+      "source": {
+        "__typename": "PullRequest",
+        "number": 167,
+        "url": "https://github.com/v1docq/FedCore/pull/167"
+      }
+    },
+    {
+      "__typename": "CrossReferencedEvent",
+      "id": "CRE_kwDOLUl0f88AAAAG0ndl9Q",
+      "actor": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "createdAt": "2026-12-11T09:48:19Z",
+      "isCrossRepository": false,
+      "url": "https://github.com/v1docq/FedCore/pull/166#ref-pullrequest-6941731159",
+      "referencedAt": "2026-12-11T09:48:18Z",
+      "willCloseTarget": false,
+      "source": {
+        "__typename": "PullRequest",
+        "number": 178,
+        "url": "https://github.com/v1docq/FedCore/pull/178"
+      }
+    },
+    {
+      "__typename": "CrossReferencedEvent",
+      "id": "CRE_kwDOLUl0f88AAAAG0nyQVg",
+      "actor": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "createdAt": "2026-12-11T09:49:59Z",
+      "isCrossRepository": false,
+      "url": "https://github.com/v1docq/FedCore/pull/166#ref-pullrequest-6941758826",
+      "referencedAt": "2026-12-11T09:49:58Z",
+      "willCloseTarget": false,
+      "source": {
+        "__typename": "PullRequest",
+        "number": 223,
+        "url": "https://github.com/v1docq/FedCore/pull/223"
+      }
+    },
+    {
+      "__typename": "CrossReferencedEvent",
+      "id": "CRE_kwDOLUl0f88AAAAG0nyl2A",
+      "actor": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "createdAt": "2026-12-11T09:50:00Z",
+      "isCrossRepository": false,
+      "url": "https://github.com/v1docq/FedCore/pull/166#ref-pullrequest-6941759196",
+      "referencedAt": "2026-12-11T09:49:59Z",
+      "willCloseTarget": false,
+      "source": {
+        "__typename": "PullRequest",
+        "number": 224,
+        "url": "https://github.com/v1docq/FedCore/pull/224"
+      }
+    },
+    {
+      "__typename": "CrossReferencedEvent",
+      "id": "CRE_kwDOLUl0f88AAAAG0ny-_w",
+      "actor": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "createdAt": "2026-12-11T09:50:02Z",
+      "isCrossRepository": false,
+      "url": "https://github.com/v1docq/FedCore/pull/166#ref-pullrequest-6941759736",
+      "referencedAt": "2026-12-11T09:50:01Z",
+      "willCloseTarget": false,
+      "source": {
+        "__typename": "PullRequest",
+        "number": 225,
+        "url": "https://github.com/v1docq/FedCore/pull/225"
+      }
+    },
+    {
+      "__typename": "CrossReferencedEvent",
+      "id": "CRE_kwDOLUl0f88AAAAG0nzVtg",
+      "actor": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "createdAt": "2026-12-11T09:50:04Z",
+      "isCrossRepository": false,
+      "url": "https://github.com/v1docq/FedCore/pull/166#ref-pullrequest-6941760227",
+      "referencedAt": "2026-12-11T09:50:03Z",
+      "willCloseTarget": false,
+      "source": {
+        "__typename": "PullRequest",
+        "number": 226,
+        "url": "https://github.com/v1docq/FedCore/pull/226"
+      }
+    },
+    {
+      "__typename": "CrossReferencedEvent",
+      "id": "CRE_kwDOLUl0f88AAAAG0nznQA",
+      "actor": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "createdAt": "2026-12-11T09:50:06Z",
+      "isCrossRepository": false,
+      "url": "https://github.com/v1docq/FedCore/pull/166#ref-pullrequest-6941760665",
+      "referencedAt": "2026-12-11T09:50:05Z",
+      "willCloseTarget": false,
+      "source": {
+        "__typename": "PullRequest",
+        "number": 227,
+        "url": "https://github.com/v1docq/FedCore/pull/227"
+      }
+    },
+    {
+      "__typename": "IssueComment",
+      "id": "IC_kwDOLUl0f88AAAABxfuMrw",
+      "url": "https://github.com/v1docq/FedCore/pull/166#issuecomment-7616564399",
+      "createdAt": "2026-12-11T09:51:01Z"
+    },
+    {
+      "__typename": "IssueComment",
+      "id": "IC_kwDOLUl0f88AAAABzwF58Q",
+      "url": "https://github.com/v1docq/FedCore/pull/166#issuecomment-7767947761",
+      "createdAt": "2026-12-16T10:48:08Z"
+    }
+  ],
+  "counts": {
+    "comments": 2,
+    "reviews": 0,
+    "reviewThreads": 0,
+    "timeline": 9,
+    "reviewComments": 0
+  }
+}

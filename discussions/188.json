@@ -1,0 +1,208 @@
+{
+  "schemaVersion": 1,
+  "repository": "v1docq/FedCore",
+  "capturedAt": "2026-12-22T13:28:24Z",
+  "pullRequest": {
+    "id": "PR_kwDOLUl0f88AAAABWBH0qA",
+    "databaseId": 5772539048,
+    "fullDatabaseId": "5772539048",
+    "number": 188,
+    "title": "Архитектурные преобразования SliceGPT и LightFormer",
+    "url": "https://github.com/v1docq/FedCore/pull/188",
+    "permalink": "https://github.com/v1docq/FedCore/pull/188",
+    "body": "Архитектурные преобразования SliceGPT и LightFormer. Изменения перенесены из зафиксированной ревизии. Объём по локальному Git составляет 2 723 строк в 9 файлах.\n\nЦелевая ветка содержит предыдущие изменения серии. [split/140-plus/svd-training-02](https://github.com/v1docq/FedCore/tree/split/140-plus/svd-training-02)\n\nВ числе файлов «slicegpt_layers.py», «slicegpt_specs.py». Подробности применения и проверок закреплены в исходном этапе.\n\nЭто часть 1 из 3 этапа. Часть входов и прикладных проверок может появляться в соседних черновиках этапа.\n\n[Задача №137](https://github.com/v1docq/FedCore/issues/137) · [Задача №138](https://github.com/v1docq/FedCore/issues/138) · [Задача №139](https://github.com/v1docq/FedCore/issues/139)\n\n[Исходный PR №140](https://github.com/v1docq/FedCore/pull/140) · [Коммиты этапа e8f39d7..fd18b67](https://github.com/v1docq/FedCore/compare/e8f39d7...fd18b67) · [Ревью, архив и история решений](https://github.com/v1docq/FedCore/pull/178)",
+    "author": {
+      "__typename": "User",
+      "login": "v1docq",
+      "url": "https://github.com/v1docq",
+      "id": "MDQ6VXNlcjQ4ODY3Njgw"
+    },
+    "authorAssociation": "OWNER",
+    "createdAt": "2026-12-11T09:48:58Z",
+    "updatedAt": "2026-12-17T11:34:08Z",
+    "publishedAt": "2026-12-11T09:48:58Z",
+    "lastEditedAt": null,
+    "closedAt": null,
+    "mergedAt": null,
+    "state": "OPEN",
+    "isDraft": false,
+    "reviewDecision": null,
+    "isCrossRepository": false,
+    "baseRefName": "split/140-plus/svd-training-02",
+    "baseRefOid": "2858b582d6ce4b310a5ea9f90ead94a8d0b96812",
+    "baseRepository": {
+      "nameWithOwner": "v1docq/FedCore",
+      "url": "https://github.com/v1docq/FedCore",
+      "visibility": "PUBLIC"
+    },
+    "headRefName": "split/140-plus/svd-architectures-01",
+    "headRefOid": "cfd1e50d4d69591985868466f58a5c988767ea1c",
+    "headRepository": {
+      "nameWithOwner": "v1docq/FedCore",
+      "url": "https://github.com/v1docq/FedCore",
+      "visibility": "PUBLIC"
+    },
+    "labels": [],
+    "assignees": []
+  },
+  "comments": [
+    {
+      "id": "IC_kwDOLUl0f88AAAAByyhd9g",
+      "databaseId": 7703387638,
+      "fullDatabaseId": "7703387638",
+      "author": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "authorAssociation": "OWNER",
+      "body": "**Самостоятельность SliceGPT · `3473e6d`**\n\nДве проверки метаданных связей перенесены в №189, где зарегистрирован конструктор, через который проходит проверяемый вызов. В №188 прошли 80 CPU-проверок SliceGPT и LightFormer. Вклад составляет 2 703 строки.",
+      "createdAt": "2026-12-14T15:02:44Z",
+      "updatedAt": "2026-12-14T15:02:44Z",
+      "publishedAt": "2026-12-14T15:02:44Z",
+      "lastEditedAt": null,
+      "url": "https://github.com/v1docq/FedCore/pull/188#issuecomment-7703387638",
+      "isMinimized": false,
+      "minimizedReason": null
+    },
+    {
+      "id": "IC_kwDOLUl0f88AAAABzLWJGg",
+      "databaseId": 7729416474,
+      "fullDatabaseId": "7729416474",
+      "author": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "authorAssociation": "OWNER",
+      "body": "Ветка наследует актуальный №187. Учтены пиковая память проверки SliceGPT и временная матрица позиций LightFormer. Обе проверки загрузки SliceGPT находятся в №189 вместе с нужным конструктором.\n\nНа CPU 82 теста прошли. Объём относительно базы — 2 738 строк. [Проверенная ревизия `42f6020`](https://github.com/v1docq/FedCore/commit/42f6020cdf922d8f6504400ca7477af10ddeee68).",
+      "createdAt": "2026-12-15T09:03:05Z",
+      "updatedAt": "2026-12-15T09:03:05Z",
+      "publishedAt": "2026-12-15T09:03:05Z",
+      "lastEditedAt": null,
+      "url": "https://github.com/v1docq/FedCore/pull/188#issuecomment-7729416474",
+      "isMinimized": false,
+      "minimizedReason": null
+    },
+    {
+      "id": "IC_kwDOLUl0f88AAAAB0TB88A",
+      "databaseId": 7804583152,
+      "fullDatabaseId": "7804583152",
+      "author": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "authorAssociation": "OWNER",
+      "body": "№188 обновлён от текущей базы `2858b58` и включает исправления CTR из №185. Итоговая вершина `cfd1e50`, объём PR — 2 738 изменённых строк.\n\nПроверены численные контракты SliceGPT и LightFormer и унаследованные регрессии CTR. Все девять файлов собственного вклада совпадают с предыдущей версией.\n\nУспешных целевых CPU-проверок — 104. Полный CI завершился успешно, прошли все пять заданий. [GitHub Actions](https://github.com/v1docq/FedCore/actions/runs/50039833759) · [Сводка очереди](https://github.com/v1docq/FedCore/pull/187#issuecomment-7804578714)",
+      "createdAt": "2026-12-17T11:33:40Z",
+      "updatedAt": "2026-12-17T11:33:40Z",
+      "publishedAt": "2026-12-17T11:33:40Z",
+      "lastEditedAt": null,
+      "url": "https://github.com/v1docq/FedCore/pull/188#issuecomment-7804583152",
+      "isMinimized": false,
+      "minimizedReason": null
+    }
+  ],
+  "reviews": [],
+  "reviewThreads": [],
+  "timeline": [
+    {
+      "__typename": "CrossReferencedEvent",
+      "id": "CRE_kwDOLUl0f88AAAAG0n_GaA",
+      "actor": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "createdAt": "2026-12-11T09:51:01Z",
+      "isCrossRepository": false,
+      "url": "https://github.com/v1docq/FedCore/pull/188#ref-pullrequest-5778500086",
+      "referencedAt": "2026-12-11T09:51:00Z",
+      "willCloseTarget": false,
+      "source": {
+        "__typename": "PullRequest",
+        "number": 140,
+        "url": "https://github.com/v1docq/FedCore/pull/140"
+      }
+    },
+    {
+      "__typename": "IssueComment",
+      "id": "IC_kwDOLUl0f88AAAAByyhd9g",
+      "url": "https://github.com/v1docq/FedCore/pull/188#issuecomment-7703387638",
+      "createdAt": "2026-12-14T15:02:44Z"
+    },
+    {
+      "__typename": "IssueComment",
+      "id": "IC_kwDOLUl0f88AAAABzLWJGg",
+      "url": "https://github.com/v1docq/FedCore/pull/188#issuecomment-7729416474",
+      "createdAt": "2026-12-15T09:03:05Z"
+    },
+    {
+      "__typename": "CrossReferencedEvent",
+      "id": "CRE_kwDOLUl0f88AAAAHQRQk0A",
+      "actor": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "createdAt": "2026-12-17T11:33:30Z",
+      "isCrossRepository": false,
+      "url": "https://github.com/v1docq/FedCore/pull/188#ref-pullrequest-6941741699",
+      "referencedAt": "2026-12-17T11:33:29Z",
+      "willCloseTarget": false,
+      "source": {
+        "__typename": "PullRequest",
+        "number": 187,
+        "url": "https://github.com/v1docq/FedCore/pull/187"
+      }
+    },
+    {
+      "__typename": "IssueComment",
+      "id": "IC_kwDOLUl0f88AAAAB0TB88A",
+      "url": "https://github.com/v1docq/FedCore/pull/188#issuecomment-7804583152",
+      "createdAt": "2026-12-17T11:33:40Z"
+    },
+    {
+      "__typename": "ReadyForReviewEvent",
+      "id": "RFRE_lADOLUl0f88AAAABncKU6s8AAAAJPtn7XQ",
+      "actor": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "createdAt": "2026-12-17T11:33:55Z",
+      "url": "https://github.com/v1docq/FedCore/pull/188#event-39709178717"
+    },
+    {
+      "__typename": "ReviewRequestedEvent",
+      "id": "RRE_lADOLUl0f88AAAABncKU6s8AAAAJPtpNWQ",
+      "actor": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "createdAt": "2026-12-17T11:34:08Z",
+      "requestedReviewer": {
+        "__typename": "User",
+        "id": "U_kgDOBjFGTw",
+        "login": "leostre",
+        "url": "https://github.com/leostre"
+      }
+    }
+  ],
+  "counts": {
+    "comments": 3,
+    "reviews": 0,
+    "reviewThreads": 0,
+    "timeline": 7,
+    "reviewComments": 0
+  }
+}

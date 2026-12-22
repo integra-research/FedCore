@@ -1,0 +1,222 @@
+{
+  "schemaVersion": 1,
+  "repository": "v1docq/FedCore",
+  "capturedAt": "2026-12-22T13:28:27Z",
+  "pullRequest": {
+    "id": "PR_kwDOLUl0f88AAAABWBIGKg",
+    "databaseId": 5772543530,
+    "fullDatabaseId": "5772543530",
+    "number": 199,
+    "title": "Согласованные группы и текущая версия модели",
+    "url": "https://github.com/v1docq/FedCore/pull/199",
+    "permalink": "https://github.com/v1docq/FedCore/pull/199",
+    "body": "Согласованные группы и текущая версия модели. Изменения перенесены из зафиксированной ревизии. Объём по локальному Git составляет 2 303 строк в 13 файлах.\n\nЦелевая ветка содержит предыдущие изменения серии. [split/140-plus/graph-evolution](https://github.com/v1docq/FedCore/tree/split/140-plus/graph-evolution)\n\nВ числе файлов «coupled_execution.py», «grouped_workflow.py». Подробности применения и проверок закреплены в исходном этапе.\n\n[Задача №163](https://github.com/v1docq/FedCore/issues/163)\n\n[Исходный PR №140](https://github.com/v1docq/FedCore/pull/140) · [Коммиты этапа f91d5fe..4f3172f](https://github.com/v1docq/FedCore/compare/f91d5fe...4f3172f) · [Ревью, архив и история решений](https://github.com/v1docq/FedCore/pull/178)",
+    "author": {
+      "__typename": "User",
+      "login": "v1docq",
+      "url": "https://github.com/v1docq",
+      "id": "MDQ6VXNlcjQ4ODY3Njgw"
+    },
+    "authorAssociation": "OWNER",
+    "createdAt": "2026-12-11T09:49:18Z",
+    "updatedAt": "2026-12-17T16:37:22Z",
+    "publishedAt": "2026-12-11T09:49:18Z",
+    "lastEditedAt": null,
+    "closedAt": null,
+    "mergedAt": null,
+    "state": "OPEN",
+    "isDraft": false,
+    "reviewDecision": null,
+    "isCrossRepository": false,
+    "baseRefName": "split/140-plus/graph-evolution",
+    "baseRefOid": "9d9ace5e3d9d97c4430bcb98acbb46af738618b9",
+    "baseRepository": {
+      "nameWithOwner": "v1docq/FedCore",
+      "url": "https://github.com/v1docq/FedCore",
+      "visibility": "PUBLIC"
+    },
+    "headRefName": "split/140-plus/graph-groups",
+    "headRefOid": "a35fb0887634e6d34dc4bb36401540b4ba3768a3",
+    "headRepository": {
+      "nameWithOwner": "v1docq/FedCore",
+      "url": "https://github.com/v1docq/FedCore",
+      "visibility": "PUBLIC"
+    },
+    "labels": [],
+    "assignees": []
+  },
+  "comments": [
+    {
+      "id": "IC_kwDOLUl0f88AAAAB0ZI3bw",
+      "databaseId": 7810987887,
+      "fullDatabaseId": "7810987887",
+      "author": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "authorAssociation": "OWNER",
+      "body": "Обновление цепочки от №196\n\nБаза этого PR закреплена на коммите `2345893`. Проверенная вершина — `d556170bc52d0ee4d6c8d3a215b80fea0f3957ab`. История ветки сохранена. Собственный набор изменений совпадает с прежним. Число изменённых строк по GitHub — 2 303 при лимите 3 000. `git diff --check` прошёл. [Предыдущий PR №200](https://github.com/v1docq/FedCore/pull/200).\n\n**Локальные проверки на CPU.** Число пройденных тестов — 75. Общий базис, последовательное преобразование, повторное использование статистик и загрузка сгруппированной модели.\n\n**GitHub Actions** — полный CI пройден. Проверки охватывают Linux и Windows с Python 3.10 и 3.11, сборку и установку пакета, экспорт и сервисные зависимости. [Запуск для этой вершины](https://github.com/v1docq/FedCore/actions/runs/50085029537).\n\n**Замечания к прежнему коду перед слиянием**\n\n- На CPU общий базис получил `requires_grad=True` для группы с одним замороженным и одним обучаемым потребителем. Замороженный слой теперь зависит от обучаемого параметра. [Код](https://github.com/v1docq/FedCore/blob/d556170bc52d0ee4d6c8d3a215b80fea0f3957ab/fedcore/algorithm/low_rank/grouped_execution.py#L262-L269).\n- Для DRONE и SVD-LLM предварительная проверка дошла до решателя при лимите 256 КиБ. Один промежуточный тензор выходов занимает 512 КиБ. В CPU-проверке выполнение остановили на входе в решатель, после чего хранилище статистик осталось пустым. [Код](https://github.com/v1docq/FedCore/blob/d556170bc52d0ee4d6c8d3a215b80fea0f3957ab/fedcore/algorithm/low_rank/grouped_execution.py#L387-L393).\n\nРезультаты остальных этапов собраны в [№195](https://github.com/v1docq/FedCore/pull/195#issuecomment-7810982058).\n\n[История разбора и исходных изменений](https://github.com/v1docq/FedCore/pull/178).",
+      "createdAt": "2026-12-17T15:29:23Z",
+      "updatedAt": "2026-12-17T15:29:23Z",
+      "publishedAt": "2026-12-17T15:29:23Z",
+      "lastEditedAt": null,
+      "url": "https://github.com/v1docq/FedCore/pull/199#issuecomment-7810987887",
+      "isMinimized": false,
+      "minimizedReason": null
+    },
+    {
+      "id": "IC_kwDOLUl0f88AAAAB0bGBLA",
+      "databaseId": 7813038380,
+      "fullDatabaseId": "7813038380",
+      "author": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "authorAssociation": "OWNER",
+      "body": "Исправления по результатам ревью\n\nГрупповые DRONE и SVD-LLM v1 учитывают фактическое число строк и размер промежуточных тензоров в `float64` до входа в решатель. При отказе состояние модели и хранилища статистик сохраняется. План с общим базисом и разными флагами `weight.requires_grad` отклоняется до копирования, поскольку один параметр базиса разделяют все потребители. [grouped_execution.py](https://github.com/v1docq/FedCore/blob/a35fb0887634e6d34dc4bb36401540b4ba3768a3/fedcore/algorithm/low_rank/grouped_execution.py) · [grouped_workflow.py](https://github.com/v1docq/FedCore/blob/a35fb0887634e6d34dc4bb36401540b4ba3768a3/fedcore/algorithm/low_rank/grouped_workflow.py)\n\nБаза — `9d9ace5`, проверенный коммит — `a35fb0887634e6d34dc4bb36401540b4ba3768a3`. Число изменённых строк — 2 391 при лимите 3 000. `git diff --check` прошёл. [Коммит исправлений](https://github.com/v1docq/FedCore/commit/9d67158c60a36849056f7659b28e8c4f00fa3341).\n\nЧисло пройденных локальных CPU-тестов — 85. Прошли все 5 заданий полного CI на Linux и Windows. Проверены Python 3.10 и 3.11, сборка и установка, экспорт и сервисные зависимости. [Полный CI](https://github.com/v1docq/FedCore/actions/runs/50099910224).\n\n[Сводка по цепочке](https://github.com/v1docq/FedCore/pull/195#issuecomment-7813013424).\n\n[Предыдущее ревью и примеры воспроизведения](https://github.com/v1docq/FedCore/pull/199#issuecomment-7810987887).",
+      "createdAt": "2026-12-17T16:37:22Z",
+      "updatedAt": "2026-12-17T16:37:22Z",
+      "publishedAt": "2026-12-17T16:37:22Z",
+      "lastEditedAt": null,
+      "url": "https://github.com/v1docq/FedCore/pull/199#issuecomment-7813038380",
+      "isMinimized": false,
+      "minimizedReason": null
+    }
+  ],
+  "reviews": [],
+  "reviewThreads": [],
+  "timeline": [
+    {
+      "__typename": "CrossReferencedEvent",
+      "id": "CRE_kwDOLUl0f88AAAAG0n_Gcw",
+      "actor": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "createdAt": "2026-12-11T09:51:01Z",
+      "isCrossRepository": false,
+      "url": "https://github.com/v1docq/FedCore/pull/199#ref-pullrequest-5778500086",
+      "referencedAt": "2026-12-11T09:51:00Z",
+      "willCloseTarget": false,
+      "source": {
+        "__typename": "PullRequest",
+        "number": 140,
+        "url": "https://github.com/v1docq/FedCore/pull/140"
+      }
+    },
+    {
+      "__typename": "CrossReferencedEvent",
+      "id": "CRE_kwDOLUl0f88AAAAHLGO5Kw",
+      "actor": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "createdAt": "2026-12-16T10:46:54Z",
+      "isCrossRepository": false,
+      "url": "https://github.com/v1docq/FedCore/pull/199#ref-pullrequest-6941731159",
+      "referencedAt": "2026-12-16T10:46:53Z",
+      "willCloseTarget": false,
+      "source": {
+        "__typename": "PullRequest",
+        "number": 178,
+        "url": "https://github.com/v1docq/FedCore/pull/178"
+      }
+    },
+    {
+      "__typename": "CrossReferencedEvent",
+      "id": "CRE_kwDOLUl0f88AAAAHRJZ3EA",
+      "actor": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "createdAt": "2026-12-17T15:29:13Z",
+      "isCrossRepository": false,
+      "url": "https://github.com/v1docq/FedCore/pull/199#ref-pullrequest-6941745843",
+      "referencedAt": "2026-12-17T15:29:11Z",
+      "willCloseTarget": false,
+      "source": {
+        "__typename": "PullRequest",
+        "number": 195,
+        "url": "https://github.com/v1docq/FedCore/pull/195"
+      }
+    },
+    {
+      "__typename": "IssueComment",
+      "id": "IC_kwDOLUl0f88AAAAB0ZI3bw",
+      "url": "https://github.com/v1docq/FedCore/pull/199#issuecomment-7810987887",
+      "createdAt": "2026-12-17T15:29:23Z"
+    },
+    {
+      "__typename": "CrossReferencedEvent",
+      "id": "CRE_kwDOLUl0f88AAAAHRJeCFg",
+      "actor": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "createdAt": "2026-12-17T15:29:25Z",
+      "isCrossRepository": false,
+      "url": "https://github.com/v1docq/FedCore/pull/199#ref-pullrequest-6941748584",
+      "referencedAt": "2026-12-17T15:29:24Z",
+      "willCloseTarget": false,
+      "source": {
+        "__typename": "PullRequest",
+        "number": 201,
+        "url": "https://github.com/v1docq/FedCore/pull/201"
+      }
+    },
+    {
+      "__typename": "ReadyForReviewEvent",
+      "id": "RFRE_lADOLUl0f88AAAABncKpws8AAAAJQGwjbQ",
+      "actor": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "createdAt": "2026-12-17T15:29:43Z",
+      "url": "https://github.com/v1docq/FedCore/pull/199#event-39735534445"
+    },
+    {
+      "__typename": "ReviewRequestedEvent",
+      "id": "RRE_lADOLUl0f88AAAABncKpws8AAAAJQGyd3w",
+      "actor": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "createdAt": "2026-12-17T15:29:59Z",
+      "requestedReviewer": {
+        "__typename": "User",
+        "id": "U_kgDOBjFGTw",
+        "login": "leostre",
+        "url": "https://github.com/leostre"
+      }
+    },
+    {
+      "__typename": "IssueComment",
+      "id": "IC_kwDOLUl0f88AAAAB0bGBLA",
+      "url": "https://github.com/v1docq/FedCore/pull/199#issuecomment-7813038380",
+      "createdAt": "2026-12-17T16:37:22Z"
+    }
+  ],
+  "counts": {
+    "comments": 2,
+    "reviews": 0,
+    "reviewThreads": 0,
+    "timeline": 8,
+    "reviewComments": 0
+  }
+}

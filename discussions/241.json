@@ -1,0 +1,190 @@
+{
+  "schemaVersion": 1,
+  "repository": "v1docq/FedCore",
+  "capturedAt": "2026-12-22T13:28:42Z",
+  "pullRequest": {
+    "id": "PR_kwDOLUl0f88AAAABWBJGzA",
+    "databaseId": 5772560076,
+    "fullDatabaseId": "5772560076",
+    "number": 241,
+    "title": "H1 — неоднородные рецепты и независимый Vreport",
+    "url": "https://github.com/v1docq/FedCore/pull/241",
+    "permalink": "https://github.com/v1docq/FedCore/pull/241",
+    "body": "H1 — неоднородные рецепты и независимый Vreport. Изменения перенесены из зафиксированной ревизии. Объём по локальному Git составляет 942 строк в 10 файлах.\n\nЦелевая ветка содержит предыдущие изменения серии. [split/140-plus/pareto-survivors](https://github.com/v1docq/FedCore/tree/split/140-plus/pareto-survivors)\n\nВ числе файлов «heterogeneous_local.py», «heterogeneous_search_comparison.py». В итоговом сравнении используется общий префикс 16 оплаченных оценок. Финалисты зафиксированы до чтения Vreport.\n\n[Задача №172](https://github.com/v1docq/FedCore/issues/172)\n\n[Запись 1](https://github.com/v1docq/FedCore/pull/176#issuecomment-7407104686) · [Запись 2](https://github.com/v1docq/FedCore/pull/176#issuecomment-7408783946) · [Запись 3](https://github.com/v1docq/FedCore/pull/176#issuecomment-7409177632)\n\n[Исходный PR №176](https://github.com/v1docq/FedCore/pull/176) · [Коммиты этапа 78d1df2..e0afc79](https://github.com/v1docq/FedCore/compare/78d1df2...e0afc79) · [Ревью, архив и история решений](https://github.com/v1docq/FedCore/pull/178)",
+    "author": {
+      "__typename": "User",
+      "login": "v1docq",
+      "url": "https://github.com/v1docq",
+      "id": "MDQ6VXNlcjQ4ODY3Njgw"
+    },
+    "authorAssociation": "OWNER",
+    "createdAt": "2026-12-11T09:50:28Z",
+    "updatedAt": "2026-12-16T13:36:34Z",
+    "publishedAt": "2026-12-11T09:50:28Z",
+    "lastEditedAt": null,
+    "closedAt": null,
+    "mergedAt": null,
+    "state": "OPEN",
+    "isDraft": true,
+    "reviewDecision": null,
+    "isCrossRepository": false,
+    "baseRefName": "split/140-plus/pareto-survivors",
+    "baseRefOid": "d5be17e3f923a4cf1dd8d2693aad46729d99d8dd",
+    "baseRepository": {
+      "nameWithOwner": "v1docq/FedCore",
+      "url": "https://github.com/v1docq/FedCore",
+      "visibility": "PUBLIC"
+    },
+    "headRefName": "split/140-plus/pareto-h1",
+    "headRefOid": "c3564da1a659e7cc99845426d896c636e16e52dc",
+    "headRepository": {
+      "nameWithOwner": "v1docq/FedCore",
+      "url": "https://github.com/v1docq/FedCore",
+      "visibility": "PUBLIC"
+    },
+    "labels": [],
+    "assignees": []
+  },
+  "comments": [
+    {
+      "id": "IC_kwDOLUl0f88AAAABzUcCjA",
+      "databaseId": 7738950284,
+      "fullDatabaseId": "7738950284",
+      "author": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "authorAssociation": "OWNER",
+      "body": "Исправления повторного ревью в `f0683b2`. Подготовка Vreport сверяет отпечаток генотипа в журнале и состав сохранённого ONNX-пакета. Старый архив H1 повторно дал 16 оплаченных оценок на режим, четыре прогона и шесть ранее зафиксированных пакетов Vreport. Совпали хеши всех 64 архивных пакетов и содержимое записи отбора финалистов.\n\nЦелевые CPU-регрессии прошли в общем наборе H1/H2. Объём PR составляет 950 строк. [Исходный PR №176](https://github.com/v1docq/FedCore/pull/176)\n\nПолный CPU CI прошёл на Linux и Windows с Python 3.10 и 3.11. Сборка и установка wheel и sdist вне исходного дерева прошли. [CI на №242](https://github.com/v1docq/FedCore/actions/runs/49564250689)",
+      "createdAt": "2026-12-15T14:50:05Z",
+      "updatedAt": "2026-12-15T14:50:05Z",
+      "publishedAt": "2026-12-15T14:50:05Z",
+      "lastEditedAt": null,
+      "url": "https://github.com/v1docq/FedCore/pull/241#issuecomment-7738950284",
+      "isMinimized": false,
+      "minimizedReason": null
+    },
+    {
+      "id": "IC_kwDOLUl0f88AAAABzwGssg",
+      "databaseId": 7767960754,
+      "fullDatabaseId": "7767960754",
+      "author": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "authorAssociation": "OWNER",
+      "body": "Зафиксировал связь №176.2 с проверкой отпечатка генотипа и закреплённого отбора Vreport. На `fb28747` целевые проверки H1 прошли. [№176](https://github.com/v1docq/FedCore/pull/176) · [Таблица соответствий в №178](https://github.com/v1docq/FedCore/pull/178#issuecomment-7767911042)",
+      "createdAt": "2026-12-16T10:48:36Z",
+      "updatedAt": "2026-12-16T10:48:36Z",
+      "publishedAt": "2026-12-16T10:48:36Z",
+      "lastEditedAt": null,
+      "url": "https://github.com/v1docq/FedCore/pull/241#issuecomment-7767960754",
+      "isMinimized": false,
+      "minimizedReason": null
+    }
+  ],
+  "reviews": [],
+  "reviewThreads": [],
+  "timeline": [
+    {
+      "__typename": "CrossReferencedEvent",
+      "id": "CRE_kwDOLUl0f88AAAAG0oAAYA",
+      "actor": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "createdAt": "2026-12-11T09:51:06Z",
+      "isCrossRepository": false,
+      "url": "https://github.com/v1docq/FedCore/pull/241#ref-pullrequest-6765568729",
+      "referencedAt": "2026-12-11T09:51:05Z",
+      "willCloseTarget": false,
+      "source": {
+        "__typename": "PullRequest",
+        "number": 176,
+        "url": "https://github.com/v1docq/FedCore/pull/176"
+      }
+    },
+    {
+      "__typename": "IssueComment",
+      "id": "IC_kwDOLUl0f88AAAABzUcCjA",
+      "url": "https://github.com/v1docq/FedCore/pull/241#issuecomment-7738950284",
+      "createdAt": "2026-12-15T14:50:05Z"
+    },
+    {
+      "__typename": "CrossReferencedEvent",
+      "id": "CRE_kwDOLUl0f88AAAAHLGO5UQ",
+      "actor": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "createdAt": "2026-12-16T10:46:54Z",
+      "isCrossRepository": false,
+      "url": "https://github.com/v1docq/FedCore/pull/241#ref-pullrequest-6941731159",
+      "referencedAt": "2026-12-16T10:46:53Z",
+      "willCloseTarget": false,
+      "source": {
+        "__typename": "PullRequest",
+        "number": 178,
+        "url": "https://github.com/v1docq/FedCore/pull/178"
+      }
+    },
+    {
+      "__typename": "IssueComment",
+      "id": "IC_kwDOLUl0f88AAAABzwGssg",
+      "url": "https://github.com/v1docq/FedCore/pull/241#issuecomment-7767960754",
+      "createdAt": "2026-12-16T10:48:36Z"
+    },
+    {
+      "__typename": "ReferencedEvent",
+      "id": "REFE_lADOLUl0f88AAAABncL2088AAAAJN2WOMw",
+      "actor": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "createdAt": "2026-12-16T13:33:04Z",
+      "isCrossRepository": false,
+      "isDirectReference": true,
+      "commit": {
+        "oid": "b137dcfe1f9a4ac8967d9524bd7ce3976478984e",
+        "url": "https://github.com/v1docq/FedCore/commit/b137dcfe1f9a4ac8967d9524bd7ce3976478984e"
+      }
+    },
+    {
+      "__typename": "CrossReferencedEvent",
+      "id": "CRE_kwDOLUl0f88AAAAHL0EiqA",
+      "actor": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "createdAt": "2026-12-16T14:05:08Z",
+      "isCrossRepository": false,
+      "url": "https://github.com/v1docq/FedCore/pull/241#ref-pullrequest-6941751875",
+      "referencedAt": "2026-12-16T14:05:07Z",
+      "willCloseTarget": false,
+      "source": {
+        "__typename": "PullRequest",
+        "number": 208,
+        "url": "https://github.com/v1docq/FedCore/pull/208"
+      }
+    }
+  ],
+  "counts": {
+    "comments": 2,
+    "reviews": 0,
+    "reviewThreads": 0,
+    "timeline": 6,
+    "reviewComments": 0
+  }
+}

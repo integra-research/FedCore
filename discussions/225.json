@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "repository": "v1docq/FedCore",
+  "capturedAt": "2026-12-22T13:28:35Z",
+  "pullRequest": {
+    "id": "PR_kwDOLUl0f88AAAABWBIuIA",
+    "databaseId": 5772553760,
+    "fullDatabaseId": "5772553760",
+    "number": 225,
+    "title": "Типизированные подграфы квантования и внешний API",
+    "url": "https://github.com/v1docq/FedCore/pull/225",
+    "permalink": "https://github.com/v1docq/FedCore/pull/225",
+    "body": "Типизированные подграфы квантования и внешний API. Изменения перенесены из зафиксированной ревизии. Объём по локальному Git составляет 1 886 строк в 30 файлах.\n\nЦелевая ветка содержит предыдущие изменения серии. [split/140-plus/quant-program](https://github.com/v1docq/FedCore/tree/split/140-plus/quant-program)\n\nВ числе файлов «compression_graph.py», «backend.py». Ревью подтвердило, что проверка Tender без калибровки принимает план, который сразу отклоняет исполнитель.\n\n[Задача №157](https://github.com/v1docq/FedCore/issues/157) · [Задача №164](https://github.com/v1docq/FedCore/issues/164) · [Задача №99](https://github.com/v1docq/FedCore/issues/99)\n\n[Исходный PR №166](https://github.com/v1docq/FedCore/pull/166) · [Коммиты этапа e23344d..e5ba2bd](https://github.com/v1docq/FedCore/compare/e23344d...e5ba2bd) · [Ревью, архив и история решений](https://github.com/v1docq/FedCore/pull/178)",
+    "author": {
+      "__typename": "User",
+      "login": "v1docq",
+      "url": "https://github.com/v1docq",
+      "id": "MDQ6VXNlcjQ4ODY3Njgw"
+    },
+    "authorAssociation": "OWNER",
+    "createdAt": "2026-12-11T09:50:01Z",
+    "updatedAt": "2026-12-16T14:05:16Z",
+    "publishedAt": "2026-12-11T09:50:01Z",
+    "lastEditedAt": null,
+    "closedAt": null,
+    "mergedAt": null,
+    "state": "OPEN",
+    "isDraft": true,
+    "reviewDecision": null,
+    "isCrossRepository": false,
+    "baseRefName": "split/140-plus/quant-program",
+    "baseRefOid": "d626a0a6324a5465c131ef8fa06d3bfdd783a43a",
+    "baseRepository": {
+      "nameWithOwner": "v1docq/FedCore",
+      "url": "https://github.com/v1docq/FedCore",
+      "visibility": "PUBLIC"
+    },
+    "headRefName": "split/140-plus/quant-graph",
+    "headRefOid": "d2c63a23a1e82479d5a35f1919b578eefc393e91",
+    "headRepository": {
+      "nameWithOwner": "v1docq/FedCore",
+      "url": "https://github.com/v1docq/FedCore",
+      "visibility": "PUBLIC"
+    },
+    "labels": [],
+    "assignees": []
+  },
+  "comments": [
+    {
+      "id": "IC_kwDOLUl0f88AAAABz1P_tA",
+      "databaseId": 7773355956,
+      "fullDatabaseId": "7773355956",
+      "author": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "authorAssociation": "OWNER",
+      "body": "На [`d2c63a2`](https://github.com/v1docq/FedCore/commit/d2c63a23a1e82479d5a35f1919b578eefc393e91) разрешены конфликты каталога, QAT и загрузки контрольных точек. Прошли 23 проверки квантования и 27 проверок совместимости Sparse, SVD/Dobi и CV. Обе конечные ветки наследуют эту вершину. [CI №242](https://github.com/v1docq/FedCore/actions/runs/49809576841) · [CI №243](https://github.com/v1docq/FedCore/actions/runs/49809657210)\n\n[Сводка и все 36 ревизий](https://github.com/v1docq/FedCore/pull/208#issuecomment-7773351532)",
+      "createdAt": "2026-12-16T14:05:16Z",
+      "updatedAt": "2026-12-16T14:05:16Z",
+      "publishedAt": "2026-12-16T14:05:16Z",
+      "lastEditedAt": null,
+      "url": "https://github.com/v1docq/FedCore/pull/225#issuecomment-7773355956",
+      "isMinimized": false,
+      "minimizedReason": null
+    }
+  ],
+  "reviews": [],
+  "reviewThreads": [],
+  "timeline": [
+    {
+      "__typename": "CrossReferencedEvent",
+      "id": "CRE_kwDOLUl0f88AAAAG0n_QZg",
+      "actor": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "createdAt": "2026-12-11T09:51:02Z",
+      "isCrossRepository": false,
+      "url": "https://github.com/v1docq/FedCore/pull/225#ref-pullrequest-6041934293",
+      "referencedAt": "2026-12-11T09:51:01Z",
+      "willCloseTarget": false,
+      "source": {
+        "__typename": "PullRequest",
+        "number": 166,
+        "url": "https://github.com/v1docq/FedCore/pull/166"
+      }
+    },
+    {
+      "__typename": "CrossReferencedEvent",
+      "id": "CRE_kwDOLUl0f88AAAAHL0EimA",
+      "actor": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "createdAt": "2026-12-16T14:05:08Z",
+      "isCrossRepository": false,
+      "url": "https://github.com/v1docq/FedCore/pull/225#ref-pullrequest-6941751875",
+      "referencedAt": "2026-12-16T14:05:07Z",
+      "willCloseTarget": false,
+      "source": {
+        "__typename": "PullRequest",
+        "number": 208,
+        "url": "https://github.com/v1docq/FedCore/pull/208"
+      }
+    },
+    {
+      "__typename": "IssueComment",
+      "id": "IC_kwDOLUl0f88AAAABz1P_tA",
+      "url": "https://github.com/v1docq/FedCore/pull/225#issuecomment-7773355956",
+      "createdAt": "2026-12-16T14:05:16Z"
+    }
+  ],
+  "counts": {
+    "comments": 1,
+    "reviews": 0,
+    "reviewThreads": 0,
+    "timeline": 3,
+    "reviewComments": 0
+  }
+}

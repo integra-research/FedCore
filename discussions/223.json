@@ -1,0 +1,193 @@
+{
+  "schemaVersion": 1,
+  "repository": "v1docq/FedCore",
+  "capturedAt": "2026-12-22T13:28:35Z",
+  "pullRequest": {
+    "id": "PR_kwDOLUl0f88AAAABWBIrHQ",
+    "databaseId": 5772552989,
+    "fullDatabaseId": "5772552989",
+    "number": 223,
+    "title": "Упаковка, численные ядра и бюджет квантования",
+    "url": "https://github.com/v1docq/FedCore/pull/223",
+    "permalink": "https://github.com/v1docq/FedCore/pull/223",
+    "body": "Упаковка, численные ядра и бюджет квантования. Изменения перенесены из зафиксированной ревизии. Объём по локальному Git составляет 1 575 строк в 16 файлах.\n\nЦелевая ветка содержит предыдущие изменения серии. [PR №222](https://github.com/v1docq/FedCore/pull/222)\n\nВ числе файлов «tensor_formats.py», «allocation.py». Ревью воспроизвело принятие выбора из каталога другой модели с тем же размером хранения. Контроль должен учитывать происхождение локальной оценки.\n\n[Задача №164](https://github.com/v1docq/FedCore/issues/164)\n\n[Исходный PR №166](https://github.com/v1docq/FedCore/pull/166) · [Коммиты этапа 69458e8..75f83e7](https://github.com/v1docq/FedCore/compare/69458e8...75f83e7) · [Ревью, архив и история решений](https://github.com/v1docq/FedCore/pull/178)",
+    "author": {
+      "__typename": "User",
+      "login": "v1docq",
+      "url": "https://github.com/v1docq",
+      "id": "MDQ6VXNlcjQ4ODY3Njgw"
+    },
+    "authorAssociation": "OWNER",
+    "createdAt": "2026-12-11T09:49:58Z",
+    "updatedAt": "2026-12-16T14:05:17Z",
+    "publishedAt": "2026-12-11T09:49:58Z",
+    "lastEditedAt": null,
+    "closedAt": null,
+    "mergedAt": null,
+    "state": "OPEN",
+    "isDraft": true,
+    "reviewDecision": null,
+    "isCrossRepository": false,
+    "baseRefName": "split/140-plus/sparse-cv-independent-03",
+    "baseRefOid": "c0b2e321cc29d8de4720eb6514b06e4a8d5fe81c",
+    "baseRepository": {
+      "nameWithOwner": "v1docq/FedCore",
+      "url": "https://github.com/v1docq/FedCore",
+      "visibility": "PUBLIC"
+    },
+    "headRefName": "split/140-plus/quant-storage",
+    "headRefOid": "1062839d40a3597dca8c989135fc5f2f0c19ec17",
+    "headRepository": {
+      "nameWithOwner": "v1docq/FedCore",
+      "url": "https://github.com/v1docq/FedCore",
+      "visibility": "PUBLIC"
+    },
+    "labels": [],
+    "assignees": []
+  },
+  "comments": [
+    {
+      "id": "IC_kwDOLUl0f88AAAABzwGR5g",
+      "databaseId": 7767953894,
+      "fullDatabaseId": "7767953894",
+      "author": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "authorAssociation": "OWNER",
+      "body": "Исправил №223.1 и его повторы №166.3 и №167.11. Идентификатор варианта связывает рецепт с отпечатками модели и калибровки. При оценке проверяется полный набор выбранных вариантов и сумма их оценок. Четыре проверки на CPU прошли. Два сценария переноса выбора между моделями до правки доходили до функции оценки. [`9b7a86f`](https://github.com/v1docq/FedCore/commit/9b7a86f64395e46a46b646ec8db58b8deb87befe) · [№166](https://github.com/v1docq/FedCore/pull/166) · [№167](https://github.com/v1docq/FedCore/pull/167) · [Таблица соответствий в №178](https://github.com/v1docq/FedCore/pull/178#issuecomment-7767911042)",
+      "createdAt": "2026-12-16T10:48:22Z",
+      "updatedAt": "2026-12-16T10:48:22Z",
+      "publishedAt": "2026-12-16T10:48:22Z",
+      "lastEditedAt": null,
+      "url": "https://github.com/v1docq/FedCore/pull/223#issuecomment-7767953894",
+      "isMinimized": false,
+      "minimizedReason": null
+    },
+    {
+      "id": "IC_kwDOLUl0f88AAAABz1QCHg",
+      "databaseId": 7773356574,
+      "fullDatabaseId": "7773356574",
+      "author": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "authorAssociation": "OWNER",
+      "body": "В [`1062839`](https://github.com/v1docq/FedCore/commit/1062839d40a3597dca8c989135fc5f2f0c19ec17) сохранена привязка варианта квантования к весам и калибровке. На №225 проверены допустимый выбор, отказ при выборе из другой модели и проверка итоговой оценки. Оба финальных PR наследуют этот коммит. [CI №242](https://github.com/v1docq/FedCore/actions/runs/49809576841) · [CI №243](https://github.com/v1docq/FedCore/actions/runs/49809657210)\n\n[Сводка и все 36 ревизий](https://github.com/v1docq/FedCore/pull/208#issuecomment-7773351532)",
+      "createdAt": "2026-12-16T14:05:17Z",
+      "updatedAt": "2026-12-16T14:05:17Z",
+      "publishedAt": "2026-12-16T14:05:17Z",
+      "lastEditedAt": null,
+      "url": "https://github.com/v1docq/FedCore/pull/223#issuecomment-7773356574",
+      "isMinimized": false,
+      "minimizedReason": null
+    }
+  ],
+  "reviews": [],
+  "reviewThreads": [],
+  "timeline": [
+    {
+      "__typename": "CrossReferencedEvent",
+      "id": "CRE_kwDOLUl0f88AAAAG0n_QZA",
+      "actor": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "createdAt": "2026-12-11T09:51:02Z",
+      "isCrossRepository": false,
+      "url": "https://github.com/v1docq/FedCore/pull/223#ref-pullrequest-6041934293",
+      "referencedAt": "2026-12-11T09:51:01Z",
+      "willCloseTarget": false,
+      "source": {
+        "__typename": "PullRequest",
+        "number": 166,
+        "url": "https://github.com/v1docq/FedCore/pull/166"
+      }
+    },
+    {
+      "__typename": "CrossReferencedEvent",
+      "id": "CRE_kwDOLUl0f88AAAAHLGO5Qg",
+      "actor": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "createdAt": "2026-12-16T10:46:54Z",
+      "isCrossRepository": false,
+      "url": "https://github.com/v1docq/FedCore/pull/223#ref-pullrequest-6941731159",
+      "referencedAt": "2026-12-16T10:46:53Z",
+      "willCloseTarget": false,
+      "source": {
+        "__typename": "PullRequest",
+        "number": 178,
+        "url": "https://github.com/v1docq/FedCore/pull/178"
+      }
+    },
+    {
+      "__typename": "CrossReferencedEvent",
+      "id": "CRE_kwDOLUl0f88AAAAHLGhIPg",
+      "actor": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "createdAt": "2026-12-16T10:48:08Z",
+      "isCrossRepository": false,
+      "url": "https://github.com/v1docq/FedCore/pull/223#ref-pullrequest-6166738268",
+      "referencedAt": "2026-12-16T10:48:07Z",
+      "willCloseTarget": false,
+      "source": {
+        "__typename": "PullRequest",
+        "number": 167,
+        "url": "https://github.com/v1docq/FedCore/pull/167"
+      }
+    },
+    {
+      "__typename": "IssueComment",
+      "id": "IC_kwDOLUl0f88AAAABzwGR5g",
+      "url": "https://github.com/v1docq/FedCore/pull/223#issuecomment-7767953894",
+      "createdAt": "2026-12-16T10:48:22Z"
+    },
+    {
+      "__typename": "CrossReferencedEvent",
+      "id": "CRE_kwDOLUl0f88AAAAHL0Eilg",
+      "actor": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "createdAt": "2026-12-16T14:05:08Z",
+      "isCrossRepository": false,
+      "url": "https://github.com/v1docq/FedCore/pull/223#ref-pullrequest-6941751875",
+      "referencedAt": "2026-12-16T14:05:07Z",
+      "willCloseTarget": false,
+      "source": {
+        "__typename": "PullRequest",
+        "number": 208,
+        "url": "https://github.com/v1docq/FedCore/pull/208"
+      }
+    },
+    {
+      "__typename": "IssueComment",
+      "id": "IC_kwDOLUl0f88AAAABz1QCHg",
+      "url": "https://github.com/v1docq/FedCore/pull/223#issuecomment-7773356574",
+      "createdAt": "2026-12-16T14:05:17Z"
+    }
+  ],
+  "counts": {
+    "comments": 2,
+    "reviews": 0,
+    "reviewThreads": 0,
+    "timeline": 6,
+    "reviewComments": 0
+  }
+}

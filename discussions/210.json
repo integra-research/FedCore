@@ -1,0 +1,268 @@
+{
+  "schemaVersion": 1,
+  "repository": "v1docq/FedCore",
+  "capturedAt": "2026-12-22T13:28:31Z",
+  "pullRequest": {
+    "id": "PR_kwDOLUl0f88AAAABWBIW8w",
+    "databaseId": 5772547827,
+    "fullDatabaseId": "5772547827",
+    "number": 210,
+    "title": "Первый протокол Sparse для предобученных моделей",
+    "url": "https://github.com/v1docq/FedCore/pull/210",
+    "permalink": "https://github.com/v1docq/FedCore/pull/210",
+    "body": "Первый протокол Sparse для предобученных моделей. Изменения перенесены из зафиксированной ревизии. Объём по локальному Git составляет 2 113 строк в 14 файлах.\n\nЦелевая ветка содержит предыдущие изменения серии. [split/140-plus/sparse-02](https://github.com/v1docq/FedCore/tree/split/140-plus/sparse-02)\n\nВ числе файлов «LOCAL_EXPERIMENT_METRICS.json», «LOCAL_EXPERIMENT_PROTOCOL.md». Подробности применения и проверок закреплены в исходном этапе.\n\nЭто часть 3 из 4 этапа. Часть входов и прикладных проверок может появляться в соседних черновиках этапа.\n\n[Задача №141](https://github.com/v1docq/FedCore/issues/141) · [Задача №156](https://github.com/v1docq/FedCore/issues/156)\n\n[Исходный PR №140](https://github.com/v1docq/FedCore/pull/140) · [Коммиты этапа cd29823..03dbc0c](https://github.com/v1docq/FedCore/compare/cd29823...03dbc0c) · [Ревью, архив и история решений](https://github.com/v1docq/FedCore/pull/178)",
+    "author": {
+      "__typename": "User",
+      "login": "v1docq",
+      "url": "https://github.com/v1docq",
+      "id": "MDQ6VXNlcjQ4ODY3Njgw"
+    },
+    "authorAssociation": "OWNER",
+    "createdAt": "2026-12-11T09:49:36Z",
+    "updatedAt": "2026-12-21T12:22:55Z",
+    "publishedAt": "2026-12-11T09:49:36Z",
+    "lastEditedAt": null,
+    "closedAt": null,
+    "mergedAt": null,
+    "state": "OPEN",
+    "isDraft": false,
+    "reviewDecision": null,
+    "isCrossRepository": false,
+    "baseRefName": "split/140-plus/sparse-02",
+    "baseRefOid": "794bfcd48ee09e28592c99e58b6be35512e9ce84",
+    "baseRepository": {
+      "nameWithOwner": "v1docq/FedCore",
+      "url": "https://github.com/v1docq/FedCore",
+      "visibility": "PUBLIC"
+    },
+    "headRefName": "split/140-plus/sparse-03",
+    "headRefOid": "967e97f2806414270cbb0143265d40ed2ad45498",
+    "headRepository": {
+      "nameWithOwner": "v1docq/FedCore",
+      "url": "https://github.com/v1docq/FedCore",
+      "visibility": "PUBLIC"
+    },
+    "labels": [],
+    "assignees": []
+  },
+  "comments": [
+    {
+      "id": "IC_kwDOLUl0f88AAAAByyj08w",
+      "databaseId": 7703426291,
+      "fullDatabaseId": "7703426291",
+      "author": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "authorAssociation": "OWNER",
+      "body": "**Проверка загрузки Sparse и v4 · `994856f`**\n\nПроверка установленного пакета требует v4 и загрузку Sparse на том же звене, где доступна их реализация. На CPU прошли 54 проверки интеграции и совместного использования SVD и Sparse. Вклад составляет 2 129 строк.",
+      "createdAt": "2026-12-14T15:03:57Z",
+      "updatedAt": "2026-12-14T15:03:57Z",
+      "publishedAt": "2026-12-14T15:03:57Z",
+      "lastEditedAt": null,
+      "url": "https://github.com/v1docq/FedCore/pull/210#issuecomment-7703426291",
+      "isMinimized": false,
+      "minimizedReason": null
+    },
+    {
+      "id": "IC_kwDOLUl0f88AAAABz1P9hg",
+      "databaseId": 7773355398,
+      "fullDatabaseId": "7773355398",
+      "author": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "authorAssociation": "OWNER",
+      "body": "Сверил объединённые участки на [`f0e5af5`](https://github.com/v1docq/FedCore/commit/f0e5af5ca2cc641e67615a99748c492114250de2). Исполнение Sparse сохраняет проверку хранилища до копирования. Weighted SVD выполняет собственную проверку бюджета до копирования. Восстановление вложенного MoE передаёт состояние конструкторам. Целевые проверки совместной загрузки и порядка операций прошли на №225 с унаследованными исправлениями. [CI №242](https://github.com/v1docq/FedCore/actions/runs/49809576841) · [CI №243](https://github.com/v1docq/FedCore/actions/runs/49809657210)\n\n[Сводка и все 36 ревизий](https://github.com/v1docq/FedCore/pull/208#issuecomment-7773351532)",
+      "createdAt": "2026-12-16T14:05:15Z",
+      "updatedAt": "2026-12-16T14:05:15Z",
+      "publishedAt": "2026-12-16T14:05:15Z",
+      "lastEditedAt": null,
+      "url": "https://github.com/v1docq/FedCore/pull/210#issuecomment-7773355398",
+      "isMinimized": false,
+      "minimizedReason": null
+    },
+    {
+      "id": "IC_kwDOLUl0f88AAAAB15VKyw",
+      "databaseId": 7911852747,
+      "fullDatabaseId": "7911852747",
+      "author": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "authorAssociation": "OWNER",
+      "body": "### Подготовка к ревью по реестру исправлений\n\nВетка обновлена от актуального №209 (`794bfcd4`). Проверяемая ревизия `967e97f2806414270cbb0143265d40ed2ad45498`, объём относительно базы — **2 232 строки**.\n\n- №210.1. Для `ReferenceMLP` с разреженными проекциями нулевого ранга без смещения точность восстанавливается по буферам весов. Проверены float32 и float64.\n- №210.2. `ModuleList` сохраняет пустые позиции, порядок элементов и общие ссылки при восстановлении.\n- №210.3. При сохранении и загрузке MoE проверяются число экспертов, параметры маршрутизатора, форма весов и смещения и согласованность с конфигурацией.\n- Дополнительно устранён обнаруженный при интеграции конфликт между восстановлением `FactorizedLinear` и смешанной точностью `RemappedLinear`. У плотных дочерних проекций применяется точность родительского слоя, у структурированных остаются собственные точности компонентов. Существующий тест композиции ранее воспроизводил ошибку и проходит после исправления.\n\n**CPU.** 12 новых регрессионных случаев падали до исправлений и прошли после них. После дополнительной правки 240 локальных проверок Sparse, SVD, композиции и восстановления завершились успешно. Состав `wheel` и `sdist` и публичные версии контракта (1–4) также проверены отдельно.\n\n**Полный CI.** [6 из 6 заданий успешно](https://github.com/v1docq/FedCore/actions/runs/50797531005) на указанной ревизии. Предыдущий запуск отменён после выявления дефекта композиции и заменён полным CI исправленной ревизии.\n\nПредыдущий этап — [№209](https://github.com/v1docq/FedCore/pull/209). Следующий — [№211](https://github.com/v1docq/FedCore/pull/211). Новые эксперименты не проводились.",
+      "createdAt": "2026-12-21T12:22:44Z",
+      "updatedAt": "2026-12-21T12:22:44Z",
+      "publishedAt": "2026-12-21T12:22:44Z",
+      "lastEditedAt": null,
+      "url": "https://github.com/v1docq/FedCore/pull/210#issuecomment-7911852747",
+      "isMinimized": false,
+      "minimizedReason": null
+    }
+  ],
+  "reviews": [],
+  "reviewThreads": [],
+  "timeline": [
+    {
+      "__typename": "CrossReferencedEvent",
+      "id": "CRE_kwDOLUl0f88AAAAG0nuLQw",
+      "actor": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "createdAt": "2026-12-11T09:49:39Z",
+      "isCrossRepository": false,
+      "url": "https://github.com/v1docq/FedCore/pull/210#ref-pullrequest-6941753231",
+      "referencedAt": "2026-12-11T09:49:38Z",
+      "willCloseTarget": false,
+      "source": {
+        "__typename": "PullRequest",
+        "number": 211,
+        "url": "https://github.com/v1docq/FedCore/pull/211"
+      }
+    },
+    {
+      "__typename": "CrossReferencedEvent",
+      "id": "CRE_kwDOLUl0f88AAAAG0n_Gfg",
+      "actor": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "createdAt": "2026-12-11T09:51:01Z",
+      "isCrossRepository": false,
+      "url": "https://github.com/v1docq/FedCore/pull/210#ref-pullrequest-5778500086",
+      "referencedAt": "2026-12-11T09:51:00Z",
+      "willCloseTarget": false,
+      "source": {
+        "__typename": "PullRequest",
+        "number": 140,
+        "url": "https://github.com/v1docq/FedCore/pull/140"
+      }
+    },
+    {
+      "__typename": "IssueComment",
+      "id": "IC_kwDOLUl0f88AAAAByyj08w",
+      "url": "https://github.com/v1docq/FedCore/pull/210#issuecomment-7703426291",
+      "createdAt": "2026-12-14T15:03:57Z"
+    },
+    {
+      "__typename": "CrossReferencedEvent",
+      "id": "CRE_kwDOLUl0f88AAAAHLGO5NQ",
+      "actor": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "createdAt": "2026-12-16T10:46:54Z",
+      "isCrossRepository": false,
+      "url": "https://github.com/v1docq/FedCore/pull/210#ref-pullrequest-6941731159",
+      "referencedAt": "2026-12-16T10:46:53Z",
+      "willCloseTarget": false,
+      "source": {
+        "__typename": "PullRequest",
+        "number": 178,
+        "url": "https://github.com/v1docq/FedCore/pull/178"
+      }
+    },
+    {
+      "__typename": "CrossReferencedEvent",
+      "id": "CRE_kwDOLUl0f88AAAAHL0EiiQ",
+      "actor": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "createdAt": "2026-12-16T14:05:08Z",
+      "isCrossRepository": false,
+      "url": "https://github.com/v1docq/FedCore/pull/210#ref-pullrequest-6941751875",
+      "referencedAt": "2026-12-16T14:05:07Z",
+      "willCloseTarget": false,
+      "source": {
+        "__typename": "PullRequest",
+        "number": 208,
+        "url": "https://github.com/v1docq/FedCore/pull/208"
+      }
+    },
+    {
+      "__typename": "IssueComment",
+      "id": "IC_kwDOLUl0f88AAAABz1P9hg",
+      "url": "https://github.com/v1docq/FedCore/pull/210#issuecomment-7773355398",
+      "createdAt": "2026-12-16T14:05:15Z"
+    },
+    {
+      "__typename": "CrossReferencedEvent",
+      "id": "CRE_kwDOLUl0f88AAAAHhbzcZQ",
+      "actor": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "createdAt": "2026-12-21T12:20:25Z",
+      "isCrossRepository": false,
+      "url": "https://github.com/v1docq/FedCore/pull/210#ref-pullrequest-6941752333",
+      "referencedAt": "2026-12-21T12:20:24Z",
+      "willCloseTarget": false,
+      "source": {
+        "__typename": "PullRequest",
+        "number": 209,
+        "url": "https://github.com/v1docq/FedCore/pull/209"
+      }
+    },
+    {
+      "__typename": "IssueComment",
+      "id": "IC_kwDOLUl0f88AAAAB15VKyw",
+      "url": "https://github.com/v1docq/FedCore/pull/210#issuecomment-7911852747",
+      "createdAt": "2026-12-21T12:22:44Z"
+    },
+    {
+      "__typename": "ReadyForReviewEvent",
+      "id": "RFRE_lADOLUl0f88AAAABncK9ms8AAAAJVwUZgg",
+      "actor": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "createdAt": "2026-12-21T12:22:49Z",
+      "url": "https://github.com/v1docq/FedCore/pull/210#event-40114657666"
+    },
+    {
+      "__typename": "ReviewRequestedEvent",
+      "id": "RRE_lADOLUl0f88AAAABncK9ms8AAAAJVwVBog",
+      "actor": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "createdAt": "2026-12-21T12:22:55Z",
+      "requestedReviewer": {
+        "__typename": "User",
+        "id": "U_kgDOBjFGTw",
+        "login": "leostre",
+        "url": "https://github.com/leostre"
+      }
+    }
+  ],
+  "counts": {
+    "comments": 3,
+    "reviews": 0,
+    "reviewThreads": 0,
+    "timeline": 10,
+    "reviewComments": 0
+  }
+}

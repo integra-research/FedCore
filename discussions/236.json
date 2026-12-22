@@ -1,0 +1,199 @@
+{
+  "schemaVersion": 1,
+  "repository": "v1docq/FedCore",
+  "capturedAt": "2026-12-22T13:28:41Z",
+  "pullRequest": {
+    "id": "PR_kwDOLUl0f88AAAABWBI-yg",
+    "databaseId": 5772558026,
+    "fullDatabaseId": "5772558026",
+    "number": 236,
+    "title": "Локальные протоколы CV на CPU и RTX 4080",
+    "url": "https://github.com/v1docq/FedCore/pull/236",
+    "permalink": "https://github.com/v1docq/FedCore/pull/236",
+    "body": "Локальные протоколы CV на CPU и RTX 4080. Изменения перенесены из зафиксированной ревизии. Объём по локальному Git составляет 2 845 строк в 14 файлах.\n\nЦелевая ветка содержит предыдущие изменения серии. [split/140-plus/cv-qdq-placement](https://github.com/v1docq/FedCore/tree/split/140-plus/cv-qdq-placement)\n\nВ числе файлов «compression_search_local3_evaluation.py», «compression_search_local_ms_audit.py». Подробности применения и проверок закреплены в исходном этапе.\n\nЭто часть 1 из 2 этапа. Часть входов и прикладных проверок может появляться в соседних черновиках этапа.\n\n[Задача №168](https://github.com/v1docq/FedCore/issues/168) · [Задача №169](https://github.com/v1docq/FedCore/issues/169)\n\n[Запись 1](https://github.com/v1docq/FedCore/pull/140#issuecomment-7346032884) · [Запись 2](https://github.com/v1docq/FedCore/pull/167#issuecomment-7346033521)\n\n[Исходный PR №167](https://github.com/v1docq/FedCore/pull/167) · [Коммиты этапа 9d06eef..f9567f9](https://github.com/v1docq/FedCore/compare/9d06eef...f9567f9) · [Ревью, архив и история решений](https://github.com/v1docq/FedCore/pull/178)",
+    "author": {
+      "__typename": "User",
+      "login": "v1docq",
+      "url": "https://github.com/v1docq",
+      "id": "MDQ6VXNlcjQ4ODY3Njgw"
+    },
+    "authorAssociation": "OWNER",
+    "createdAt": "2026-12-11T09:50:20Z",
+    "updatedAt": "2026-12-16T13:32:49Z",
+    "publishedAt": "2026-12-11T09:50:20Z",
+    "lastEditedAt": null,
+    "closedAt": null,
+    "mergedAt": null,
+    "state": "OPEN",
+    "isDraft": true,
+    "reviewDecision": null,
+    "isCrossRepository": false,
+    "baseRefName": "split/140-plus/cv-qdq-placement",
+    "baseRefOid": "92062e3016d4538e71a909d0ccb7b00ccef422ea",
+    "baseRepository": {
+      "nameWithOwner": "v1docq/FedCore",
+      "url": "https://github.com/v1docq/FedCore",
+      "visibility": "PUBLIC"
+    },
+    "headRefName": "split/140-plus/cv-local-01",
+    "headRefOid": "8afc775b6e002d0d55e80ff5f7e9b2ff0dca166b",
+    "headRepository": {
+      "nameWithOwner": "v1docq/FedCore",
+      "url": "https://github.com/v1docq/FedCore",
+      "visibility": "PUBLIC"
+    },
+    "labels": [],
+    "assignees": []
+  },
+  "comments": [
+    {
+      "id": "IC_kwDOLUl0f88AAAAByzvyzA",
+      "databaseId": 7704670924,
+      "fullDatabaseId": "7704670924",
+      "author": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "authorAssociation": "OWNER",
+      "body": "Исправлено замечание №236.1 из повторного ревью. Для запуска M+S теперь передаётся полный SHA согласованной чистой копии с исполняемым кодом. Исторический манифест берётся из опубликованного архива №140, сверяется по SHA-256 и остаётся закреплённым на весь запуск. Инструкция содержит оба аргумента и источник манифеста.\n\nПроверены `--help` и 6 тестов на CPU. Они охватывают отклонение неверной или изменённой ревизии и изменённого манифеста. Полный M+S не запускался. Объём относительно базы — 2 958 строк. Остальные замечания №236 остаются в реестре. [Проверенная ревизия `a0e3799`](https://github.com/v1docq/FedCore/commit/a0e3799d7c1d461ceff38191f2450ea6b020aaf2).",
+      "createdAt": "2026-12-14T15:44:05Z",
+      "updatedAt": "2026-12-14T15:44:05Z",
+      "publishedAt": "2026-12-14T15:44:05Z",
+      "lastEditedAt": null,
+      "url": "https://github.com/v1docq/FedCore/pull/236#issuecomment-7704670924",
+      "isMinimized": false,
+      "minimizedReason": null
+    },
+    {
+      "id": "IC_kwDOLUl0f88AAAABzOw3wQ",
+      "databaseId": 7733000129,
+      "fullDatabaseId": "7733000129",
+      "author": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "authorAssociation": "OWNER",
+      "body": "Опубликовано в `4e495bb`. Для M+S закреплены байты исходного `protocol.json` и их SHA-256. CPU-замер проверяет, что пакет соответствует выбранному финалисту E2. Возобновление CV сверяет качество с исходной квитанцией, а журнал MLP принимает только допустимый целочисленный лимит. Объём PR составляет 2 981 строку. Целевые CPU-проверки выполнены также на следующих звеньях. [№238](https://github.com/v1docq/FedCore/pull/238) · [№237](https://github.com/v1docq/FedCore/pull/237)",
+      "createdAt": "2026-12-15T11:16:10Z",
+      "updatedAt": "2026-12-15T11:16:10Z",
+      "publishedAt": "2026-12-15T11:16:10Z",
+      "lastEditedAt": null,
+      "url": "https://github.com/v1docq/FedCore/pull/236#issuecomment-7733000129",
+      "isMinimized": false,
+      "minimizedReason": null
+    },
+    {
+      "id": "IC_kwDOLUl0f88AAAABzwGUHg",
+      "databaseId": 7767954462,
+      "fullDatabaseId": "7767954462",
+      "author": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "authorAssociation": "OWNER",
+      "body": "Связал исходные замечания №167.2, №167.16, №167.17 и №167.23 с исправлениями M+S и локального допуска в №236. На накопленной ревизии `fb28747` прошли 11 CPU-проверок, включая закрепление исполнительной ревизии, отбор финалиста, паспорт исходного префикса и верхний предел MLP. [№167](https://github.com/v1docq/FedCore/pull/167) · [№238](https://github.com/v1docq/FedCore/pull/238) · [Таблица соответствий в №178](https://github.com/v1docq/FedCore/pull/178#issuecomment-7767911042)",
+      "createdAt": "2026-12-16T10:48:23Z",
+      "updatedAt": "2026-12-16T10:48:23Z",
+      "publishedAt": "2026-12-16T10:48:23Z",
+      "lastEditedAt": null,
+      "url": "https://github.com/v1docq/FedCore/pull/236#issuecomment-7767954462",
+      "isMinimized": false,
+      "minimizedReason": null
+    }
+  ],
+  "reviews": [],
+  "reviewThreads": [],
+  "timeline": [
+    {
+      "__typename": "CrossReferencedEvent",
+      "id": "CRE_kwDOLUl0f88AAAAG0n_hDQ",
+      "actor": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "createdAt": "2026-12-11T09:51:03Z",
+      "isCrossRepository": false,
+      "url": "https://github.com/v1docq/FedCore/pull/236#ref-pullrequest-6166738268",
+      "referencedAt": "2026-12-11T09:51:02Z",
+      "willCloseTarget": false,
+      "source": {
+        "__typename": "PullRequest",
+        "number": 167,
+        "url": "https://github.com/v1docq/FedCore/pull/167"
+      }
+    },
+    {
+      "__typename": "IssueComment",
+      "id": "IC_kwDOLUl0f88AAAAByzvyzA",
+      "url": "https://github.com/v1docq/FedCore/pull/236#issuecomment-7704670924",
+      "createdAt": "2026-12-14T15:44:05Z"
+    },
+    {
+      "__typename": "IssueComment",
+      "id": "IC_kwDOLUl0f88AAAABzOw3wQ",
+      "url": "https://github.com/v1docq/FedCore/pull/236#issuecomment-7733000129",
+      "createdAt": "2026-12-15T11:16:10Z"
+    },
+    {
+      "__typename": "CrossReferencedEvent",
+      "id": "CRE_kwDOLUl0f88AAAAHLGO5TA",
+      "actor": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "createdAt": "2026-12-16T10:46:54Z",
+      "isCrossRepository": false,
+      "url": "https://github.com/v1docq/FedCore/pull/236#ref-pullrequest-6941731159",
+      "referencedAt": "2026-12-16T10:46:53Z",
+      "willCloseTarget": false,
+      "source": {
+        "__typename": "PullRequest",
+        "number": 178,
+        "url": "https://github.com/v1docq/FedCore/pull/178"
+      }
+    },
+    {
+      "__typename": "IssueComment",
+      "id": "IC_kwDOLUl0f88AAAABzwGUHg",
+      "url": "https://github.com/v1docq/FedCore/pull/236#issuecomment-7767954462",
+      "createdAt": "2026-12-16T10:48:23Z"
+    },
+    {
+      "__typename": "CrossReferencedEvent",
+      "id": "CRE_kwDOLUl0f88AAAAHL0Eiow",
+      "actor": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "createdAt": "2026-12-16T14:05:08Z",
+      "isCrossRepository": false,
+      "url": "https://github.com/v1docq/FedCore/pull/236#ref-pullrequest-6941751875",
+      "referencedAt": "2026-12-16T14:05:07Z",
+      "willCloseTarget": false,
+      "source": {
+        "__typename": "PullRequest",
+        "number": 208,
+        "url": "https://github.com/v1docq/FedCore/pull/208"
+      }
+    }
+  ],
+  "counts": {
+    "comments": 3,
+    "reviews": 0,
+    "reviewThreads": 0,
+    "timeline": 6,
+    "reviewComments": 0
+  }
+}

@@ -1,0 +1,1639 @@
+{
+  "branchHeads": {
+    "dev-losses": "dec18c09ac55fa748061773a62108a67c8c12a6f",
+    "docs/fedcore-pareto-branches": "aa661cd297855ed83bcbaf07a6080c37711d33f3",
+    "docs/fedcore-pareto-measurement": "626df8e22e31f6278ce0aa3a0572253b5eb390ee",
+    "docs/fedcore-pareto-search": "064ccec9b77240a581b0423cedffd81e5d72af6c",
+    "fedcore_refactoring": "147eb133af624822ab7bb4af844f161460ac2fc3",
+    "get-report-dev": "6d6015b3646d9e7d7dbf7148d88bf6892d7a03b1",
+    "index-resolver-dev": "44b2d5cc95986eae9a0b98c25bdabfaf14f54488",
+    "integration/heterogeneous-compression": "f9567f960fce9ab5698ca3d89db812e4267868ec",
+    "llm_trainer": "b5df0930b22afdbbd9cf3cfc57c708b9a4879443",
+    "lora_strategy": "bdbc8e59ddfc6fa266d0f612872ce0c40c2d77fb",
+    "main": "91e573462a01e77ef948a6e9175da5e736908359",
+    "model-handling-debug": "4597dcc781ba4c80b031c46a22ad3b446ff3b0a0",
+    "quantization_graph": "c70d37914b152fd6d8886c4e692e4c8355ed05c2",
+    "release-0.3": "eca2831f368f5c24dea61ef3cfe5997e619c505b",
+    "release-0.4": "91e573462a01e77ef948a6e9175da5e736908359",
+    "split/140-plus/archive": "0efae17718d1ab0ff97ad72da04edd1eb5f0c050",
+    "split/140-plus/cv-a100": "2f74d08bbee4c00e9bbf65d961db6229766f7072",
+    "split/140-plus/cv-branches": "8683d603823b7877b36dbe5320fb9c33f143dd9d",
+    "split/140-plus/cv-cpu-oracle": "9187de483aa0dd1e9e0afe5395ba18a39f7680e0",
+    "split/140-plus/cv-local-01": "8afc775b6e002d0d55e80ff5f7e9b2ff0dca166b",
+    "split/140-plus/cv-local-02": "fb22f8921ad7921296536f54bce74955047a551f",
+    "split/140-plus/cv-qdq-diagnostics": "68f2cb74b527aae05b91b34d7cd304207b302941",
+    "split/140-plus/cv-qdq-placement": "92062e3016d4538e71a909d0ccb7b00ccef422ea",
+    "split/140-plus/cv-recipes-01": "3961461acbe4679001cba4c6e6198aa2efd72e93",
+    "split/140-plus/cv-recipes-02": "a9877eb95d0cd5b8c09d15f613ef49fc34ff3210",
+    "split/140-plus/dobi-remapping": "047c98ca3669d24634240d84f672f569531d1589",
+    "split/140-plus/early-admission-01": "6bba07c7e511bdd207762c646069d44c7ed3b5da",
+    "split/140-plus/early-admission-02": "115d9a1ecd6d538b09d18021e770edd0e9cd3e1c",
+    "split/140-plus/early-admission-03": "7117b3324ba1b8cf3238ca8f65d33d8201e19d03",
+    "split/140-plus/early-diagnostics": "9a62a098dd94b3d1426a8fcaabb3a1e300d15e2e",
+    "split/140-plus/early-matrices-01": "2229a8e988763bd95074254ffd8d0d60265d1841",
+    "split/140-plus/early-matrices-02": "917dc8bf927822b2a73bfc3f1cc6c13f8ece1d33",
+    "split/140-plus/graph-budget": "ec48f8a64b90f3aab3eb05c1d4a90fdd41b70c93",
+    "split/140-plus/graph-composition": "e95d64e1c079fc06b3460d301cfebbb711945e70",
+    "split/140-plus/graph-evolution": "9d9ace5e3d9d97c4430bcb98acbb46af738618b9",
+    "split/140-plus/graph-execution": "aaa68a8242860b6d34fa427c564fd68c0d89f69f",
+    "split/140-plus/graph-fixed": "15daa3b7ec667dab1d7fa99f793028168635afea",
+    "split/140-plus/graph-groups": "a35fb0887634e6d34dc4bb36401540b4ba3768a3",
+    "split/140-plus/local-inference-pareto": "5b3786159cdbdf7f2d172ac8a7be7d6f721df3c8",
+    "split/140-plus/local-qonly": "8b5140b07da50204c07465ca7e50c7d09702b5c7",
+    "split/140-plus/pareto-h1": "c3564da1a659e7cc99845426d896c636e16e52dc",
+    "split/140-plus/pareto-h2": "3e6ceadce33cb3153763e04aaa4c5f29bb2b023b",
+    "split/140-plus/pareto-survivors": "d5be17e3f923a4cf1dd8d2693aad46729d99d8dd",
+    "split/140-plus/quant-graph": "d2c63a23a1e82479d5a35f1919b578eefc393e91",
+    "split/140-plus/quant-pilots-01": "f08c078dea1234a4d8c555ca58b34ce023613498",
+    "split/140-plus/quant-pilots-02": "0a832da1cb5c9e54e51b51fc103614e24395ce7d",
+    "split/140-plus/quant-program": "d626a0a6324a5465c131ef8fa06d3bfdd783a43a",
+    "split/140-plus/quant-review-01": "7b400bbae182caf7cef9a306f7fa09e69f8c28ff",
+    "split/140-plus/quant-review-02": "43bfffe4fb6f7a4b19df3699f1b0c00f9e13f804",
+    "split/140-plus/quant-storage": "1062839d40a3597dca8c989135fc5f2f0c19ec17",
+    "split/140-plus/sparse-01": "72532964557417f0952ee87b2890a3b4451ecf99",
+    "split/140-plus/sparse-02": "794bfcd48ee09e28592c99e58b6be35512e9ce84",
+    "split/140-plus/sparse-03": "967e97f2806414270cbb0143265d40ed2ad45498",
+    "split/140-plus/sparse-04": "5bd17a752863e509665b580a87d7b21b47716698",
+    "split/140-plus/sparse-cv-01": "dcb014c79e775f073dc1eaf0dd383ff94a89267d",
+    "split/140-plus/sparse-cv-02": "cc82b069ed7b98aab430bc2a56deb90232f68b93",
+    "split/140-plus/sparse-cv-03": "68bc05bb23528313defcf8c863b2c920c58ba2ad",
+    "split/140-plus/sparse-cv-bn": "2adfd05ab9503e6f42aa4cf1ebf1c67e4af81f55",
+    "split/140-plus/sparse-cv-independent-01": "4e837a4f1e2bed1654936108b807b19662bf1e77",
+    "split/140-plus/sparse-cv-independent-02": "7270567db86390194e705a23aaa74c016fc06901",
+    "split/140-plus/sparse-cv-independent-03": "c0b2e321cc29d8de4720eb6514b06e4a8d5fe81c",
+    "split/140-plus/sparse-cv-loading": "214c165cf7f110a091db3441072ddc3550b60c30",
+    "split/140-plus/sparse-cv-recovery-01": "b6586784754528798f0ec4fb352c5dccdf7c8882",
+    "split/140-plus/sparse-cv-recovery-02": "2e221a8ac60d4bb0f8001ca8a9f4705cb78feb3a",
+    "split/140-plus/sparse-cv-replay": "95e82a35875fb077aa54dd2bb353067dfda20de9",
+    "split/140-plus/svd-architectures-01": "cfd1e50d4d69591985868466f58a5c988767ea1c",
+    "split/140-plus/svd-architectures-02": "19623bdb68e5542427612c6231043115cd9adbb6",
+    "split/140-plus/svd-architectures-03": "36c7fa9f167d9af42c86f9fe2268b8463c9a579b",
+    "split/140-plus/svd-basis-01": "ff4c1d6719b860d8d19401a278dd645b2a0ade32",
+    "split/140-plus/svd-basis-02": "e3c18e82f5b4649130bf35bfb452188c027469ff",
+    "split/140-plus/svd-comparisons": "89e4dcb3f6a01edbff0b140277969379c0e6ee6c",
+    "split/140-plus/svd-conv-export": "7c36408241b44c3e481f68386f6573eb0e6e7d89",
+    "split/140-plus/svd-local-conv": "1c5d201cb453e0e8d36297d2cbe65a2a7a591254",
+    "split/140-plus/svd-paired-timing": "4ffb865a75bf838ac9fb95e018ce0547713eb087",
+    "split/140-plus/svd-profiles-01": "a8325fd1d9eab4753f27a06d5577cc84d2bd9ff9",
+    "split/140-plus/svd-profiles-02": "c7ec86889f7ddfe438f3a2733de330083de5091e",
+    "split/140-plus/svd-profiles-03": "38ab69c93c80227d224a1b4c81cfcdc9bd44c34f",
+    "split/140-plus/svd-projections-01": "0b4d5365eb9c286324bb0b21e634f0d7c1352cd5",
+    "split/140-plus/svd-projections-02": "5e61335261cfb510d28f9090fedb4593643e6109",
+    "split/140-plus/svd-training-01": "9cb781d1af194c75648d087e8e4408abb686ec1d",
+    "split/140-plus/svd-training-02": "2858b582d6ce4b310a5ea9f90ead94a8d0b96812",
+    "svd_compression": "8cfa54d2abdc1e56fc3dbbd457a06588fe4d6e52",
+    "validation-update": "d24826a9eb696ec5ecc16bf7ff792230d1a59a24"
+  },
+  "capturedAt": "2026-12-22T13:27:51+00:00",
+  "chain": [
+    86,
+    178,
+    181,
+    180,
+    179,
+    182,
+    183,
+    184,
+    185,
+    186,
+    187,
+    188,
+    189,
+    190,
+    191,
+    192,
+    193,
+    194,
+    196,
+    195,
+    197,
+    198,
+    200,
+    199,
+    201,
+    202,
+    203,
+    204,
+    205,
+    206,
+    207,
+    208,
+    209,
+    210,
+    211,
+    212,
+    213,
+    214,
+    215
+  ],
+  "commits": 343,
+  "head": "95e82a35875fb077aa54dd2bb353067dfda20de9",
+  "originalMain": "91e573462a01e77ef948a6e9175da5e736908359",
+  "pullRequests": [
+    {
+      "author": "ismonnar",
+      "base": {
+        "ref": "main",
+        "repo": "v1docq/FedCore",
+        "sha": "654ff057e8c78ab7daeb3d33b29c7b141f6b1e10"
+      },
+      "created_at": "2025-07-11T14:05:09Z",
+      "draft": false,
+      "head": {
+        "ref": "llm_trainer",
+        "repo": "v1docq/FedCore",
+        "sha": "b5df0930b22afdbbd9cf3cfc57c708b9a4879443"
+      },
+      "number": 30,
+      "title": "Checking LLMTrainer",
+      "updated_at": "2025-11-26T12:49:33Z",
+      "url": "https://github.com/v1docq/FedCore/pull/30"
+    },
+    {
+      "author": "chertila1",
+      "base": {
+        "ref": "release-0.3",
+        "repo": "v1docq/FedCore",
+        "sha": "eca2831f368f5c24dea61ef3cfe5997e619c505b"
+      },
+      "created_at": "2025-11-28T10:47:37Z",
+      "draft": true,
+      "head": {
+        "ref": "model-handling-debug",
+        "repo": "v1docq/FedCore",
+        "sha": "4597dcc781ba4c80b031c46a22ad3b446ff3b0a0"
+      },
+      "number": 44,
+      "title": "Handling fixes",
+      "updated_at": "2025-12-18T14:17:17Z",
+      "url": "https://github.com/v1docq/FedCore/pull/44"
+    },
+    {
+      "author": "ismonnar",
+      "base": {
+        "ref": "main",
+        "repo": "v1docq/FedCore",
+        "sha": "d3e5317dadf7a0ec4a6e0b236b4e85fb4ce910f6"
+      },
+      "created_at": "2025-12-02T23:40:27Z",
+      "draft": false,
+      "head": {
+        "ref": "lora_strategy",
+        "repo": "v1docq/FedCore",
+        "sha": "bdbc8e59ddfc6fa266d0f612872ce0c40c2d77fb"
+      },
+      "number": 46,
+      "title": "Lora strategy",
+      "updated_at": "2025-12-02T23:40:27Z",
+      "url": "https://github.com/v1docq/FedCore/pull/46"
+    },
+    {
+      "author": "chertila1",
+      "base": {
+        "ref": "release-0.3",
+        "repo": "v1docq/FedCore",
+        "sha": "eca2831f368f5c24dea61ef3cfe5997e619c505b"
+      },
+      "created_at": "2025-12-22T15:34:23Z",
+      "draft": false,
+      "head": {
+        "ref": "get-report-dev",
+        "repo": "v1docq/FedCore",
+        "sha": "6d6015b3646d9e7d7dbf7148d88bf6892d7a03b1"
+      },
+      "number": 47,
+      "title": "Get report dev",
+      "updated_at": "2025-12-22T15:34:23Z",
+      "url": "https://github.com/v1docq/FedCore/pull/47"
+    },
+    {
+      "author": "chertila1",
+      "base": {
+        "ref": "validation-update",
+        "repo": "v1docq/FedCore",
+        "sha": "d24826a9eb696ec5ecc16bf7ff792230d1a59a24"
+      },
+      "created_at": "2026-06-11T09:05:22Z",
+      "draft": false,
+      "head": {
+        "ref": "index-resolver-dev",
+        "repo": "v1docq/FedCore",
+        "sha": "44b2d5cc95986eae9a0b98c25bdabfaf14f54488"
+      },
+      "number": 48,
+      "title": "Index resolver dev",
+      "updated_at": "2026-06-11T09:07:46Z",
+      "url": "https://github.com/v1docq/FedCore/pull/48"
+    },
+    {
+      "author": "leostre",
+      "base": {
+        "ref": "release-0.4",
+        "repo": "v1docq/FedCore",
+        "sha": "91e573462a01e77ef948a6e9175da5e736908359"
+      },
+      "created_at": "2026-10-02T13:39:41Z",
+      "draft": false,
+      "head": {
+        "ref": "dev-losses",
+        "repo": "v1docq/FedCore",
+        "sha": "dec18c09ac55fa748061773a62108a67c8c12a6f"
+      },
+      "number": 57,
+      "title": "Dev losses",
+      "updated_at": "2026-10-02T13:39:41Z",
+      "url": "https://github.com/v1docq/FedCore/pull/57"
+    },
+    {
+      "author": "v1docq",
+      "base": {
+        "ref": "main",
+        "repo": "v1docq/FedCore",
+        "sha": "91e573462a01e77ef948a6e9175da5e736908359"
+      },
+      "created_at": "2026-10-05T12:39:13Z",
+      "draft": true,
+      "head": {
+        "ref": "fedcore_refactoring",
+        "repo": "v1docq/FedCore",
+        "sha": "147eb133af624822ab7bb4af844f161460ac2fc3"
+      },
+      "number": 86,
+      "title": "Подготовка релиза FedCore: контракты сжатия, внешний модуль и эксперименты PETRA",
+      "updated_at": "2026-12-15T11:13:15Z",
+      "url": "https://github.com/v1docq/FedCore/pull/86"
+    },
+    {
+      "author": "v1docq",
+      "base": {
+        "ref": "fedcore_refactoring",
+        "repo": "v1docq/FedCore",
+        "sha": "8c0e748d6400fdb28fe17c54e2b3cfbb1a0eda08"
+      },
+      "created_at": "2026-10-09T12:59:57Z",
+      "draft": true,
+      "head": {
+        "ref": "svd_compression",
+        "repo": "v1docq/FedCore",
+        "sha": "8cfa54d2abdc1e56fc3dbbd457a06588fe4d6e52"
+      },
+      "number": 140,
+      "title": "SVD: общая архитектура сжатия и профили P0–P5",
+      "updated_at": "2026-12-16T10:48:03Z",
+      "url": "https://github.com/v1docq/FedCore/pull/140"
+    },
+    {
+      "author": "v1docq",
+      "base": {
+        "ref": "svd_compression",
+        "repo": "v1docq/FedCore",
+        "sha": "69458e86d8d42f37c156da67e1a333241d269790"
+      },
+      "created_at": "2026-10-26T14:41:56Z",
+      "draft": true,
+      "head": {
+        "ref": "quantization_graph",
+        "repo": "v1docq/FedCore",
+        "sha": "c70d37914b152fd6d8886c4e692e4c8355ed05c2"
+      },
+      "number": 166,
+      "title": "Объединить квантование и low-rank в исполняемом графе поиска",
+      "updated_at": "2026-12-16T10:48:08Z",
+      "url": "https://github.com/v1docq/FedCore/pull/166"
+    },
+    {
+      "author": "v1docq",
+      "base": {
+        "ref": "svd_compression",
+        "repo": "v1docq/FedCore",
+        "sha": "8cfa54d2abdc1e56fc3dbbd457a06588fe4d6e52"
+      },
+      "created_at": "2026-11-02T16:37:25Z",
+      "draft": true,
+      "head": {
+        "ref": "integration/heterogeneous-compression",
+        "repo": "v1docq/FedCore",
+        "sha": "f9567f960fce9ab5698ca3d89db812e4267868ec"
+      },
+      "number": 167,
+      "title": "Гетерогенное CV-сжатие: G1, три режима Evo и подготовка A100",
+      "updated_at": "2026-12-16T10:48:07Z",
+      "url": "https://github.com/v1docq/FedCore/pull/167"
+    },
+    {
+      "author": "v1docq",
+      "base": {
+        "ref": "integration/heterogeneous-compression",
+        "repo": "v1docq/FedCore",
+        "sha": "f9567f960fce9ab5698ca3d89db812e4267868ec"
+      },
+      "created_at": "2026-12-03T09:47:59Z",
+      "draft": true,
+      "head": {
+        "ref": "docs/fedcore-pareto-measurement",
+        "repo": "v1docq/FedCore",
+        "sha": "626df8e22e31f6278ce0aa3a0572253b5eb390ee"
+      },
+      "number": 175,
+      "title": "Локальный протокол Q-only, фронта Парето и инференса",
+      "updated_at": "2026-12-16T10:48:05Z",
+      "url": "https://github.com/v1docq/FedCore/pull/175"
+    },
+    {
+      "author": "v1docq",
+      "base": {
+        "ref": "docs/fedcore-pareto-measurement",
+        "repo": "v1docq/FedCore",
+        "sha": "626df8e22e31f6278ce0aa3a0572253b5eb390ee"
+      },
+      "created_at": "2026-12-03T09:48:01Z",
+      "draft": true,
+      "head": {
+        "ref": "docs/fedcore-pareto-search",
+        "repo": "v1docq/FedCore",
+        "sha": "064ccec9b77240a581b0423cedffd81e5d72af6c"
+      },
+      "number": 176,
+      "title": "Равнобюджетное сравнение поисковых режимов и рецептов G1",
+      "updated_at": "2026-12-16T10:48:06Z",
+      "url": "https://github.com/v1docq/FedCore/pull/176"
+    },
+    {
+      "author": "v1docq",
+      "base": {
+        "ref": "docs/fedcore-pareto-search",
+        "repo": "v1docq/FedCore",
+        "sha": "78d1df2d1f53b8923f939432db67c33b19c4ff84"
+      },
+      "created_at": "2026-12-03T09:48:03Z",
+      "draft": true,
+      "head": {
+        "ref": "docs/fedcore-pareto-branches",
+        "repo": "v1docq/FedCore",
+        "sha": "aa661cd297855ed83bcbaf07a6080c37711d33f3"
+      },
+      "number": 177,
+      "title": "Ветвь компенсации Conv2 и общие спектры весов G1",
+      "updated_at": "2026-12-16T10:48:04Z",
+      "url": "https://github.com/v1docq/FedCore/pull/177"
+    },
+    {
+      "author": "v1docq",
+      "base": {
+        "ref": "fedcore_refactoring",
+        "repo": "v1docq/FedCore",
+        "sha": "147eb133af624822ab7bb4af844f161460ac2fc3"
+      },
+      "created_at": "2026-12-11T09:48:18Z",
+      "draft": false,
+      "head": {
+        "ref": "split/140-plus/archive",
+        "repo": "v1docq/FedCore",
+        "sha": "0efae17718d1ab0ff97ad72da04edd1eb5f0c050"
+      },
+      "number": 178,
+      "title": "Ревью, история решений и архив исходных результатов",
+      "updated_at": "2026-12-17T09:24:38Z",
+      "url": "https://github.com/v1docq/FedCore/pull/178"
+    },
+    {
+      "author": "v1docq",
+      "base": {
+        "ref": "split/140-plus/svd-basis-02",
+        "repo": "v1docq/FedCore",
+        "sha": "e3c18e82f5b4649130bf35bfb452188c027469ff"
+      },
+      "created_at": "2026-12-11T09:48:42Z",
+      "draft": false,
+      "head": {
+        "ref": "split/140-plus/svd-profiles-01",
+        "repo": "v1docq/FedCore",
+        "sha": "a8325fd1d9eab4753f27a06d5577cc84d2bd9ff9"
+      },
+      "number": 179,
+      "title": "Статистические профили и ядра P2",
+      "updated_at": "2026-12-17T09:24:49Z",
+      "url": "https://github.com/v1docq/FedCore/pull/179"
+    },
+    {
+      "author": "v1docq",
+      "base": {
+        "ref": "split/140-plus/svd-basis-01",
+        "repo": "v1docq/FedCore",
+        "sha": "ff4c1d6719b860d8d19401a278dd645b2a0ade32"
+      },
+      "created_at": "2026-12-11T09:48:44Z",
+      "draft": false,
+      "head": {
+        "ref": "split/140-plus/svd-basis-02",
+        "repo": "v1docq/FedCore",
+        "sha": "e3c18e82f5b4649130bf35bfb452188c027469ff"
+      },
+      "number": 180,
+      "title": "Загрузка SVD, внешний интерфейс и применение плана",
+      "updated_at": "2026-12-17T09:24:50Z",
+      "url": "https://github.com/v1docq/FedCore/pull/180"
+    },
+    {
+      "author": "v1docq",
+      "base": {
+        "ref": "split/140-plus/archive",
+        "repo": "v1docq/FedCore",
+        "sha": "0efae17718d1ab0ff97ad72da04edd1eb5f0c050"
+      },
+      "created_at": "2026-12-11T09:48:46Z",
+      "draft": false,
+      "head": {
+        "ref": "split/140-plus/svd-basis-01",
+        "repo": "v1docq/FedCore",
+        "sha": "ff4c1d6719b860d8d19401a278dd645b2a0ade32"
+      },
+      "number": 181,
+      "title": "Планы, статистики и численное ядро SVD",
+      "updated_at": "2026-12-17T09:24:48Z",
+      "url": "https://github.com/v1docq/FedCore/pull/181"
+    },
+    {
+      "author": "v1docq",
+      "base": {
+        "ref": "split/140-plus/svd-profiles-01",
+        "repo": "v1docq/FedCore",
+        "sha": "a8325fd1d9eab4753f27a06d5577cc84d2bd9ff9"
+      },
+      "created_at": "2026-12-11T09:48:48Z",
+      "draft": false,
+      "head": {
+        "ref": "split/140-plus/svd-profiles-02",
+        "repo": "v1docq/FedCore",
+        "sha": "c7ec86889f7ddfe438f3a2733de330083de5091e"
+      },
+      "number": 182,
+      "title": "Исполнитель, интерфейс и проверки профилей P2",
+      "updated_at": "2026-12-17T09:25:02Z",
+      "url": "https://github.com/v1docq/FedCore/pull/182"
+    },
+    {
+      "author": "v1docq",
+      "base": {
+        "ref": "split/140-plus/svd-profiles-02",
+        "repo": "v1docq/FedCore",
+        "sha": "c7ec86889f7ddfe438f3a2733de330083de5091e"
+      },
+      "created_at": "2026-12-11T09:48:49Z",
+      "draft": false,
+      "head": {
+        "ref": "split/140-plus/svd-profiles-03",
+        "repo": "v1docq/FedCore",
+        "sha": "38ab69c93c80227d224a1b4c81cfcdc9bd44c34f"
+      },
+      "number": 183,
+      "title": "Экспериментальные проверки профилей P2",
+      "updated_at": "2026-12-17T09:25:01Z",
+      "url": "https://github.com/v1docq/FedCore/pull/183"
+    },
+    {
+      "author": "v1docq",
+      "base": {
+        "ref": "split/140-plus/svd-profiles-03",
+        "repo": "v1docq/FedCore",
+        "sha": "38ab69c93c80227d224a1b4c81cfcdc9bd44c34f"
+      },
+      "created_at": "2026-12-11T09:48:51Z",
+      "draft": false,
+      "head": {
+        "ref": "split/140-plus/svd-projections-01",
+        "repo": "v1docq/FedCore",
+        "sha": "0b4d5365eb9c286324bb0b21e634f0d7c1352cd5"
+      },
+      "number": 184,
+      "title": "Численные ядра проекций и согласованные преобразования P3",
+      "updated_at": "2026-12-17T09:25:00Z",
+      "url": "https://github.com/v1docq/FedCore/pull/184"
+    },
+    {
+      "author": "v1docq",
+      "base": {
+        "ref": "split/140-plus/svd-projections-01",
+        "repo": "v1docq/FedCore",
+        "sha": "0b4d5365eb9c286324bb0b21e634f0d7c1352cd5"
+      },
+      "created_at": "2026-12-11T09:48:53Z",
+      "draft": false,
+      "head": {
+        "ref": "split/140-plus/svd-projections-02",
+        "repo": "v1docq/FedCore",
+        "sha": "5e61335261cfb510d28f9090fedb4593643e6109"
+      },
+      "number": 185,
+      "title": "Публичное исполнение проекций и интеграционные проверки P3",
+      "updated_at": "2026-12-17T10:12:24Z",
+      "url": "https://github.com/v1docq/FedCore/pull/185"
+    },
+    {
+      "author": "v1docq",
+      "base": {
+        "ref": "split/140-plus/svd-projections-02",
+        "repo": "v1docq/FedCore",
+        "sha": "5e61335261cfb510d28f9090fedb4593643e6109"
+      },
+      "created_at": "2026-12-11T09:48:54Z",
+      "draft": false,
+      "head": {
+        "ref": "split/140-plus/svd-training-01",
+        "repo": "v1docq/FedCore",
+        "sha": "9cb781d1af194c75648d087e8e4408abb686ec1d"
+      },
+      "number": 186,
+      "title": "Численные профили ARS, Dobi-SVD и RankDyna",
+      "updated_at": "2026-12-17T10:26:51Z",
+      "url": "https://github.com/v1docq/FedCore/pull/186"
+    },
+    {
+      "author": "v1docq",
+      "base": {
+        "ref": "split/140-plus/svd-training-01",
+        "repo": "v1docq/FedCore",
+        "sha": "9cb781d1af194c75648d087e8e4408abb686ec1d"
+      },
+      "created_at": "2026-12-11T09:48:56Z",
+      "draft": false,
+      "head": {
+        "ref": "split/140-plus/svd-training-02",
+        "repo": "v1docq/FedCore",
+        "sha": "2858b582d6ce4b310a5ea9f90ead94a8d0b96812"
+      },
+      "number": 187,
+      "title": "Общий исполнитель и интеграционные проверки обучаемых профилей",
+      "updated_at": "2026-12-17T11:34:17Z",
+      "url": "https://github.com/v1docq/FedCore/pull/187"
+    },
+    {
+      "author": "v1docq",
+      "base": {
+        "ref": "split/140-plus/svd-training-02",
+        "repo": "v1docq/FedCore",
+        "sha": "2858b582d6ce4b310a5ea9f90ead94a8d0b96812"
+      },
+      "created_at": "2026-12-11T09:48:58Z",
+      "draft": false,
+      "head": {
+        "ref": "split/140-plus/svd-architectures-01",
+        "repo": "v1docq/FedCore",
+        "sha": "cfd1e50d4d69591985868466f58a5c988767ea1c"
+      },
+      "number": 188,
+      "title": "Архитектурные преобразования SliceGPT и LightFormer",
+      "updated_at": "2026-12-17T11:34:08Z",
+      "url": "https://github.com/v1docq/FedCore/pull/188"
+    },
+    {
+      "author": "v1docq",
+      "base": {
+        "ref": "split/140-plus/svd-architectures-01",
+        "repo": "v1docq/FedCore",
+        "sha": "cfd1e50d4d69591985868466f58a5c988767ea1c"
+      },
+      "created_at": "2026-12-11T09:49:00Z",
+      "draft": false,
+      "head": {
+        "ref": "split/140-plus/svd-architectures-02",
+        "repo": "v1docq/FedCore",
+        "sha": "19623bdb68e5542427612c6231043115cd9adbb6"
+      },
+      "number": 189,
+      "title": "Обучение LRT и общий интерфейс профилей P5",
+      "updated_at": "2026-12-17T11:34:12Z",
+      "url": "https://github.com/v1docq/FedCore/pull/189"
+    },
+    {
+      "author": "v1docq",
+      "base": {
+        "ref": "split/140-plus/svd-architectures-02",
+        "repo": "v1docq/FedCore",
+        "sha": "19623bdb68e5542427612c6231043115cd9adbb6"
+      },
+      "created_at": "2026-12-11T09:49:02Z",
+      "draft": false,
+      "head": {
+        "ref": "split/140-plus/svd-architectures-03",
+        "repo": "v1docq/FedCore",
+        "sha": "36c7fa9f167d9af42c86f9fe2268b8463c9a579b"
+      },
+      "number": 190,
+      "title": "Независимая проверка архитектурных преобразований P5",
+      "updated_at": "2026-12-17T11:34:15Z",
+      "url": "https://github.com/v1docq/FedCore/pull/190"
+    },
+    {
+      "author": "v1docq",
+      "base": {
+        "ref": "split/140-plus/svd-architectures-03",
+        "repo": "v1docq/FedCore",
+        "sha": "36c7fa9f167d9af42c86f9fe2268b8463c9a579b"
+      },
+      "created_at": "2026-12-11T09:49:03Z",
+      "draft": false,
+      "head": {
+        "ref": "split/140-plus/dobi-remapping",
+        "repo": "v1docq/FedCore",
+        "sha": "047c98ca3669d24634240d84f672f569531d1589"
+      },
+      "number": 191,
+      "title": "Смешанная точность и преобразование Dobi-SVD",
+      "updated_at": "2026-12-17T11:34:10Z",
+      "url": "https://github.com/v1docq/FedCore/pull/191"
+    },
+    {
+      "author": "v1docq",
+      "base": {
+        "ref": "split/140-plus/dobi-remapping",
+        "repo": "v1docq/FedCore",
+        "sha": "047c98ca3669d24634240d84f672f569531d1589"
+      },
+      "created_at": "2026-12-11T09:49:05Z",
+      "draft": false,
+      "head": {
+        "ref": "split/140-plus/svd-comparisons",
+        "repo": "v1docq/FedCore",
+        "sha": "89e4dcb3f6a01edbff0b140277969379c0e6ee6c"
+      },
+      "number": 192,
+      "title": "Сравнение обученных MLP и CNN",
+      "updated_at": "2026-12-17T14:45:42Z",
+      "url": "https://github.com/v1docq/FedCore/pull/192"
+    },
+    {
+      "author": "v1docq",
+      "base": {
+        "ref": "split/140-plus/svd-comparisons",
+        "repo": "v1docq/FedCore",
+        "sha": "89e4dcb3f6a01edbff0b140277969379c0e6ee6c"
+      },
+      "created_at": "2026-12-11T09:49:07Z",
+      "draft": false,
+      "head": {
+        "ref": "split/140-plus/svd-local-conv",
+        "repo": "v1docq/FedCore",
+        "sha": "1c5d201cb453e0e8d36297d2cbe65a2a7a591254"
+      },
+      "number": 193,
+      "title": "Локальный протокол задержки, Conv и восстановления",
+      "updated_at": "2026-12-17T14:45:46Z",
+      "url": "https://github.com/v1docq/FedCore/pull/193"
+    },
+    {
+      "author": "v1docq",
+      "base": {
+        "ref": "split/140-plus/svd-local-conv",
+        "repo": "v1docq/FedCore",
+        "sha": "1c5d201cb453e0e8d36297d2cbe65a2a7a591254"
+      },
+      "created_at": "2026-12-11T09:49:10Z",
+      "draft": false,
+      "head": {
+        "ref": "split/140-plus/svd-paired-timing",
+        "repo": "v1docq/FedCore",
+        "sha": "4ffb865a75bf838ac9fb95e018ce0547713eb087"
+      },
+      "number": 194,
+      "title": "Парное измерение задержки и профилирование Conv",
+      "updated_at": "2026-12-17T14:45:45Z",
+      "url": "https://github.com/v1docq/FedCore/pull/194"
+    },
+    {
+      "author": "v1docq",
+      "base": {
+        "ref": "split/140-plus/svd-conv-export",
+        "repo": "v1docq/FedCore",
+        "sha": "7c36408241b44c3e481f68386f6573eb0e6e7d89"
+      },
+      "created_at": "2026-12-11T09:49:12Z",
+      "draft": false,
+      "head": {
+        "ref": "split/140-plus/graph-fixed",
+        "repo": "v1docq/FedCore",
+        "sha": "15daa3b7ec667dab1d7fa99f793028168635afea"
+      },
+      "number": 195,
+      "title": "Контракты графа и фиксированные планы ASVD и weighted SVD",
+      "updated_at": "2026-12-17T16:36:33Z",
+      "url": "https://github.com/v1docq/FedCore/pull/195"
+    },
+    {
+      "author": "v1docq",
+      "base": {
+        "ref": "split/140-plus/svd-paired-timing",
+        "repo": "v1docq/FedCore",
+        "sha": "4ffb865a75bf838ac9fb95e018ce0547713eb087"
+      },
+      "created_at": "2026-12-11T09:49:13Z",
+      "draft": false,
+      "head": {
+        "ref": "split/140-plus/svd-conv-export",
+        "repo": "v1docq/FedCore",
+        "sha": "7c36408241b44c3e481f68386f6573eb0e6e7d89"
+      },
+      "number": 196,
+      "title": "Эквивалентные представления Conv и переносимый разбор",
+      "updated_at": "2026-12-17T14:45:43Z",
+      "url": "https://github.com/v1docq/FedCore/pull/196"
+    },
+    {
+      "author": "v1docq",
+      "base": {
+        "ref": "split/140-plus/graph-fixed",
+        "repo": "v1docq/FedCore",
+        "sha": "15daa3b7ec667dab1d7fa99f793028168635afea"
+      },
+      "created_at": "2026-12-11T09:49:15Z",
+      "draft": false,
+      "head": {
+        "ref": "split/140-plus/graph-execution",
+        "repo": "v1docq/FedCore",
+        "sha": "aaa68a8242860b6d34fa427c564fd68c0d89f69f"
+      },
+      "number": 197,
+      "title": "Исполнение стадий и повторное использование статистик",
+      "updated_at": "2026-12-17T16:37:17Z",
+      "url": "https://github.com/v1docq/FedCore/pull/197"
+    },
+    {
+      "author": "v1docq",
+      "base": {
+        "ref": "split/140-plus/graph-execution",
+        "repo": "v1docq/FedCore",
+        "sha": "aaa68a8242860b6d34fa427c564fd68c0d89f69f"
+      },
+      "created_at": "2026-12-11T09:49:17Z",
+      "draft": false,
+      "head": {
+        "ref": "split/140-plus/graph-budget",
+        "repo": "v1docq/FedCore",
+        "sha": "ec48f8a64b90f3aab3eb05c1d4a90fdd41b70c93"
+      },
+      "number": 198,
+      "title": "Таблицы кандидатов и общий бюджет",
+      "updated_at": "2026-12-17T16:37:19Z",
+      "url": "https://github.com/v1docq/FedCore/pull/198"
+    },
+    {
+      "author": "v1docq",
+      "base": {
+        "ref": "split/140-plus/graph-evolution",
+        "repo": "v1docq/FedCore",
+        "sha": "9d9ace5e3d9d97c4430bcb98acbb46af738618b9"
+      },
+      "created_at": "2026-12-11T09:49:18Z",
+      "draft": false,
+      "head": {
+        "ref": "split/140-plus/graph-groups",
+        "repo": "v1docq/FedCore",
+        "sha": "a35fb0887634e6d34dc4bb36401540b4ba3768a3"
+      },
+      "number": 199,
+      "title": "Согласованные группы и текущая версия модели",
+      "updated_at": "2026-12-17T16:37:22Z",
+      "url": "https://github.com/v1docq/FedCore/pull/199"
+    },
+    {
+      "author": "v1docq",
+      "base": {
+        "ref": "split/140-plus/graph-budget",
+        "repo": "v1docq/FedCore",
+        "sha": "ec48f8a64b90f3aab3eb05c1d4a90fdd41b70c93"
+      },
+      "created_at": "2026-12-11T09:49:20Z",
+      "draft": false,
+      "head": {
+        "ref": "split/140-plus/graph-evolution",
+        "repo": "v1docq/FedCore",
+        "sha": "9d9ace5e3d9d97c4430bcb98acbb46af738618b9"
+      },
+      "number": 200,
+      "title": "Допустимые генотипы и интеграция эволюционного поиска",
+      "updated_at": "2026-12-17T16:37:18Z",
+      "url": "https://github.com/v1docq/FedCore/pull/200"
+    },
+    {
+      "author": "v1docq",
+      "base": {
+        "ref": "split/140-plus/graph-groups",
+        "repo": "v1docq/FedCore",
+        "sha": "a35fb0887634e6d34dc4bb36401540b4ba3768a3"
+      },
+      "created_at": "2026-12-11T09:49:21Z",
+      "draft": false,
+      "head": {
+        "ref": "split/140-plus/graph-composition",
+        "repo": "v1docq/FedCore",
+        "sha": "e95d64e1c079fc06b3460d301cfebbb711945e70"
+      },
+      "number": 201,
+      "title": "Переходы между представлениями при композиции",
+      "updated_at": "2026-12-17T16:37:21Z",
+      "url": "https://github.com/v1docq/FedCore/pull/201"
+    },
+    {
+      "author": "v1docq",
+      "base": {
+        "ref": "split/140-plus/graph-composition",
+        "repo": "v1docq/FedCore",
+        "sha": "e95d64e1c079fc06b3460d301cfebbb711945e70"
+      },
+      "created_at": "2026-12-11T09:49:23Z",
+      "draft": false,
+      "head": {
+        "ref": "split/140-plus/early-admission-01",
+        "repo": "v1docq/FedCore",
+        "sha": "6bba07c7e511bdd207762c646069d44c7ed3b5da"
+      },
+      "number": 202,
+      "title": "Протокол, наблюдение и эталон раннего отказа",
+      "updated_at": "2026-12-21T11:45:34Z",
+      "url": "https://github.com/v1docq/FedCore/pull/202"
+    },
+    {
+      "author": "v1docq",
+      "base": {
+        "ref": "split/140-plus/early-admission-01",
+        "repo": "v1docq/FedCore",
+        "sha": "6bba07c7e511bdd207762c646069d44c7ed3b5da"
+      },
+      "created_at": "2026-12-11T09:49:25Z",
+      "draft": false,
+      "head": {
+        "ref": "split/140-plus/early-admission-02",
+        "repo": "v1docq/FedCore",
+        "sha": "115d9a1ecd6d538b09d18021e770edd0e9cd3e1c"
+      },
+      "number": 203,
+      "title": "Исполнитель и проверка первого пакета раннего отказа",
+      "updated_at": "2026-12-21T11:45:35Z",
+      "url": "https://github.com/v1docq/FedCore/pull/203"
+    },
+    {
+      "author": "v1docq",
+      "base": {
+        "ref": "split/140-plus/early-admission-02",
+        "repo": "v1docq/FedCore",
+        "sha": "115d9a1ecd6d538b09d18021e770edd0e9cd3e1c"
+      },
+      "created_at": "2026-12-11T09:49:27Z",
+      "draft": false,
+      "head": {
+        "ref": "split/140-plus/early-admission-03",
+        "repo": "v1docq/FedCore",
+        "sha": "7117b3324ba1b8cf3238ca8f65d33d8201e19d03"
+      },
+      "number": 204,
+      "title": "Воспроизведение отчёта первого пакета раннего отказа",
+      "updated_at": "2026-12-21T11:45:36Z",
+      "url": "https://github.com/v1docq/FedCore/pull/204"
+    },
+    {
+      "author": "v1docq",
+      "base": {
+        "ref": "split/140-plus/early-admission-03",
+        "repo": "v1docq/FedCore",
+        "sha": "7117b3324ba1b8cf3238ca8f65d33d8201e19d03"
+      },
+      "created_at": "2026-12-11T09:49:28Z",
+      "draft": false,
+      "head": {
+        "ref": "split/140-plus/early-matrices-01",
+        "repo": "v1docq/FedCore",
+        "sha": "2229a8e988763bd95074254ffd8d0d60265d1841"
+      },
+      "number": 205,
+      "title": "Разбиения Digits и матричные исполнители",
+      "updated_at": "2026-12-21T11:45:39Z",
+      "url": "https://github.com/v1docq/FedCore/pull/205"
+    },
+    {
+      "author": "v1docq",
+      "base": {
+        "ref": "split/140-plus/early-matrices-01",
+        "repo": "v1docq/FedCore",
+        "sha": "2229a8e988763bd95074254ffd8d0d60265d1841"
+      },
+      "created_at": "2026-12-11T09:49:30Z",
+      "draft": false,
+      "head": {
+        "ref": "split/140-plus/early-matrices-02",
+        "repo": "v1docq/FedCore",
+        "sha": "917dc8bf927822b2a73bfc3f1cc6c13f8ece1d33"
+      },
+      "number": 206,
+      "title": "Допуск, отчётность и проверки второго пакета раннего отказа",
+      "updated_at": "2026-12-21T11:45:38Z",
+      "url": "https://github.com/v1docq/FedCore/pull/206"
+    },
+    {
+      "author": "v1docq",
+      "base": {
+        "ref": "split/140-plus/early-matrices-02",
+        "repo": "v1docq/FedCore",
+        "sha": "917dc8bf927822b2a73bfc3f1cc6c13f8ece1d33"
+      },
+      "created_at": "2026-12-11T09:49:32Z",
+      "draft": false,
+      "head": {
+        "ref": "split/140-plus/early-diagnostics",
+        "repo": "v1docq/FedCore",
+        "sha": "9a62a098dd94b3d1426a8fcaabb3a1e300d15e2e"
+      },
+      "number": 207,
+      "title": "Диагностика матриц и проверка повторного использования",
+      "updated_at": "2026-12-21T11:45:37Z",
+      "url": "https://github.com/v1docq/FedCore/pull/207"
+    },
+    {
+      "author": "v1docq",
+      "base": {
+        "ref": "split/140-plus/early-diagnostics",
+        "repo": "v1docq/FedCore",
+        "sha": "9a62a098dd94b3d1426a8fcaabb3a1e300d15e2e"
+      },
+      "created_at": "2026-12-11T09:49:33Z",
+      "draft": false,
+      "head": {
+        "ref": "split/140-plus/sparse-01",
+        "repo": "v1docq/FedCore",
+        "sha": "72532964557417f0952ee87b2890a3b4451ecf99"
+      },
+      "number": 208,
+      "title": "Разреженные форматы, операторы и выбор каналов",
+      "updated_at": "2026-12-21T12:20:38Z",
+      "url": "https://github.com/v1docq/FedCore/pull/208"
+    },
+    {
+      "author": "v1docq",
+      "base": {
+        "ref": "split/140-plus/sparse-01",
+        "repo": "v1docq/FedCore",
+        "sha": "72532964557417f0952ee87b2890a3b4451ecf99"
+      },
+      "created_at": "2026-12-11T09:49:35Z",
+      "draft": false,
+      "head": {
+        "ref": "split/140-plus/sparse-02",
+        "repo": "v1docq/FedCore",
+        "sha": "794bfcd48ee09e28592c99e58b6be35512e9ce84"
+      },
+      "number": 209,
+      "title": "Разреженные архитектуры, MoE и восстановление моделей",
+      "updated_at": "2026-12-21T12:20:37Z",
+      "url": "https://github.com/v1docq/FedCore/pull/209"
+    },
+    {
+      "author": "v1docq",
+      "base": {
+        "ref": "split/140-plus/sparse-02",
+        "repo": "v1docq/FedCore",
+        "sha": "794bfcd48ee09e28592c99e58b6be35512e9ce84"
+      },
+      "created_at": "2026-12-11T09:49:36Z",
+      "draft": false,
+      "head": {
+        "ref": "split/140-plus/sparse-03",
+        "repo": "v1docq/FedCore",
+        "sha": "967e97f2806414270cbb0143265d40ed2ad45498"
+      },
+      "number": 210,
+      "title": "Первый протокол Sparse для предобученных моделей",
+      "updated_at": "2026-12-21T12:22:55Z",
+      "url": "https://github.com/v1docq/FedCore/pull/210"
+    },
+    {
+      "author": "v1docq",
+      "base": {
+        "ref": "split/140-plus/sparse-03",
+        "repo": "v1docq/FedCore",
+        "sha": "967e97f2806414270cbb0143265d40ed2ad45498"
+      },
+      "created_at": "2026-12-11T09:49:38Z",
+      "draft": false,
+      "head": {
+        "ref": "split/140-plus/sparse-04",
+        "repo": "v1docq/FedCore",
+        "sha": "5bd17a752863e509665b580a87d7b21b47716698"
+      },
+      "number": 211,
+      "title": "Второй протокол Sparse и независимые проверки",
+      "updated_at": "2026-12-21T12:23:36Z",
+      "url": "https://github.com/v1docq/FedCore/pull/211"
+    },
+    {
+      "author": "v1docq",
+      "base": {
+        "ref": "split/140-plus/sparse-04",
+        "repo": "v1docq/FedCore",
+        "sha": "5bd17a752863e509665b580a87d7b21b47716698"
+      },
+      "created_at": "2026-12-11T09:49:40Z",
+      "draft": false,
+      "head": {
+        "ref": "split/140-plus/sparse-cv-01",
+        "repo": "v1docq/FedCore",
+        "sha": "dcb014c79e775f073dc1eaf0dd383ff94a89267d"
+      },
+      "number": 212,
+      "title": "Грамматика Sparse для CV, учёт и загрузка",
+      "updated_at": "2026-12-21T15:19:46Z",
+      "url": "https://github.com/v1docq/FedCore/pull/212"
+    },
+    {
+      "author": "v1docq",
+      "base": {
+        "ref": "split/140-plus/sparse-cv-01",
+        "repo": "v1docq/FedCore",
+        "sha": "dcb014c79e775f073dc1eaf0dd383ff94a89267d"
+      },
+      "created_at": "2026-12-11T09:49:42Z",
+      "draft": false,
+      "head": {
+        "ref": "split/140-plus/sparse-cv-02",
+        "repo": "v1docq/FedCore",
+        "sha": "cc82b069ed7b98aab430bc2a56deb90232f68b93"
+      },
+      "number": 213,
+      "title": "Пилот Sparse для CV и исторические контрольные входы",
+      "updated_at": "2026-12-21T15:21:11Z",
+      "url": "https://github.com/v1docq/FedCore/pull/213"
+    },
+    {
+      "author": "v1docq",
+      "base": {
+        "ref": "split/140-plus/sparse-cv-02",
+        "repo": "v1docq/FedCore",
+        "sha": "cc82b069ed7b98aab430bc2a56deb90232f68b93"
+      },
+      "created_at": "2026-12-11T09:49:43Z",
+      "draft": false,
+      "head": {
+        "ref": "split/140-plus/sparse-cv-03",
+        "repo": "v1docq/FedCore",
+        "sha": "68bc05bb23528313defcf8c863b2c920c58ba2ad"
+      },
+      "number": 214,
+      "title": "Супервизор и публикация границ пилота Sparse",
+      "updated_at": "2026-12-21T15:25:57Z",
+      "url": "https://github.com/v1docq/FedCore/pull/214"
+    },
+    {
+      "author": "v1docq",
+      "base": {
+        "ref": "split/140-plus/sparse-cv-03",
+        "repo": "v1docq/FedCore",
+        "sha": "68bc05bb23528313defcf8c863b2c920c58ba2ad"
+      },
+      "created_at": "2026-12-11T09:49:45Z",
+      "draft": false,
+      "head": {
+        "ref": "split/140-plus/sparse-cv-replay",
+        "repo": "v1docq/FedCore",
+        "sha": "95e82a35875fb077aa54dd2bb353067dfda20de9"
+      },
+      "number": 215,
+      "title": "Продолжение пилота Sparse из закреплённых артефактов",
+      "updated_at": "2026-12-21T15:25:56Z",
+      "url": "https://github.com/v1docq/FedCore/pull/215"
+    },
+    {
+      "author": "v1docq",
+      "base": {
+        "ref": "split/140-plus/sparse-cv-replay",
+        "repo": "v1docq/FedCore",
+        "sha": "3bee50f4a301e077b78061ddb053db0646721077"
+      },
+      "created_at": "2026-12-11T09:49:46Z",
+      "draft": true,
+      "head": {
+        "ref": "split/140-plus/sparse-cv-bn",
+        "repo": "v1docq/FedCore",
+        "sha": "2adfd05ab9503e6f42aa4cf1ebf1c67e4af81f55"
+      },
+      "number": 216,
+      "title": "Контроль BatchNorm и загрузка TorchScript",
+      "updated_at": "2026-12-16T13:32:50Z",
+      "url": "https://github.com/v1docq/FedCore/pull/216"
+    },
+    {
+      "author": "v1docq",
+      "base": {
+        "ref": "split/140-plus/sparse-cv-recovery-01",
+        "repo": "v1docq/FedCore",
+        "sha": "b6586784754528798f0ec4fb352c5dccdf7c8882"
+      },
+      "created_at": "2026-12-11T09:49:48Z",
+      "draft": true,
+      "head": {
+        "ref": "split/140-plus/sparse-cv-recovery-02",
+        "repo": "v1docq/FedCore",
+        "sha": "2e221a8ac60d4bb0f8001ca8a9f4705cb78feb3a"
+      },
+      "number": 217,
+      "title": "Проверки восстановления и воспроизведение отчёта",
+      "updated_at": "2026-12-16T13:32:48Z",
+      "url": "https://github.com/v1docq/FedCore/pull/217"
+    },
+    {
+      "author": "v1docq",
+      "base": {
+        "ref": "split/140-plus/sparse-cv-bn",
+        "repo": "v1docq/FedCore",
+        "sha": "2adfd05ab9503e6f42aa4cf1ebf1c67e4af81f55"
+      },
+      "created_at": "2026-12-11T09:49:49Z",
+      "draft": true,
+      "head": {
+        "ref": "split/140-plus/sparse-cv-recovery-01",
+        "repo": "v1docq/FedCore",
+        "sha": "b6586784754528798f0ec4fb352c5dccdf7c8882"
+      },
+      "number": 218,
+      "title": "Восстановление пяти семейств моделей и квитанции",
+      "updated_at": "2026-12-16T13:32:48Z",
+      "url": "https://github.com/v1docq/FedCore/pull/218"
+    },
+    {
+      "author": "v1docq",
+      "base": {
+        "ref": "split/140-plus/sparse-cv-recovery-02",
+        "repo": "v1docq/FedCore",
+        "sha": "2e221a8ac60d4bb0f8001ca8a9f4705cb78feb3a"
+      },
+      "created_at": "2026-12-11T09:49:51Z",
+      "draft": true,
+      "head": {
+        "ref": "split/140-plus/sparse-cv-loading",
+        "repo": "v1docq/FedCore",
+        "sha": "214c165cf7f110a091db3441072ddc3550b60c30"
+      },
+      "number": 219,
+      "title": "Оценка готовых моделей и загружаемых пакетов",
+      "updated_at": "2026-12-16T13:32:50Z",
+      "url": "https://github.com/v1docq/FedCore/pull/219"
+    },
+    {
+      "author": "v1docq",
+      "base": {
+        "ref": "split/140-plus/sparse-cv-loading",
+        "repo": "v1docq/FedCore",
+        "sha": "214c165cf7f110a091db3441072ddc3550b60c30"
+      },
+      "created_at": "2026-12-11T09:49:53Z",
+      "draft": true,
+      "head": {
+        "ref": "split/140-plus/sparse-cv-independent-01",
+        "repo": "v1docq/FedCore",
+        "sha": "4e837a4f1e2bed1654936108b807b19662bf1e77"
+      },
+      "number": 220,
+      "title": "Контракты и наблюдение независимых M0",
+      "updated_at": "2026-12-16T13:32:50Z",
+      "url": "https://github.com/v1docq/FedCore/pull/220"
+    },
+    {
+      "author": "v1docq",
+      "base": {
+        "ref": "split/140-plus/sparse-cv-independent-01",
+        "repo": "v1docq/FedCore",
+        "sha": "4e837a4f1e2bed1654936108b807b19662bf1e77"
+      },
+      "created_at": "2026-12-11T09:49:55Z",
+      "draft": true,
+      "head": {
+        "ref": "split/140-plus/sparse-cv-independent-02",
+        "repo": "v1docq/FedCore",
+        "sha": "7270567db86390194e705a23aaa74c016fc06901"
+      },
+      "number": 221,
+      "title": "Исполнение, отчёт и тесты независимых M0",
+      "updated_at": "2026-12-16T13:32:50Z",
+      "url": "https://github.com/v1docq/FedCore/pull/221"
+    },
+    {
+      "author": "v1docq",
+      "base": {
+        "ref": "split/140-plus/sparse-cv-independent-02",
+        "repo": "v1docq/FedCore",
+        "sha": "7270567db86390194e705a23aaa74c016fc06901"
+      },
+      "created_at": "2026-12-11T09:49:56Z",
+      "draft": true,
+      "head": {
+        "ref": "split/140-plus/sparse-cv-independent-03",
+        "repo": "v1docq/FedCore",
+        "sha": "c0b2e321cc29d8de4720eb6514b06e4a8d5fe81c"
+      },
+      "number": 222,
+      "title": "Воспроизведение материалов прерванной серии M0",
+      "updated_at": "2026-12-16T13:32:49Z",
+      "url": "https://github.com/v1docq/FedCore/pull/222"
+    },
+    {
+      "author": "v1docq",
+      "base": {
+        "ref": "split/140-plus/sparse-cv-independent-03",
+        "repo": "v1docq/FedCore",
+        "sha": "c0b2e321cc29d8de4720eb6514b06e4a8d5fe81c"
+      },
+      "created_at": "2026-12-11T09:49:58Z",
+      "draft": true,
+      "head": {
+        "ref": "split/140-plus/quant-storage",
+        "repo": "v1docq/FedCore",
+        "sha": "1062839d40a3597dca8c989135fc5f2f0c19ec17"
+      },
+      "number": 223,
+      "title": "Упаковка, численные ядра и бюджет квантования",
+      "updated_at": "2026-12-16T14:05:17Z",
+      "url": "https://github.com/v1docq/FedCore/pull/223"
+    },
+    {
+      "author": "v1docq",
+      "base": {
+        "ref": "split/140-plus/quant-storage",
+        "repo": "v1docq/FedCore",
+        "sha": "1062839d40a3597dca8c989135fc5f2f0c19ec17"
+      },
+      "created_at": "2026-12-11T09:49:59Z",
+      "draft": true,
+      "head": {
+        "ref": "split/140-plus/quant-program",
+        "repo": "v1docq/FedCore",
+        "sha": "d626a0a6324a5465c131ef8fa06d3bfdd783a43a"
+      },
+      "number": 224,
+      "title": "PTQ, QAT и восстановление факторов",
+      "updated_at": "2026-12-16T14:05:21Z",
+      "url": "https://github.com/v1docq/FedCore/pull/224"
+    },
+    {
+      "author": "v1docq",
+      "base": {
+        "ref": "split/140-plus/quant-program",
+        "repo": "v1docq/FedCore",
+        "sha": "d626a0a6324a5465c131ef8fa06d3bfdd783a43a"
+      },
+      "created_at": "2026-12-11T09:50:01Z",
+      "draft": true,
+      "head": {
+        "ref": "split/140-plus/quant-graph",
+        "repo": "v1docq/FedCore",
+        "sha": "d2c63a23a1e82479d5a35f1919b578eefc393e91"
+      },
+      "number": 225,
+      "title": "Типизированные подграфы квантования и внешний API",
+      "updated_at": "2026-12-16T14:05:16Z",
+      "url": "https://github.com/v1docq/FedCore/pull/225"
+    },
+    {
+      "author": "v1docq",
+      "base": {
+        "ref": "split/140-plus/quant-graph",
+        "repo": "v1docq/FedCore",
+        "sha": "d2c63a23a1e82479d5a35f1919b578eefc393e91"
+      },
+      "created_at": "2026-12-11T09:50:03Z",
+      "draft": true,
+      "head": {
+        "ref": "split/140-plus/quant-review-01",
+        "repo": "v1docq/FedCore",
+        "sha": "7b400bbae182caf7cef9a306f7fa09e69f8c28ff"
+      },
+      "number": 226,
+      "title": "Исправления численных границ и происхождения квантования",
+      "updated_at": "2026-12-16T13:32:49Z",
+      "url": "https://github.com/v1docq/FedCore/pull/226"
+    },
+    {
+      "author": "v1docq",
+      "base": {
+        "ref": "split/140-plus/quant-review-01",
+        "repo": "v1docq/FedCore",
+        "sha": "7b400bbae182caf7cef9a306f7fa09e69f8c28ff"
+      },
+      "created_at": "2026-12-11T09:50:05Z",
+      "draft": true,
+      "head": {
+        "ref": "split/140-plus/quant-review-02",
+        "repo": "v1docq/FedCore",
+        "sha": "43bfffe4fb6f7a4b19df3699f1b0c00f9e13f804"
+      },
+      "number": 227,
+      "title": "Независимые проверки и установка квантования",
+      "updated_at": "2026-12-16T13:32:50Z",
+      "url": "https://github.com/v1docq/FedCore/pull/227"
+    },
+    {
+      "author": "v1docq",
+      "base": {
+        "ref": "split/140-plus/quant-review-02",
+        "repo": "v1docq/FedCore",
+        "sha": "43bfffe4fb6f7a4b19df3699f1b0c00f9e13f804"
+      },
+      "created_at": "2026-12-11T09:50:06Z",
+      "draft": true,
+      "head": {
+        "ref": "split/140-plus/quant-pilots-01",
+        "repo": "v1docq/FedCore",
+        "sha": "f08c078dea1234a4d8c555ca58b34ce023613498"
+      },
+      "number": 228,
+      "title": "Локальный протокол и исполнитель Fashion-MNIST",
+      "updated_at": "2026-12-16T13:32:48Z",
+      "url": "https://github.com/v1docq/FedCore/pull/228"
+    },
+    {
+      "author": "v1docq",
+      "base": {
+        "ref": "split/140-plus/quant-pilots-01",
+        "repo": "v1docq/FedCore",
+        "sha": "f08c078dea1234a4d8c555ca58b34ce023613498"
+      },
+      "created_at": "2026-12-11T09:50:08Z",
+      "draft": true,
+      "head": {
+        "ref": "split/140-plus/quant-pilots-02",
+        "repo": "v1docq/FedCore",
+        "sha": "0a832da1cb5c9e54e51b51fc103614e24395ce7d"
+      },
+      "number": 229,
+      "title": "Контроль воспроизведения и отчёт Fashion-MNIST",
+      "updated_at": "2026-12-16T13:32:47Z",
+      "url": "https://github.com/v1docq/FedCore/pull/229"
+    },
+    {
+      "author": "v1docq",
+      "base": {
+        "ref": "split/140-plus/quant-pilots-02",
+        "repo": "v1docq/FedCore",
+        "sha": "0a832da1cb5c9e54e51b51fc103614e24395ce7d"
+      },
+      "created_at": "2026-12-11T09:50:10Z",
+      "draft": true,
+      "head": {
+        "ref": "split/140-plus/cv-recipes-01",
+        "repo": "v1docq/FedCore",
+        "sha": "3961461acbe4679001cba4c6e6198aa2efd72e93"
+      },
+      "number": 230,
+      "title": "Контракты, рецепты и поддержка экспорта гетерогенного CV-сжатия",
+      "updated_at": "2026-12-16T13:32:50Z",
+      "url": "https://github.com/v1docq/FedCore/pull/230"
+    },
+    {
+      "author": "v1docq",
+      "base": {
+        "ref": "split/140-plus/cv-recipes-01",
+        "repo": "v1docq/FedCore",
+        "sha": "3961461acbe4679001cba4c6e6198aa2efd72e93"
+      },
+      "created_at": "2026-12-11T09:50:12Z",
+      "draft": true,
+      "head": {
+        "ref": "split/140-plus/cv-recipes-02",
+        "repo": "v1docq/FedCore",
+        "sha": "a9877eb95d0cd5b8c09d15f613ef49fc34ff3210"
+      },
+      "number": 231,
+      "title": "Исполнитель и контроль ограничений гетерогенной CV-серии",
+      "updated_at": "2026-12-16T13:32:48Z",
+      "url": "https://github.com/v1docq/FedCore/pull/231"
+    },
+    {
+      "author": "v1docq",
+      "base": {
+        "ref": "split/140-plus/cv-recipes-02",
+        "repo": "v1docq/FedCore",
+        "sha": "a9877eb95d0cd5b8c09d15f613ef49fc34ff3210"
+      },
+      "created_at": "2026-12-11T09:50:13Z",
+      "draft": true,
+      "head": {
+        "ref": "split/140-plus/cv-a100",
+        "repo": "v1docq/FedCore",
+        "sha": "2f74d08bbee4c00e9bbf65d961db6229766f7072"
+      },
+      "number": 232,
+      "title": "Допуск и ограниченный контейнерный пилот A100",
+      "updated_at": "2026-12-16T13:32:48Z",
+      "url": "https://github.com/v1docq/FedCore/pull/232"
+    },
+    {
+      "author": "v1docq",
+      "base": {
+        "ref": "split/140-plus/cv-a100",
+        "repo": "v1docq/FedCore",
+        "sha": "2f74d08bbee4c00e9bbf65d961db6229766f7072"
+      },
+      "created_at": "2026-12-11T09:50:15Z",
+      "draft": true,
+      "head": {
+        "ref": "split/140-plus/cv-qdq-diagnostics",
+        "repo": "v1docq/FedCore",
+        "sha": "68f2cb74b527aae05b91b34d7cd304207b302941"
+      },
+      "number": 233,
+      "title": "Диагностика Q-only и послойного расхождения",
+      "updated_at": "2026-12-16T14:05:29Z",
+      "url": "https://github.com/v1docq/FedCore/pull/233"
+    },
+    {
+      "author": "v1docq",
+      "base": {
+        "ref": "split/140-plus/cv-qdq-diagnostics",
+        "repo": "v1docq/FedCore",
+        "sha": "68f2cb74b527aae05b91b34d7cd304207b302941"
+      },
+      "created_at": "2026-12-11T09:50:16Z",
+      "draft": true,
+      "head": {
+        "ref": "split/140-plus/cv-cpu-oracle",
+        "repo": "v1docq/FedCore",
+        "sha": "9187de483aa0dd1e9e0afe5395ba18a39f7680e0"
+      },
+      "number": 234,
+      "title": "Вычислительный эталон первого блока на CPU",
+      "updated_at": "2026-12-16T14:05:32Z",
+      "url": "https://github.com/v1docq/FedCore/pull/234"
+    },
+    {
+      "author": "v1docq",
+      "base": {
+        "ref": "split/140-plus/cv-cpu-oracle",
+        "repo": "v1docq/FedCore",
+        "sha": "9187de483aa0dd1e9e0afe5395ba18a39f7680e0"
+      },
+      "created_at": "2026-12-11T09:50:18Z",
+      "draft": true,
+      "head": {
+        "ref": "split/140-plus/cv-qdq-placement",
+        "repo": "v1docq/FedCore",
+        "sha": "92062e3016d4538e71a909d0ccb7b00ccef422ea"
+      },
+      "number": 235,
+      "title": "Явная политика размещения Q/DQ",
+      "updated_at": "2026-12-16T13:32:49Z",
+      "url": "https://github.com/v1docq/FedCore/pull/235"
+    },
+    {
+      "author": "v1docq",
+      "base": {
+        "ref": "split/140-plus/cv-qdq-placement",
+        "repo": "v1docq/FedCore",
+        "sha": "92062e3016d4538e71a909d0ccb7b00ccef422ea"
+      },
+      "created_at": "2026-12-11T09:50:20Z",
+      "draft": true,
+      "head": {
+        "ref": "split/140-plus/cv-local-01",
+        "repo": "v1docq/FedCore",
+        "sha": "8afc775b6e002d0d55e80ff5f7e9b2ff0dca166b"
+      },
+      "number": 236,
+      "title": "Локальные протоколы CV на CPU и RTX 4080",
+      "updated_at": "2026-12-16T13:32:49Z",
+      "url": "https://github.com/v1docq/FedCore/pull/236"
+    },
+    {
+      "author": "v1docq",
+      "base": {
+        "ref": "split/140-plus/cv-local-02",
+        "repo": "v1docq/FedCore",
+        "sha": "fb22f8921ad7921296536f54bce74955047a551f"
+      },
+      "created_at": "2026-12-11T09:50:22Z",
+      "draft": true,
+      "head": {
+        "ref": "split/140-plus/local-qonly",
+        "repo": "v1docq/FedCore",
+        "sha": "8b5140b07da50204c07465ca7e50c7d09702b5c7"
+      },
+      "number": 237,
+      "title": "Проверка допуска и продолжение Q-only",
+      "updated_at": "2026-12-16T13:32:48Z",
+      "url": "https://github.com/v1docq/FedCore/pull/237"
+    },
+    {
+      "author": "v1docq",
+      "base": {
+        "ref": "split/140-plus/cv-local-01",
+        "repo": "v1docq/FedCore",
+        "sha": "8afc775b6e002d0d55e80ff5f7e9b2ff0dca166b"
+      },
+      "created_at": "2026-12-11T09:50:23Z",
+      "draft": true,
+      "head": {
+        "ref": "split/140-plus/cv-local-02",
+        "repo": "v1docq/FedCore",
+        "sha": "fb22f8921ad7921296536f54bce74955047a551f"
+      },
+      "number": 238,
+      "title": "Точка запуска и разбор локальной CV-серии",
+      "updated_at": "2026-12-16T13:32:49Z",
+      "url": "https://github.com/v1docq/FedCore/pull/238"
+    },
+    {
+      "author": "v1docq",
+      "base": {
+        "ref": "split/140-plus/local-qonly",
+        "repo": "v1docq/FedCore",
+        "sha": "8b5140b07da50204c07465ca7e50c7d09702b5c7"
+      },
+      "created_at": "2026-12-11T09:50:25Z",
+      "draft": true,
+      "head": {
+        "ref": "split/140-plus/local-inference-pareto",
+        "repo": "v1docq/FedCore",
+        "sha": "5b3786159cdbdf7f2d172ac8a7be7d6f721df3c8"
+      },
+      "number": 239,
+      "title": "Измерение пакетов ORT и отбор по фронту Парето",
+      "updated_at": "2026-12-16T14:05:35Z",
+      "url": "https://github.com/v1docq/FedCore/pull/239"
+    },
+    {
+      "author": "v1docq",
+      "base": {
+        "ref": "split/140-plus/local-inference-pareto",
+        "repo": "v1docq/FedCore",
+        "sha": "5b3786159cdbdf7f2d172ac8a7be7d6f721df3c8"
+      },
+      "created_at": "2026-12-11T09:50:27Z",
+      "draft": true,
+      "head": {
+        "ref": "split/140-plus/pareto-survivors",
+        "repo": "v1docq/FedCore",
+        "sha": "d5be17e3f923a4cf1dd8d2693aad46729d99d8dd"
+      },
+      "number": 240,
+      "title": "Точный эталон и сравнение правил отбора",
+      "updated_at": "2026-12-16T13:36:36Z",
+      "url": "https://github.com/v1docq/FedCore/pull/240"
+    },
+    {
+      "author": "v1docq",
+      "base": {
+        "ref": "split/140-plus/pareto-survivors",
+        "repo": "v1docq/FedCore",
+        "sha": "d5be17e3f923a4cf1dd8d2693aad46729d99d8dd"
+      },
+      "created_at": "2026-12-11T09:50:28Z",
+      "draft": true,
+      "head": {
+        "ref": "split/140-plus/pareto-h1",
+        "repo": "v1docq/FedCore",
+        "sha": "c3564da1a659e7cc99845426d896c636e16e52dc"
+      },
+      "number": 241,
+      "title": "H1 — неоднородные рецепты и независимый Vreport",
+      "updated_at": "2026-12-16T13:36:34Z",
+      "url": "https://github.com/v1docq/FedCore/pull/241"
+    },
+    {
+      "author": "v1docq",
+      "base": {
+        "ref": "split/140-plus/pareto-h1",
+        "repo": "v1docq/FedCore",
+        "sha": "c3564da1a659e7cc99845426d896c636e16e52dc"
+      },
+      "created_at": "2026-12-11T09:50:30Z",
+      "draft": true,
+      "head": {
+        "ref": "split/140-plus/pareto-h2",
+        "repo": "v1docq/FedCore",
+        "sha": "3e6ceadce33cb3153763e04aaa4c5f29bb2b023b"
+      },
+      "number": 242,
+      "title": "H2 — мутации E0/E1/E2 и возобновление",
+      "updated_at": "2026-12-16T14:05:33Z",
+      "url": "https://github.com/v1docq/FedCore/pull/242"
+    },
+    {
+      "author": "v1docq",
+      "base": {
+        "ref": "split/140-plus/pareto-survivors",
+        "repo": "v1docq/FedCore",
+        "sha": "d5be17e3f923a4cf1dd8d2693aad46729d99d8dd"
+      },
+      "created_at": "2026-12-11T09:50:32Z",
+      "draft": true,
+      "head": {
+        "ref": "split/140-plus/cv-branches",
+        "repo": "v1docq/FedCore",
+        "sha": "8683d603823b7877b36dbe5320fb9c33f143dd9d"
+      },
+      "number": 243,
+      "title": "Остаточная ветвь Conv2 и общие спектры",
+      "updated_at": "2026-12-16T14:05:30Z",
+      "url": "https://github.com/v1docq/FedCore/pull/243"
+    }
+  ],
+  "schema": 1,
+  "source": "v1docq/FedCore",
+  "target": "integra-research/FedCore",
+  "tree": "921ad6a26cbee6d5a7806b4ad543a99b07fc84ed"
+}

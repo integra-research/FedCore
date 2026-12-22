@@ -1,0 +1,208 @@
+{
+  "schemaVersion": 1,
+  "repository": "v1docq/FedCore",
+  "capturedAt": "2026-12-22T13:28:24Z",
+  "pullRequest": {
+    "id": "PR_kwDOLUl0f88AAAABWBH1_g",
+    "databaseId": 5772539390,
+    "fullDatabaseId": "5772539390",
+    "number": 189,
+    "title": "Обучение LRT и общий интерфейс профилей P5",
+    "url": "https://github.com/v1docq/FedCore/pull/189",
+    "permalink": "https://github.com/v1docq/FedCore/pull/189",
+    "body": "Обучение LRT и общий интерфейс профилей P5. Изменения перенесены из зафиксированной ревизии. Объём по локальному Git составляет 2 736 строк в 16 файлах.\n\nЦелевая ветка содержит предыдущие изменения серии. [split/140-plus/svd-architectures-01](https://github.com/v1docq/FedCore/tree/split/140-plus/svd-architectures-01)\n\nВ числе файлов «lrt_layers.py», «lrt_profiles.py». Подробности применения и проверок закреплены в исходном этапе.\n\nЭто часть 2 из 3 этапа. Часть входов и прикладных проверок может появляться в соседних черновиках этапа.\n\n[Задача №137](https://github.com/v1docq/FedCore/issues/137) · [Задача №138](https://github.com/v1docq/FedCore/issues/138) · [Задача №139](https://github.com/v1docq/FedCore/issues/139)\n\n[Исходный PR №140](https://github.com/v1docq/FedCore/pull/140) · [Коммиты этапа e8f39d7..fd18b67](https://github.com/v1docq/FedCore/compare/e8f39d7...fd18b67) · [Ревью, архив и история решений](https://github.com/v1docq/FedCore/pull/178)",
+    "author": {
+      "__typename": "User",
+      "login": "v1docq",
+      "url": "https://github.com/v1docq",
+      "id": "MDQ6VXNlcjQ4ODY3Njgw"
+    },
+    "authorAssociation": "OWNER",
+    "createdAt": "2026-12-11T09:49:00Z",
+    "updatedAt": "2026-12-17T11:34:12Z",
+    "publishedAt": "2026-12-11T09:49:00Z",
+    "lastEditedAt": null,
+    "closedAt": null,
+    "mergedAt": null,
+    "state": "OPEN",
+    "isDraft": false,
+    "reviewDecision": null,
+    "isCrossRepository": false,
+    "baseRefName": "split/140-plus/svd-architectures-01",
+    "baseRefOid": "cfd1e50d4d69591985868466f58a5c988767ea1c",
+    "baseRepository": {
+      "nameWithOwner": "v1docq/FedCore",
+      "url": "https://github.com/v1docq/FedCore",
+      "visibility": "PUBLIC"
+    },
+    "headRefName": "split/140-plus/svd-architectures-02",
+    "headRefOid": "19623bdb68e5542427612c6231043115cd9adbb6",
+    "headRepository": {
+      "nameWithOwner": "v1docq/FedCore",
+      "url": "https://github.com/v1docq/FedCore",
+      "visibility": "PUBLIC"
+    },
+    "labels": [],
+    "assignees": []
+  },
+  "comments": [
+    {
+      "id": "IC_kwDOLUl0f88AAAAByyhb1w",
+      "databaseId": 7703387095,
+      "fullDatabaseId": "7703387095",
+      "author": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "authorAssociation": "OWNER",
+      "body": "**Загрузка архитектур P5 · `a3f53d7`**\n\nОбе проверки метаданных SliceGPT перенесены вместе с точкой входа, которая обеспечивает восстановление архитектуры. Обе параметризации и проверки исполнения P5 прошли на CPU, всего 8 проверок. Вклад составляет 2 756 строк.",
+      "createdAt": "2026-12-14T15:02:43Z",
+      "updatedAt": "2026-12-14T15:02:43Z",
+      "publishedAt": "2026-12-14T15:02:43Z",
+      "lastEditedAt": null,
+      "url": "https://github.com/v1docq/FedCore/pull/189#issuecomment-7703387095",
+      "isMinimized": false,
+      "minimizedReason": null
+    },
+    {
+      "id": "IC_kwDOLUl0f88AAAABzLWPpg",
+      "databaseId": 7729418150,
+      "fullDatabaseId": "7729418150",
+      "author": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "authorAssociation": "OWNER",
+      "body": "Ветка наследует актуальный №188. Проверка контрольной точки P5 видит объявленные связи параметров до загрузки и отклоняет незадекларированное общее хранилище. Сохранена возможность разъединить параметры, связанные только в шаблоне. Все 21 хеш исторической сводки проверены по исходной ревизии. Для новых отчётов LightFormer метрика восстановления полной известной цели записывается в `validation_full_target_reconstruction_ce`.\n\nНа CPU 205 тестов прошли. Объём относительно базы — 2 823 строк. [Проверенная ревизия `c21e9a3`](https://github.com/v1docq/FedCore/commit/c21e9a33eb141bb4957bd12aae4fe08d6f500bdb).",
+      "createdAt": "2026-12-15T09:03:09Z",
+      "updatedAt": "2026-12-15T09:03:09Z",
+      "publishedAt": "2026-12-15T09:03:09Z",
+      "lastEditedAt": null,
+      "url": "https://github.com/v1docq/FedCore/pull/189#issuecomment-7729418150",
+      "isMinimized": false,
+      "minimizedReason": null
+    },
+    {
+      "id": "IC_kwDOLUl0f88AAAAB0TB_AQ",
+      "databaseId": 7804583681,
+      "fullDatabaseId": "7804583681",
+      "author": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "authorAssociation": "OWNER",
+      "body": "№189 обновлён от текущей базы `cfd1e50` и включает исправления CTR из №185. Итоговая вершина `19623bd`, объём PR — 2 848 изменённых строк.\n\nПроверены LRT, исполнение P5, SliceGPT и унаследованные регрессии CTR. При восстановлении проверки P3 и P5 выполняются до загрузки весов. Проверка порядка полей CTR получает сохранённое описание архитектуры.\n\nУспешных целевых CPU-проверок — 207. Полный CI завершился успешно, прошли все пять заданий. [GitHub Actions](https://github.com/v1docq/FedCore/actions/runs/50039833698) · [Сводка очереди](https://github.com/v1docq/FedCore/pull/187#issuecomment-7804578714)",
+      "createdAt": "2026-12-17T11:33:41Z",
+      "updatedAt": "2026-12-17T11:33:41Z",
+      "publishedAt": "2026-12-17T11:33:41Z",
+      "lastEditedAt": null,
+      "url": "https://github.com/v1docq/FedCore/pull/189#issuecomment-7804583681",
+      "isMinimized": false,
+      "minimizedReason": null
+    }
+  ],
+  "reviews": [],
+  "reviewThreads": [],
+  "timeline": [
+    {
+      "__typename": "CrossReferencedEvent",
+      "id": "CRE_kwDOLUl0f88AAAAG0n_GaQ",
+      "actor": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "createdAt": "2026-12-11T09:51:01Z",
+      "isCrossRepository": false,
+      "url": "https://github.com/v1docq/FedCore/pull/189#ref-pullrequest-5778500086",
+      "referencedAt": "2026-12-11T09:51:00Z",
+      "willCloseTarget": false,
+      "source": {
+        "__typename": "PullRequest",
+        "number": 140,
+        "url": "https://github.com/v1docq/FedCore/pull/140"
+      }
+    },
+    {
+      "__typename": "IssueComment",
+      "id": "IC_kwDOLUl0f88AAAAByyhb1w",
+      "url": "https://github.com/v1docq/FedCore/pull/189#issuecomment-7703387095",
+      "createdAt": "2026-12-14T15:02:43Z"
+    },
+    {
+      "__typename": "IssueComment",
+      "id": "IC_kwDOLUl0f88AAAABzLWPpg",
+      "url": "https://github.com/v1docq/FedCore/pull/189#issuecomment-7729418150",
+      "createdAt": "2026-12-15T09:03:09Z"
+    },
+    {
+      "__typename": "CrossReferencedEvent",
+      "id": "CRE_kwDOLUl0f88AAAAHQRQk0Q",
+      "actor": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "createdAt": "2026-12-17T11:33:30Z",
+      "isCrossRepository": false,
+      "url": "https://github.com/v1docq/FedCore/pull/189#ref-pullrequest-6941741699",
+      "referencedAt": "2026-12-17T11:33:29Z",
+      "willCloseTarget": false,
+      "source": {
+        "__typename": "PullRequest",
+        "number": 187,
+        "url": "https://github.com/v1docq/FedCore/pull/187"
+      }
+    },
+    {
+      "__typename": "IssueComment",
+      "id": "IC_kwDOLUl0f88AAAAB0TB_AQ",
+      "url": "https://github.com/v1docq/FedCore/pull/189#issuecomment-7804583681",
+      "createdAt": "2026-12-17T11:33:41Z"
+    },
+    {
+      "__typename": "ReadyForReviewEvent",
+      "id": "RFRE_lADOLUl0f88AAAABncKWjc8AAAAJPtoF8g",
+      "actor": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "createdAt": "2026-12-17T11:33:57Z",
+      "url": "https://github.com/v1docq/FedCore/pull/189#event-39709181426"
+    },
+    {
+      "__typename": "ReviewRequestedEvent",
+      "id": "RRE_lADOLUl0f88AAAABncKWjc8AAAAJPtpi7A",
+      "actor": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "createdAt": "2026-12-17T11:34:12Z",
+      "requestedReviewer": {
+        "__typename": "User",
+        "id": "U_kgDOBjFGTw",
+        "login": "leostre",
+        "url": "https://github.com/leostre"
+      }
+    }
+  ],
+  "counts": {
+    "comments": 3,
+    "reviews": 0,
+    "reviewThreads": 0,
+    "timeline": 7,
+    "reviewComments": 0
+  }
+}

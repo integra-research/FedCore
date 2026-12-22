@@ -1,0 +1,432 @@
+{
+  "apiBaseSha": "8cfa54d2abdc1e56fc3dbbd457a06588fe4d6e52",
+  "capturedAt": "2026-12-22T13:30:18+00:00",
+  "commits": [
+    {
+      "author": "v1docq",
+      "date": "2026-10-26T13:59:50Z",
+      "parents": [
+        "69458e86d8d42f37c156da67e1a333241d269790"
+      ],
+      "sha": "ddb23e7726cb54c5b4e4065f0930c5bbc5f4e624",
+      "url": "https://github.com/v1docq/FedCore/commit/ddb23e7726cb54c5b4e4065f0930c5bbc5f4e624"
+    },
+    {
+      "author": "v1docq",
+      "date": "2026-10-26T14:01:59Z",
+      "parents": [
+        "ddb23e7726cb54c5b4e4065f0930c5bbc5f4e624"
+      ],
+      "sha": "c7ce3e961cff4b260c456664472a25f582a252a8",
+      "url": "https://github.com/v1docq/FedCore/commit/c7ce3e961cff4b260c456664472a25f582a252a8"
+    },
+    {
+      "author": "v1docq",
+      "date": "2026-10-26T14:04:24Z",
+      "parents": [
+        "c7ce3e961cff4b260c456664472a25f582a252a8"
+      ],
+      "sha": "0fe2c714d9dd1a943d0943c6340bafc9c3130d23",
+      "url": "https://github.com/v1docq/FedCore/commit/0fe2c714d9dd1a943d0943c6340bafc9c3130d23"
+    },
+    {
+      "author": "v1docq",
+      "date": "2026-10-26T14:10:02Z",
+      "parents": [
+        "0fe2c714d9dd1a943d0943c6340bafc9c3130d23"
+      ],
+      "sha": "75f83e713dbb671a328698882b5f5986dea35a2b",
+      "url": "https://github.com/v1docq/FedCore/commit/75f83e713dbb671a328698882b5f5986dea35a2b"
+    },
+    {
+      "author": "v1docq",
+      "date": "2026-10-26T14:10:02Z",
+      "parents": [
+        "75f83e713dbb671a328698882b5f5986dea35a2b"
+      ],
+      "sha": "e23344d4823c18caffb0918d7d21b8c2ce220c03",
+      "url": "https://github.com/v1docq/FedCore/commit/e23344d4823c18caffb0918d7d21b8c2ce220c03"
+    },
+    {
+      "author": "v1docq",
+      "date": "2026-10-26T14:25:40Z",
+      "parents": [
+        "e23344d4823c18caffb0918d7d21b8c2ce220c03"
+      ],
+      "sha": "b2d471fd145202554ccc9c328eebbf606e3d49c2",
+      "url": "https://github.com/v1docq/FedCore/commit/b2d471fd145202554ccc9c328eebbf606e3d49c2"
+    },
+    {
+      "author": "v1docq",
+      "date": "2026-10-26T14:40:23Z",
+      "parents": [
+        "b2d471fd145202554ccc9c328eebbf606e3d49c2"
+      ],
+      "sha": "e5ba2bdda311a3e4addb71c956bbd53522f5f3fd",
+      "url": "https://github.com/v1docq/FedCore/commit/e5ba2bdda311a3e4addb71c956bbd53522f5f3fd"
+    },
+    {
+      "author": "v1docq",
+      "date": "2026-10-26T14:54:19Z",
+      "parents": [
+        "e5ba2bdda311a3e4addb71c956bbd53522f5f3fd"
+      ],
+      "sha": "50f1cdf51b9f65ea8a5d2b868b7ed46a35738f4c",
+      "url": "https://github.com/v1docq/FedCore/commit/50f1cdf51b9f65ea8a5d2b868b7ed46a35738f4c"
+    },
+    {
+      "author": "v1docq",
+      "date": "2026-10-27T11:05:23Z",
+      "parents": [
+        "50f1cdf51b9f65ea8a5d2b868b7ed46a35738f4c"
+      ],
+      "sha": "c70d37914b152fd6d8886c4e692e4c8355ed05c2",
+      "url": "https://github.com/v1docq/FedCore/commit/c70d37914b152fd6d8886c4e692e4c8355ed05c2"
+    },
+    {
+      "author": "v1docq",
+      "date": "2026-10-27T12:28:32Z",
+      "parents": [
+        "c70d37914b152fd6d8886c4e692e4c8355ed05c2"
+      ],
+      "sha": "adcdcae94f59d77f7afa2ac13fcd167376fe0733",
+      "url": "https://github.com/v1docq/FedCore/commit/adcdcae94f59d77f7afa2ac13fcd167376fe0733"
+    },
+    {
+      "author": "v1docq",
+      "date": "2026-10-27T12:29:53Z",
+      "parents": [
+        "adcdcae94f59d77f7afa2ac13fcd167376fe0733"
+      ],
+      "sha": "9045a9352063699510bf8235ecc69e6cc263bb3a",
+      "url": "https://github.com/v1docq/FedCore/commit/9045a9352063699510bf8235ecc69e6cc263bb3a"
+    },
+    {
+      "author": "v1docq",
+      "date": "2026-10-27T12:40:14Z",
+      "parents": [
+        "9045a9352063699510bf8235ecc69e6cc263bb3a"
+      ],
+      "sha": "4d7d9e1a73ab688cd3b8a496fdce4719025feaa5",
+      "url": "https://github.com/v1docq/FedCore/commit/4d7d9e1a73ab688cd3b8a496fdce4719025feaa5"
+    },
+    {
+      "author": "v1docq",
+      "date": "2026-10-27T14:52:34Z",
+      "parents": [
+        "4d7d9e1a73ab688cd3b8a496fdce4719025feaa5"
+      ],
+      "sha": "9295f6b36151b1d163b06abc27f3d3ab182a624c",
+      "url": "https://github.com/v1docq/FedCore/commit/9295f6b36151b1d163b06abc27f3d3ab182a624c"
+    },
+    {
+      "author": "v1docq",
+      "date": "2026-10-27T15:17:11Z",
+      "parents": [
+        "9295f6b36151b1d163b06abc27f3d3ab182a624c"
+      ],
+      "sha": "2d5eaa6ca6cf2a5876ee34d81a579a894f3d75a6",
+      "url": "https://github.com/v1docq/FedCore/commit/2d5eaa6ca6cf2a5876ee34d81a579a894f3d75a6"
+    },
+    {
+      "author": "v1docq",
+      "date": "2026-10-30T09:14:02Z",
+      "parents": [
+        "2d5eaa6ca6cf2a5876ee34d81a579a894f3d75a6"
+      ],
+      "sha": "56bda18662790981822490324748dcd1b33efb9b",
+      "url": "https://github.com/v1docq/FedCore/commit/56bda18662790981822490324748dcd1b33efb9b"
+    },
+    {
+      "author": "v1docq",
+      "date": "2026-11-02T15:12:08Z",
+      "parents": [
+        "8cfa54d2abdc1e56fc3dbbd457a06588fe4d6e52",
+        "56bda18662790981822490324748dcd1b33efb9b"
+      ],
+      "sha": "7431c1ce4c1d19ef3a869bd8a8243af58bbf5065",
+      "url": "https://github.com/v1docq/FedCore/commit/7431c1ce4c1d19ef3a869bd8a8243af58bbf5065"
+    },
+    {
+      "author": "v1docq",
+      "date": "2026-11-02T16:36:22Z",
+      "parents": [
+        "7431c1ce4c1d19ef3a869bd8a8243af58bbf5065"
+      ],
+      "sha": "3e787dbd1255180963f8a7cc2daeb18418d89fa3",
+      "url": "https://github.com/v1docq/FedCore/commit/3e787dbd1255180963f8a7cc2daeb18418d89fa3"
+    },
+    {
+      "author": "v1docq",
+      "date": "2026-11-02T16:53:34Z",
+      "parents": [
+        "3e787dbd1255180963f8a7cc2daeb18418d89fa3"
+      ],
+      "sha": "0b062cb7b42afa2c6d93ff899be466326f097679",
+      "url": "https://github.com/v1docq/FedCore/commit/0b062cb7b42afa2c6d93ff899be466326f097679"
+    },
+    {
+      "author": "v1docq",
+      "date": "2026-11-03T10:38:05Z",
+      "parents": [
+        "0b062cb7b42afa2c6d93ff899be466326f097679"
+      ],
+      "sha": "aec64830e84102f806ea731a5f071a00d9e3641f",
+      "url": "https://github.com/v1docq/FedCore/commit/aec64830e84102f806ea731a5f071a00d9e3641f"
+    },
+    {
+      "author": "v1docq",
+      "date": "2026-11-04T09:14:50Z",
+      "parents": [
+        "aec64830e84102f806ea731a5f071a00d9e3641f"
+      ],
+      "sha": "952cf0b64c49ff5b362d8c966183aedfdd952055",
+      "url": "https://github.com/v1docq/FedCore/commit/952cf0b64c49ff5b362d8c966183aedfdd952055"
+    },
+    {
+      "author": "v1docq",
+      "date": "2026-11-04T09:25:41Z",
+      "parents": [
+        "952cf0b64c49ff5b362d8c966183aedfdd952055"
+      ],
+      "sha": "cd887867f8daf6abc53fae32827e19045a4b1d47",
+      "url": "https://github.com/v1docq/FedCore/commit/cd887867f8daf6abc53fae32827e19045a4b1d47"
+    },
+    {
+      "author": "v1docq",
+      "date": "2026-11-04T09:27:17Z",
+      "parents": [
+        "cd887867f8daf6abc53fae32827e19045a4b1d47"
+      ],
+      "sha": "6b7a92a3779a4a4ac9bd9921c8d6e74ea1bd7e38",
+      "url": "https://github.com/v1docq/FedCore/commit/6b7a92a3779a4a4ac9bd9921c8d6e74ea1bd7e38"
+    },
+    {
+      "author": "v1docq",
+      "date": "2026-11-04T10:12:08Z",
+      "parents": [
+        "6b7a92a3779a4a4ac9bd9921c8d6e74ea1bd7e38"
+      ],
+      "sha": "d137af26a098c88e80c99f8cfaadb69e8d043d00",
+      "url": "https://github.com/v1docq/FedCore/commit/d137af26a098c88e80c99f8cfaadb69e8d043d00"
+    },
+    {
+      "author": "v1docq",
+      "date": "2026-11-04T10:37:44Z",
+      "parents": [
+        "d137af26a098c88e80c99f8cfaadb69e8d043d00"
+      ],
+      "sha": "69ec6eb831022e7953434e890e72295c9f956377",
+      "url": "https://github.com/v1docq/FedCore/commit/69ec6eb831022e7953434e890e72295c9f956377"
+    },
+    {
+      "author": "v1docq",
+      "date": "2026-11-04T10:38:29Z",
+      "parents": [
+        "69ec6eb831022e7953434e890e72295c9f956377"
+      ],
+      "sha": "234cec4cff20f986cf6ac07150eb2ebfe6bbd9fa",
+      "url": "https://github.com/v1docq/FedCore/commit/234cec4cff20f986cf6ac07150eb2ebfe6bbd9fa"
+    },
+    {
+      "author": "v1docq",
+      "date": "2026-11-05T09:33:41Z",
+      "parents": [
+        "234cec4cff20f986cf6ac07150eb2ebfe6bbd9fa"
+      ],
+      "sha": "fd951a6b697a310bc7d7f2056f5b696aa5fff224",
+      "url": "https://github.com/v1docq/FedCore/commit/fd951a6b697a310bc7d7f2056f5b696aa5fff224"
+    },
+    {
+      "author": "v1docq",
+      "date": "2026-11-05T09:42:48Z",
+      "parents": [
+        "fd951a6b697a310bc7d7f2056f5b696aa5fff224"
+      ],
+      "sha": "6ad99cf6e400c0942e2f735fc01cfc3f9e2ab6aa",
+      "url": "https://github.com/v1docq/FedCore/commit/6ad99cf6e400c0942e2f735fc01cfc3f9e2ab6aa"
+    },
+    {
+      "author": "v1docq",
+      "date": "2026-11-05T10:11:03Z",
+      "parents": [
+        "6ad99cf6e400c0942e2f735fc01cfc3f9e2ab6aa"
+      ],
+      "sha": "c360fe405d504f9872211f593e7a024a3acf20bf",
+      "url": "https://github.com/v1docq/FedCore/commit/c360fe405d504f9872211f593e7a024a3acf20bf"
+    },
+    {
+      "author": "v1docq",
+      "date": "2026-11-05T10:14:46Z",
+      "parents": [
+        "c360fe405d504f9872211f593e7a024a3acf20bf"
+      ],
+      "sha": "f3ab20a67094b6e3fc41be1b12f99a6ff190c129",
+      "url": "https://github.com/v1docq/FedCore/commit/f3ab20a67094b6e3fc41be1b12f99a6ff190c129"
+    },
+    {
+      "author": "v1docq",
+      "date": "2026-11-05T13:22:14Z",
+      "parents": [
+        "f3ab20a67094b6e3fc41be1b12f99a6ff190c129"
+      ],
+      "sha": "03c193cfcbb7b805eeddbe9fc7a4de8bf0f4ee04",
+      "url": "https://github.com/v1docq/FedCore/commit/03c193cfcbb7b805eeddbe9fc7a4de8bf0f4ee04"
+    },
+    {
+      "author": "v1docq",
+      "date": "2026-11-05T13:26:06Z",
+      "parents": [
+        "03c193cfcbb7b805eeddbe9fc7a4de8bf0f4ee04"
+      ],
+      "sha": "190a19a4e0a7080303814ded8dd27e7603b9b8c7",
+      "url": "https://github.com/v1docq/FedCore/commit/190a19a4e0a7080303814ded8dd27e7603b9b8c7"
+    },
+    {
+      "author": "v1docq",
+      "date": "2026-11-05T14:38:03Z",
+      "parents": [
+        "190a19a4e0a7080303814ded8dd27e7603b9b8c7"
+      ],
+      "sha": "04e9cdd594ea7f3856e33a61c3fa2fdf6903e931",
+      "url": "https://github.com/v1docq/FedCore/commit/04e9cdd594ea7f3856e33a61c3fa2fdf6903e931"
+    },
+    {
+      "author": "v1docq",
+      "date": "2026-11-05T14:57:35Z",
+      "parents": [
+        "04e9cdd594ea7f3856e33a61c3fa2fdf6903e931"
+      ],
+      "sha": "d4fa6133aff22d4fc8b3a5509eb6420599b787bc",
+      "url": "https://github.com/v1docq/FedCore/commit/d4fa6133aff22d4fc8b3a5509eb6420599b787bc"
+    },
+    {
+      "author": "v1docq",
+      "date": "2026-11-05T14:59:11Z",
+      "parents": [
+        "d4fa6133aff22d4fc8b3a5509eb6420599b787bc"
+      ],
+      "sha": "addbcceca74d7dd760765ec44ff3e6720fa5909f",
+      "url": "https://github.com/v1docq/FedCore/commit/addbcceca74d7dd760765ec44ff3e6720fa5909f"
+    },
+    {
+      "author": "v1docq",
+      "date": "2026-11-05T15:17:31Z",
+      "parents": [
+        "addbcceca74d7dd760765ec44ff3e6720fa5909f"
+      ],
+      "sha": "a171d52071de3e6d7774fe1c128b0a87460c1225",
+      "url": "https://github.com/v1docq/FedCore/commit/a171d52071de3e6d7774fe1c128b0a87460c1225"
+    },
+    {
+      "author": "v1docq",
+      "date": "2026-11-06T11:01:58Z",
+      "parents": [
+        "a171d52071de3e6d7774fe1c128b0a87460c1225"
+      ],
+      "sha": "5f793a0369a09026d19a17e19ec68ba5d71ddb24",
+      "url": "https://github.com/v1docq/FedCore/commit/5f793a0369a09026d19a17e19ec68ba5d71ddb24"
+    },
+    {
+      "author": "v1docq",
+      "date": "2026-11-06T11:36:53Z",
+      "parents": [
+        "5f793a0369a09026d19a17e19ec68ba5d71ddb24"
+      ],
+      "sha": "9d06eef9ead24a0fb5e2882cfb29a7bbdda0a6f0",
+      "url": "https://github.com/v1docq/FedCore/commit/9d06eef9ead24a0fb5e2882cfb29a7bbdda0a6f0"
+    },
+    {
+      "author": "v1docq",
+      "date": "2026-12-02T12:34:50Z",
+      "parents": [
+        "9d06eef9ead24a0fb5e2882cfb29a7bbdda0a6f0"
+      ],
+      "sha": "5e7bf1768d34e3f1c9c8ddaa935905cc901a2218",
+      "url": "https://github.com/v1docq/FedCore/commit/5e7bf1768d34e3f1c9c8ddaa935905cc901a2218"
+    },
+    {
+      "author": "v1docq",
+      "date": "2026-12-02T12:42:59Z",
+      "parents": [
+        "5e7bf1768d34e3f1c9c8ddaa935905cc901a2218"
+      ],
+      "sha": "14efea9e0f4095c794d37cc845c8fb06ae0d8e21",
+      "url": "https://github.com/v1docq/FedCore/commit/14efea9e0f4095c794d37cc845c8fb06ae0d8e21"
+    },
+    {
+      "author": "v1docq",
+      "date": "2026-12-02T12:51:09Z",
+      "parents": [
+        "14efea9e0f4095c794d37cc845c8fb06ae0d8e21"
+      ],
+      "sha": "f9567f960fce9ab5698ca3d89db812e4267868ec",
+      "url": "https://github.com/v1docq/FedCore/commit/f9567f960fce9ab5698ca3d89db812e4267868ec"
+    }
+  ],
+  "currentBaseSha": "8cfa54d2abdc1e56fc3dbbd457a06588fe4d6e52",
+  "currentGitRange": [
+    "ddb23e7726cb54c5b4e4065f0930c5bbc5f4e624",
+    "c7ce3e961cff4b260c456664472a25f582a252a8",
+    "0fe2c714d9dd1a943d0943c6340bafc9c3130d23",
+    "75f83e713dbb671a328698882b5f5986dea35a2b",
+    "e23344d4823c18caffb0918d7d21b8c2ce220c03",
+    "b2d471fd145202554ccc9c328eebbf606e3d49c2",
+    "e5ba2bdda311a3e4addb71c956bbd53522f5f3fd",
+    "50f1cdf51b9f65ea8a5d2b868b7ed46a35738f4c",
+    "c70d37914b152fd6d8886c4e692e4c8355ed05c2",
+    "adcdcae94f59d77f7afa2ac13fcd167376fe0733",
+    "9045a9352063699510bf8235ecc69e6cc263bb3a",
+    "4d7d9e1a73ab688cd3b8a496fdce4719025feaa5",
+    "9295f6b36151b1d163b06abc27f3d3ab182a624c",
+    "2d5eaa6ca6cf2a5876ee34d81a579a894f3d75a6",
+    "56bda18662790981822490324748dcd1b33efb9b",
+    "7431c1ce4c1d19ef3a869bd8a8243af58bbf5065",
+    "3e787dbd1255180963f8a7cc2daeb18418d89fa3",
+    "0b062cb7b42afa2c6d93ff899be466326f097679",
+    "aec64830e84102f806ea731a5f071a00d9e3641f",
+    "952cf0b64c49ff5b362d8c966183aedfdd952055",
+    "cd887867f8daf6abc53fae32827e19045a4b1d47",
+    "6b7a92a3779a4a4ac9bd9921c8d6e74ea1bd7e38",
+    "d137af26a098c88e80c99f8cfaadb69e8d043d00",
+    "69ec6eb831022e7953434e890e72295c9f956377",
+    "234cec4cff20f986cf6ac07150eb2ebfe6bbd9fa",
+    "fd951a6b697a310bc7d7f2056f5b696aa5fff224",
+    "6ad99cf6e400c0942e2f735fc01cfc3f9e2ab6aa",
+    "c360fe405d504f9872211f593e7a024a3acf20bf",
+    "f3ab20a67094b6e3fc41be1b12f99a6ff190c129",
+    "03c193cfcbb7b805eeddbe9fc7a4de8bf0f4ee04",
+    "190a19a4e0a7080303814ded8dd27e7603b9b8c7",
+    "04e9cdd594ea7f3856e33a61c3fa2fdf6903e931",
+    "d4fa6133aff22d4fc8b3a5509eb6420599b787bc",
+    "addbcceca74d7dd760765ec44ff3e6720fa5909f",
+    "a171d52071de3e6d7774fe1c128b0a87460c1225",
+    "5f793a0369a09026d19a17e19ec68ba5d71ddb24",
+    "9d06eef9ead24a0fb5e2882cfb29a7bbdda0a6f0",
+    "5e7bf1768d34e3f1c9c8ddaa935905cc901a2218",
+    "14efea9e0f4095c794d37cc845c8fb06ae0d8e21",
+    "f9567f960fce9ab5698ca3d89db812e4267868ec"
+  ],
+  "headSha": "f9567f960fce9ab5698ca3d89db812e4267868ec",
+  "mergeBase": "8cfa54d2abdc1e56fc3dbbd457a06588fe4d6e52",
+  "number": 167,
+  "workflows": [
+    {
+      "conclusion": "success",
+      "created_at": "2026-12-02T12:52:38Z",
+      "event": "pull_request",
+      "head_branch": "integration/heterogeneous-compression",
+      "head_sha": "f9567f960fce9ab5698ca3d89db812e4267868ec",
+      "html_url": "https://github.com/v1docq/FedCore/actions/runs/46885537449",
+      "id": 46885537449,
+      "name": "Offline CPU tests",
+      "path": ".github/workflows/unit_test.yml",
+      "run_attempt": 1,
+      "run_number": 290,
+      "run_started_at": "2026-12-02T12:52:38Z",
+      "status": "completed",
+      "updated_at": "2026-12-02T13:09:17Z",
+      "workflow_id": 123908966
+    }
+  ]
+}

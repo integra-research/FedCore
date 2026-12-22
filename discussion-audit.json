@@ -1,0 +1,24 @@
+{
+  "chainCounts": {
+    "comments": 112,
+    "reviewComments": 0,
+    "reviewThreads": 0,
+    "reviews": 0,
+    "timeline": 484
+  },
+  "counts": {
+    "comments": 172,
+    "reviewComments": 85,
+    "reviewThreads": 73,
+    "reviews": 20,
+    "timeline": 849
+  },
+  "first": "2026-12-22T13:28:13Z",
+  "last": "2026-12-22T13:28:42Z",
+  "schema": 1,
+  "timelineUnreturned": {
+    "30": 9,
+    "242": 2,
+    "243": 2
+  }
+}

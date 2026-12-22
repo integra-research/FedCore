@@ -1,0 +1,115 @@
+{
+  "apiBaseSha": "15daa3b7ec667dab1d7fa99f793028168635afea",
+  "capturedAt": "2026-12-22T13:30:57+00:00",
+  "commits": [
+    {
+      "author": "v1docq",
+      "date": "2026-12-11T09:44:30Z",
+      "parents": [
+        "fa4949d1f5f51d14a9788e10dd7a63dbb1a1e938"
+      ],
+      "sha": "5e7c23f49eec6bc2ea9ffb242022a5d97617c405",
+      "url": "https://github.com/v1docq/FedCore/commit/5e7c23f49eec6bc2ea9ffb242022a5d97617c405"
+    },
+    {
+      "author": "v1docq",
+      "date": "2026-12-15T10:52:31Z",
+      "parents": [
+        "5e7c23f49eec6bc2ea9ffb242022a5d97617c405"
+      ],
+      "sha": "fc2d1d86cadd2f6aa57923a1cba7332d7ec4ea0b",
+      "url": "https://github.com/v1docq/FedCore/commit/fc2d1d86cadd2f6aa57923a1cba7332d7ec4ea0b"
+    },
+    {
+      "author": "v1docq",
+      "date": "2026-12-15T11:03:14Z",
+      "parents": [
+        "fc2d1d86cadd2f6aa57923a1cba7332d7ec4ea0b",
+        "d8d1144b149e854601ce9e2649b3243ce45edbd6"
+      ],
+      "sha": "59b8077ad4f2458b3cdc69cb9e1a164a71e3ca2b",
+      "url": "https://github.com/v1docq/FedCore/commit/59b8077ad4f2458b3cdc69cb9e1a164a71e3ca2b"
+    },
+    {
+      "author": "v1docq",
+      "date": "2026-12-15T11:10:05Z",
+      "parents": [
+        "59b8077ad4f2458b3cdc69cb9e1a164a71e3ca2b"
+      ],
+      "sha": "61e3fbf27f46d44d76628afa75c33e0f9902f4d8",
+      "url": "https://github.com/v1docq/FedCore/commit/61e3fbf27f46d44d76628afa75c33e0f9902f4d8"
+    },
+    {
+      "author": "v1docq",
+      "date": "2026-12-15T11:14:03Z",
+      "parents": [
+        "61e3fbf27f46d44d76628afa75c33e0f9902f4d8",
+        "eb218d619e494395494fb18a40bca861ca1ad1d4"
+      ],
+      "sha": "263ae4d3cd0cac378a86716e5a32b787359b3907",
+      "url": "https://github.com/v1docq/FedCore/commit/263ae4d3cd0cac378a86716e5a32b787359b3907"
+    },
+    {
+      "author": "v1docq",
+      "date": "2026-12-17T15:06:16Z",
+      "parents": [
+        "263ae4d3cd0cac378a86716e5a32b787359b3907",
+        "9b583993181c53d26dbe7888e64c0d5f651e68f9"
+      ],
+      "sha": "fa661c793612edd57386c71d8525ebd85ae661c1",
+      "url": "https://github.com/v1docq/FedCore/commit/fa661c793612edd57386c71d8525ebd85ae661c1"
+    },
+    {
+      "author": "v1docq",
+      "date": "2026-12-17T16:18:30Z",
+      "parents": [
+        "fa661c793612edd57386c71d8525ebd85ae661c1"
+      ],
+      "sha": "5ae8ec283e73f3a76338b918af4a45191ca412d3",
+      "url": "https://github.com/v1docq/FedCore/commit/5ae8ec283e73f3a76338b918af4a45191ca412d3"
+    },
+    {
+      "author": "v1docq",
+      "date": "2026-12-17T16:19:30Z",
+      "parents": [
+        "5ae8ec283e73f3a76338b918af4a45191ca412d3",
+        "15daa3b7ec667dab1d7fa99f793028168635afea"
+      ],
+      "sha": "aaa68a8242860b6d34fa427c564fd68c0d89f69f",
+      "url": "https://github.com/v1docq/FedCore/commit/aaa68a8242860b6d34fa427c564fd68c0d89f69f"
+    }
+  ],
+  "currentBaseSha": "15daa3b7ec667dab1d7fa99f793028168635afea",
+  "currentGitRange": [
+    "5e7c23f49eec6bc2ea9ffb242022a5d97617c405",
+    "fc2d1d86cadd2f6aa57923a1cba7332d7ec4ea0b",
+    "59b8077ad4f2458b3cdc69cb9e1a164a71e3ca2b",
+    "61e3fbf27f46d44d76628afa75c33e0f9902f4d8",
+    "263ae4d3cd0cac378a86716e5a32b787359b3907",
+    "fa661c793612edd57386c71d8525ebd85ae661c1",
+    "5ae8ec283e73f3a76338b918af4a45191ca412d3",
+    "aaa68a8242860b6d34fa427c564fd68c0d89f69f"
+  ],
+  "headSha": "aaa68a8242860b6d34fa427c564fd68c0d89f69f",
+  "mergeBase": "15daa3b7ec667dab1d7fa99f793028168635afea",
+  "number": 197,
+  "workflows": [
+    {
+      "conclusion": "success",
+      "created_at": "2026-12-17T16:22:10Z",
+      "event": "workflow_dispatch",
+      "head_branch": "split/140-plus/graph-execution",
+      "head_sha": "aaa68a8242860b6d34fa427c564fd68c0d89f69f",
+      "html_url": "https://github.com/v1docq/FedCore/actions/runs/50099910063",
+      "id": 50099910063,
+      "name": "Offline CPU tests",
+      "path": ".github/workflows/unit_test.yml",
+      "run_attempt": 1,
+      "run_number": 355,
+      "run_started_at": "2026-12-17T16:22:10Z",
+      "status": "completed",
+      "updated_at": "2026-12-17T16:35:59Z",
+      "workflow_id": 123908966
+    }
+  ]
+}

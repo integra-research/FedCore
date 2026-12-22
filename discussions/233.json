@@ -1,0 +1,225 @@
+{
+  "schemaVersion": 1,
+  "repository": "v1docq/FedCore",
+  "capturedAt": "2026-12-22T13:28:39Z",
+  "pullRequest": {
+    "id": "PR_kwDOLUl0f88AAAABWBI6YQ",
+    "databaseId": 5772556897,
+    "fullDatabaseId": "5772556897",
+    "number": 233,
+    "title": "Диагностика Q-only и послойного расхождения",
+    "url": "https://github.com/v1docq/FedCore/pull/233",
+    "permalink": "https://github.com/v1docq/FedCore/pull/233",
+    "body": "Диагностика Q-only и послойного расхождения. Изменения перенесены из зафиксированной ревизии. Объём по локальному Git составляет 2 622 строк в 17 файлах.\n\nЦелевая ветка содержит предыдущие изменения серии. [split/140-plus/cv-a100](https://github.com/v1docq/FedCore/tree/split/140-plus/cv-a100)\n\nВ числе файлов «A100_QONLY_DIAGNOSTIC.md», «A100_QONLY_DIAGNOSTIC_RESULT.md». Сохранены исходное расхождение TensorRT и ONNX Runtime и ограничения послойной диагностики. Позднейший локальный допуск ORT относится к другому профилю.\n\n[Задача №168](https://github.com/v1docq/FedCore/issues/168)\n\n[Запись 1](https://github.com/v1docq/FedCore/pull/140#issuecomment-6654781198) · [Запись 2](https://github.com/v1docq/FedCore/pull/140#issuecomment-6655422927) · [Запись 3](https://github.com/v1docq/FedCore/pull/140#issuecomment-6659204108)\n\n[Исходный PR №167](https://github.com/v1docq/FedCore/pull/167) · [Коммиты этапа 69ec6eb..190a19a](https://github.com/v1docq/FedCore/compare/69ec6eb...190a19a) · [Ревью, архив и история решений](https://github.com/v1docq/FedCore/pull/178)",
+    "author": {
+      "__typename": "User",
+      "login": "v1docq",
+      "url": "https://github.com/v1docq",
+      "id": "MDQ6VXNlcjQ4ODY3Njgw"
+    },
+    "authorAssociation": "OWNER",
+    "createdAt": "2026-12-11T09:50:15Z",
+    "updatedAt": "2026-12-16T14:05:29Z",
+    "publishedAt": "2026-12-11T09:50:15Z",
+    "lastEditedAt": null,
+    "closedAt": null,
+    "mergedAt": null,
+    "state": "OPEN",
+    "isDraft": true,
+    "reviewDecision": null,
+    "isCrossRepository": false,
+    "baseRefName": "split/140-plus/cv-a100",
+    "baseRefOid": "2f74d08bbee4c00e9bbf65d961db6229766f7072",
+    "baseRepository": {
+      "nameWithOwner": "v1docq/FedCore",
+      "url": "https://github.com/v1docq/FedCore",
+      "visibility": "PUBLIC"
+    },
+    "headRefName": "split/140-plus/cv-qdq-diagnostics",
+    "headRefOid": "68f2cb74b527aae05b91b34d7cd304207b302941",
+    "headRepository": {
+      "nameWithOwner": "v1docq/FedCore",
+      "url": "https://github.com/v1docq/FedCore",
+      "visibility": "PUBLIC"
+    },
+    "labels": [],
+    "assignees": []
+  },
+  "comments": [
+    {
+      "id": "IC_kwDOLUl0f88AAAAByzvw3g",
+      "databaseId": 7704670430,
+      "fullDatabaseId": "7704670430",
+      "author": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "authorAssociation": "OWNER",
+      "body": "Исправлено замечание №233.1 из повторного ревью. В заключительную проверку парной диагностики теперь передаётся та же конфигурация контроля, что и при допуске. Регрессия проверяет успешную запись результата и корректную запись отказа при срабатывании заключительной проверки.\n\nНа CPU прошли 65 тестов. Для проверки границ использовались подставные исполнители ONNX Runtime и TensorRT, без нового запуска на A100. Объём относительно базы — 2 674 строки. [Проверенная ревизия `c264154`](https://github.com/v1docq/FedCore/commit/c26415428d549ded4076c3e3349625c86bdcd283).",
+      "createdAt": "2026-12-14T15:44:04Z",
+      "updatedAt": "2026-12-14T15:44:04Z",
+      "publishedAt": "2026-12-14T15:44:04Z",
+      "lastEditedAt": null,
+      "url": "https://github.com/v1docq/FedCore/pull/233#issuecomment-7704670430",
+      "isMinimized": false,
+      "minimizedReason": null
+    },
+    {
+      "id": "IC_kwDOLUl0f88AAAABzOw5ow",
+      "databaseId": 7733000611,
+      "fullDatabaseId": "7733000611",
+      "author": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "authorAssociation": "OWNER",
+      "body": "Повторно проверил опубликованную вершину `c264154`. Парная диагностика передаёт `control` в финальную проверку и пишет квитанцию только после её подтверждения. Прошли 73 CPU-теста диагностики, её исполнителя и послойного разбора. Измерения на A100 не повторялись.",
+      "createdAt": "2026-12-15T11:16:11Z",
+      "updatedAt": "2026-12-15T11:16:11Z",
+      "publishedAt": "2026-12-15T11:16:11Z",
+      "lastEditedAt": null,
+      "url": "https://github.com/v1docq/FedCore/pull/233#issuecomment-7733000611",
+      "isMinimized": false,
+      "minimizedReason": null
+    },
+    {
+      "id": "IC_kwDOLUl0f88AAAABzwGLqg",
+      "databaseId": 7767952298,
+      "fullDatabaseId": "7767952298",
+      "author": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "authorAssociation": "OWNER",
+      "body": "В №233.3 ограничил чтение прежних парных логитов 8 МиБ + 1 байтом. Неподходящий файл отклоняется до подготовки ONNX. В двух отчётах закрепил девять ссылок по коммитам архивных записей. Из них восемь заменили неработающие ссылки в узкой ветке. Прошли 66 CPU-проверок диагностики, включая регрессию чтения. [`9dab33b`](https://github.com/v1docq/FedCore/commit/9dab33bfa119c538822ca2ac4a417097ad36de2a) · [№167](https://github.com/v1docq/FedCore/pull/167) · [Таблица соответствий в №178](https://github.com/v1docq/FedCore/pull/178#issuecomment-7767911042)",
+      "createdAt": "2026-12-16T10:48:19Z",
+      "updatedAt": "2026-12-16T10:48:19Z",
+      "publishedAt": "2026-12-16T10:48:19Z",
+      "lastEditedAt": null,
+      "url": "https://github.com/v1docq/FedCore/pull/233#issuecomment-7767952298",
+      "isMinimized": false,
+      "minimizedReason": null
+    },
+    {
+      "id": "IC_kwDOLUl0f88AAAABz1QXdg",
+      "databaseId": 7773362038,
+      "fullDatabaseId": "7773362038",
+      "author": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "authorAssociation": "OWNER",
+      "body": "В [`68f2cb7`](https://github.com/v1docq/FedCore/commit/68f2cb74b527aae05b91b34d7cd304207b302941) сохраняются ограниченное чтение парных логитов и ссылки на закреплённые версии архива. Все девять ссылок разрешаются на обеих конечных вершинах. Закреплённые файлы для CPU-тестов A100 извлечены из чистой копии. [CI №242](https://github.com/v1docq/FedCore/actions/runs/49809576841) · [CI №243](https://github.com/v1docq/FedCore/actions/runs/49809657210)\n\n[Сводка и все 36 ревизий](https://github.com/v1docq/FedCore/pull/208#issuecomment-7773351532)",
+      "createdAt": "2026-12-16T14:05:29Z",
+      "updatedAt": "2026-12-16T14:05:29Z",
+      "publishedAt": "2026-12-16T14:05:29Z",
+      "lastEditedAt": null,
+      "url": "https://github.com/v1docq/FedCore/pull/233#issuecomment-7773362038",
+      "isMinimized": false,
+      "minimizedReason": null
+    }
+  ],
+  "reviews": [],
+  "reviewThreads": [],
+  "timeline": [
+    {
+      "__typename": "CrossReferencedEvent",
+      "id": "CRE_kwDOLUl0f88AAAAG0n_hCg",
+      "actor": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "createdAt": "2026-12-11T09:51:03Z",
+      "isCrossRepository": false,
+      "url": "https://github.com/v1docq/FedCore/pull/233#ref-pullrequest-6166738268",
+      "referencedAt": "2026-12-11T09:51:02Z",
+      "willCloseTarget": false,
+      "source": {
+        "__typename": "PullRequest",
+        "number": 167,
+        "url": "https://github.com/v1docq/FedCore/pull/167"
+      }
+    },
+    {
+      "__typename": "IssueComment",
+      "id": "IC_kwDOLUl0f88AAAAByzvw3g",
+      "url": "https://github.com/v1docq/FedCore/pull/233#issuecomment-7704670430",
+      "createdAt": "2026-12-14T15:44:04Z"
+    },
+    {
+      "__typename": "IssueComment",
+      "id": "IC_kwDOLUl0f88AAAABzOw5ow",
+      "url": "https://github.com/v1docq/FedCore/pull/233#issuecomment-7733000611",
+      "createdAt": "2026-12-15T11:16:11Z"
+    },
+    {
+      "__typename": "CrossReferencedEvent",
+      "id": "CRE_kwDOLUl0f88AAAAHLGO5SQ",
+      "actor": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "createdAt": "2026-12-16T10:46:54Z",
+      "isCrossRepository": false,
+      "url": "https://github.com/v1docq/FedCore/pull/233#ref-pullrequest-6941731159",
+      "referencedAt": "2026-12-16T10:46:53Z",
+      "willCloseTarget": false,
+      "source": {
+        "__typename": "PullRequest",
+        "number": 178,
+        "url": "https://github.com/v1docq/FedCore/pull/178"
+      }
+    },
+    {
+      "__typename": "IssueComment",
+      "id": "IC_kwDOLUl0f88AAAABzwGLqg",
+      "url": "https://github.com/v1docq/FedCore/pull/233#issuecomment-7767952298",
+      "createdAt": "2026-12-16T10:48:19Z"
+    },
+    {
+      "__typename": "CrossReferencedEvent",
+      "id": "CRE_kwDOLUl0f88AAAAHL0EioA",
+      "actor": {
+        "__typename": "User",
+        "login": "v1docq",
+        "url": "https://github.com/v1docq",
+        "id": "MDQ6VXNlcjQ4ODY3Njgw"
+      },
+      "createdAt": "2026-12-16T14:05:08Z",
+      "isCrossRepository": false,
+      "url": "https://github.com/v1docq/FedCore/pull/233#ref-pullrequest-6941751875",
+      "referencedAt": "2026-12-16T14:05:07Z",
+      "willCloseTarget": false,
+      "source": {
+        "__typename": "PullRequest",
+        "number": 208,
+        "url": "https://github.com/v1docq/FedCore/pull/208"
+      }
+    },
+    {
+      "__typename": "IssueComment",
+      "id": "IC_kwDOLUl0f88AAAABz1QXdg",
+      "url": "https://github.com/v1docq/FedCore/pull/233#issuecomment-7773362038",
+      "createdAt": "2026-12-16T14:05:29Z"
+    }
+  ],
+  "counts": {
+    "comments": 4,
+    "reviews": 0,
+    "reviewThreads": 0,
+    "timeline": 7,
+    "reviewComments": 0
+  }
+}
