@@ -92,8 +92,9 @@ def test_placement_public_cpu_export_changes_only_the_proven_pair(
         captured["standard_graph"] = onnx.load(model_output)
 
     monkeypatch.setattr(quantization, "quantize_static", capture_standard_export)
+    batch_cap = 2 if consumer_op == "Relu" else 128
     artifact = export_onnx_qdq(built.model, calibration, workflow, tmp_path / "deployment",
-                               spec=BackendSpec(max_batch_size=2, opt_batch_size=2, calibration_batch_size=4))
+                               spec=BackendSpec(max_batch_size=batch_cap, opt_batch_size=2, calibration_batch_size=128))
     assert type(artifact) is DeploymentArtifact, artifact
     manifest = artifact.evidence
     assert manifest["schema"] == "heterogeneous_deployment_v2"
@@ -145,6 +146,21 @@ def test_placement_public_cpu_export_changes_only_the_proven_pair(
     manifest_path.write_text(json.dumps(altered), encoding="utf-8")
     with pytest.raises(BackendContractError, match="requires a placement manifest"):
         artifact.load()
+
+    if consumer_op == "Relu":
+        changed = deepcopy(final)
+        bias_name = after[boundary["conv_node"]].input[2]
+        bias = next(item for item in changed.graph.initializer if item.name == bias_name)
+        values = onnx.numpy_helper.to_array(bias).copy()
+        values[0] += .5
+        bias.CopyFrom(onnx.numpy_helper.from_array(values, name=bias_name))
+        onnx.checker.check_model(changed)
+        onnx.save(changed, artifact.model_path)
+        altered = deepcopy(manifest)
+        altered["model_sha256"] = hashlib.sha256(Path(artifact.model_path).read_bytes()).hexdigest()
+        manifest_path.write_text(json.dumps(altered), encoding="utf-8")
+        with pytest.raises(BackendContractError, match="bias"):
+            artifact.load()
 
     # Even a fresh file checksum cannot admit a graph with a shared omitted edge.
     final.graph.node.append(onnx.helper.make_node(

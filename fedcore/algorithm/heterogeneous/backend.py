@@ -197,6 +197,21 @@ def _conv_nodes(graph, selected_paths):
     return matches
 
 
+def _inspect_selected_qdq(graph, selected):
+    """Reconstruct Conv bindings from quantized weights before checking their Q/DQ inputs."""
+    producers = {output: node for node in graph.graph.node for output in node.output}
+    actual = []
+    for node in graph.graph.node:
+        if node.op_type == "Conv" and len(node.input) >= 2:
+            dq = producers.get(node.input[1])
+            if dq is not None and dq.op_type == "DequantizeLinear" and dq.input:
+                actual.append((dq.input[0], node.name))
+    expected = [(path + ".weight_quantized", name) for path, name in selected.items()]
+    if sorted(actual) != sorted(expected):
+        raise BackendContractError("InvalidCoverage", "Conv coverage differs from the ONNX weight bindings")
+    return inspect_qdq(graph, (selected[path] for path in sorted(selected)))
+
+
 def inspect_qdq(graph, selected_nodes):
     """Reject hidden float Conv inputs or unsigned/nonzero-point substitutions."""
     import onnx
@@ -334,6 +349,12 @@ def export_onnx_qdq(model, calibration, workflow, destination, *, spec=BackendSp
         # Own the exact calibration bytes before checking their workflow binding.
         # A caller mutation between validation and PTQ must never become a new
         # implicitly accepted calibration identity.
+        try:
+            peak = workflow.space.structural_space.options.max_peak_bytes
+        except AttributeError as error:
+            raise BackendContractError("UncheckedWorkflow", "Checked export memory budget required") from error
+        if isinstance(calibration, torch.Tensor):
+            storage_guard(calibration.numel() * calibration.element_size(), peak)
         _calibration(calibration)
         calibration_source = calibration
         calibration = calibration.detach().clone(memory_format=torch.contiguous_format)
@@ -348,7 +369,6 @@ def export_onnx_qdq(model, calibration, workflow, destination, *, spec=BackendSp
         output.mkdir(parents=True, exist_ok=True)
         source_inventory = capture_inventory(model)
         recovered_identity = inventory_fingerprint(source_inventory)
-        peak = workflow.space.structural_space.options.max_peak_bytes
         storage_guard(6 * inventory_cost(source_inventory, "bytes")
                       + calibration.numel() * calibration.element_size(), peak)
         folded = _fold_bn(model)
@@ -409,7 +429,7 @@ def export_onnx_qdq(model, calibration, workflow, destination, *, spec=BackendSp
         else:
             _check_placement_graph(graph)
             receipts = remove_output_pairs(graph, boundaries)
-        coverage = inspect_qdq(graph, selected.values())
+        coverage = _inspect_selected_qdq(graph, selected)
         verify_residual_onnx(graph, model.representation_config(), selected)
         manifest = {"schema": LEGACY_SCHEMA, "backend": spec.runtime,
                     "cuda_binding": cuda_binding,
@@ -429,7 +449,7 @@ def export_onnx_qdq(model, calibration, workflow, destination, *, spec=BackendSp
         if placement is not None:
             bind_placement_evidence(graph, manifest, placement, receipts,
                                     folded_fp32_sha=folded_fp32_sha, standard_qdq_sha=standard_qdq_sha,
-                                    calibration_rows=calibration.shape[0])
+                                    calibration_rows=calibration.shape[0], expected_biases=expected_biases)
             onnx.save(graph, str(model_path))
             _load_onnx_graph(model_path, manifest, expected_biases=expected_biases)
         loaded = _ort_session(model_path)
@@ -656,12 +676,15 @@ def _load_onnx_graph(path, manifest, *, expected_biases=None):
     if placement:
         _check_placement_graph(graph)
     verify_placement_evidence(graph, manifest, expected_biases=expected_biases)
-    selected = manifest["selected_conv_nodes"]
-    verify_residual_onnx(graph, manifest["representation"], selected)
-    coverage = [selected[path] for path in manifest["selected_conv_paths"]] if placement else list(selected.values())
-    if manifest.get("qdq_verified_nodes") != coverage:
+    selected = manifest.get("selected_conv_nodes")
+    paths = manifest.get("selected_conv_paths")
+    if (type(selected) is not dict or paths != sorted(selected)
+            or any(type(name) is not str or not name for name in selected.values())
+            or len(set(selected.values())) != len(selected)
+            or manifest.get("qdq_verified_nodes") != [selected[path] for path in paths]):
         raise BackendContractError("InvalidCoverage", "Manifest must preserve complete selected Conv coverage")
-    inspect_qdq(graph, coverage)
+    verify_residual_onnx(graph, manifest["representation"], selected)
+    _inspect_selected_qdq(graph, selected)
 
 
 def load_deployment(manifest_path):

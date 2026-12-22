@@ -203,6 +203,7 @@ def _verify_selected(index, selected, omitted, expected_biases):
             weight = _constant(index, conv.input[1]) if len(conv.input) >= 2 else None
             _require(weight is not None and weight.data_type == onnx.TensorProto.FLOAT,
                      "Unselected Conv must retain FP32 weights: " + conv.name)
+    biases = {}
     for path, name in selected.items():
         conv = index.nodes.get(name)
         _require(conv is not None and conv.op_type == "Conv" and len(conv.input) >= 2,
@@ -224,36 +225,42 @@ def _verify_selected(index, selected, omitted, expected_biases):
                  and len(activation_dq.input) == 3, "Selected Conv must retain input DequantizeLinear: " + path)
         _scalar_qdq(index, index.producers.get(activation_dq.input[0]), activation_dq, conv.input[0])
         bias = _float_bias(index, conv, path, weight.dims[0])
+        biases[path] = bias
         if expected_biases is not None:
             _require(bias == expected_biases[path], "Placement changed the recovered FP32 Conv bias: " + path)
         if name not in omitted:
             _output_pair(index, _single_output(conv))
+    return biases
 
 
-def _identity(manifest):
-    return fingerprint({key: manifest[key] for key in (
-        "workflow_fingerprint", "selected_conv_nodes", "backend_spec", "versions", "ptq_placement")})
+def _identity(manifest, biases):
+    evidence = {key: manifest[key] for key in (
+        "workflow_fingerprint", "selected_conv_nodes", "backend_spec", "versions", "ptq_placement")}
+    # Bind the original folded parameters at export and the independently
+    # decoded graph values at load, including the bias-free first factors.
+    evidence["selected_fp32_bias"] = {path: None if value is None else value.hex() for path, value in biases.items()}
+    return fingerprint(evidence)
 
 
-def _calibration_batch_size(manifest):
+def _calibration_batch_size(manifest, rows):
     spec = manifest["backend_spec"]
     if (spec["runtime"] != "onnxruntime" or type(spec["opset"]) is not int or spec["opset"] != 17
             or any(type(spec[key]) is not int or spec[key] < 1 for key in ("calibration_batch_size", "max_batch_size"))):
         raise ValueError("Invalid ONNX Runtime calibration configuration")
-    return min(spec["calibration_batch_size"], spec["max_batch_size"])
+    return min(rows, spec["calibration_batch_size"], spec["max_batch_size"])
 
 
 def bind_placement_evidence(graph, manifest, policy, receipts, *, folded_fp32_sha, standard_qdq_sha,
-                            calibration_rows):
+                            calibration_rows, expected_biases):
     manifest["schema"] = PLACEMENT_SCHEMA
     manifest["ptq_placement"] = dict(
         policy=payload(policy), resolved_boundaries=receipts, calibration_lineage=dict(
             method=CALIBRATION_METHOD, range_use=CALIBRATION_RANGE_USE,
             onnxruntime_version=manifest["versions"]["onnxruntime"], calibration_rows=calibration_rows,
-            effective_calibration_batch_size=_calibration_batch_size(manifest),
+            effective_calibration_batch_size=_calibration_batch_size(manifest, calibration_rows),
             folded_fp32_onnx_sha256=folded_fp32_sha, standard_qdq_onnx_sha256=standard_qdq_sha,
             **{key: manifest[key] for key in LINEAGE_IDENTITIES}))
-    digest = _identity(manifest)
+    digest = _identity(manifest, expected_biases)
     manifest["ptq_placement_fingerprint"] = digest
     _require(not any(entry.key == PLACEMENT_METADATA for entry in graph.metadata_props),
              "The calibrated graph already declares a placement policy")
@@ -283,16 +290,14 @@ def verify_placement_evidence(graph, manifest, *, expected_biases=None):
                 or lineage["method"] != CALIBRATION_METHOD or lineage["range_use"] != CALIBRATION_RANGE_USE
                 or type(lineage["calibration_rows"]) is not int or lineage["calibration_rows"] < 1
                 or type(lineage["effective_calibration_batch_size"]) is not int
-                or lineage["effective_calibration_batch_size"] != _calibration_batch_size(manifest)
+                or lineage["effective_calibration_batch_size"] != _calibration_batch_size(
+                    manifest, lineage["calibration_rows"])
                 or type(lineage["onnxruntime_version"]) is not str or not lineage["onnxruntime_version"]
                 or lineage["onnxruntime_version"] != manifest["versions"]["onnxruntime"]
                 or any(not _sha256_text(lineage[key]) for key in (*LINEAGE_IDENTITIES, *LINEAGE_FILES))
                 or any(lineage[key] != manifest[key] for key in LINEAGE_IDENTITIES)
                 or not _sha256_text(manifest["workflow_fingerprint"])):
             raise ValueError("Placement calibration lineage must bind this candidate and calibration")
-        digest = _identity(manifest)
-        if manifest["ptq_placement_fingerprint"] != digest or markers != [digest]:
-            raise ValueError("Placement fingerprint must match the ONNX graph and complete manifest evidence")
         selected = manifest["selected_conv_nodes"]
         paths = manifest["selected_conv_paths"]
         if (type(selected) is not dict or type(paths) is not list or paths != sorted(selected)
@@ -323,7 +328,10 @@ def verify_placement_evidence(graph, manifest, *, expected_biases=None):
                                                                     or name in live for name in names)
                         or names[0] == names[1]):
                     raise ValueError("Omitted Q/DQ values, nodes and parameters must be absent")
-        _verify_selected(index, selected, {boundary.conv_node for boundary in boundaries}, expected_biases)
+        biases = _verify_selected(index, selected, {boundary.conv_node for boundary in boundaries}, expected_biases)
+        digest = _identity(manifest, biases)
+        if manifest["ptq_placement_fingerprint"] != digest or markers != [digest]:
+            raise ValueError("Placement fingerprint must match the ONNX graph, FP32 bias and manifest evidence")
     except BackendContractError:
         raise
     except (TypeError, KeyError, ValueError) as error:

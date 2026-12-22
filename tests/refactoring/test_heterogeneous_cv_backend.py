@@ -1,6 +1,9 @@
 """Real CPU ONNX Q/DQ round trip; no CUDA/TensorRT performance claim."""
 from dataclasses import replace
 import json
+from pathlib import Path
+from types import SimpleNamespace
+
 import numpy as np
 import pytest
 import torch
@@ -12,7 +15,7 @@ from fedcore.algorithm.heterogeneous.cv import (
     BlockRecipe, HeterogeneousGene, HeterogeneousGenotype, compile_genotype,
     execute_float_workflow, prepare_space)
 from fedcore.algorithm.low_rank.cv_execution import CVWorkflowSuccess
-from fedcore.algorithm.low_rank.grammar_execution import StructuralInvalid
+from fedcore.algorithm.low_rank.grammar_execution import ResourceFailure, StructuralInvalid
 from fedcore.algorithm.pruning.sparse.cv_channels import CifarResNet18
 
 
@@ -97,11 +100,46 @@ def test_real_compact_factor_conv_qdq_export_and_independent_reload(tmp_path):
     assert artifact.evidence["representation"]["channel_indices"][0] == list(result.model.channel_indices[0])
     with pytest.raises(BackendContractError, match="CIFAR"):
         loaded(np.zeros((9, 3, 32, 32), dtype=np.float32))
+    # A self-consistent subset of the manifest cannot hide quantized weights.
+    manifest_path = Path(artifact.manifest_path)
+    original = manifest_path.read_bytes()
+    paths = artifact.evidence["selected_conv_paths"]
+    selected = artifact.evidence["selected_conv_nodes"]
+    partial = {paths[0]: selected[paths[0]]}
+    swapped = {path: selected[other] for path, other in zip(paths, reversed(paths))}
+    for declared, bindings in ((paths, {}), (paths, partial), ([], {}), (paths[:1], partial), (paths, swapped)):
+        altered = dict(artifact.evidence, selected_conv_paths=declared, selected_conv_nodes=bindings,
+                       qdq_verified_nodes=[bindings[path] for path in sorted(bindings)])
+        manifest_path.write_text(json.dumps(altered, sort_keys=True), encoding="utf-8")
+        with pytest.raises(BackendContractError, match="coverage"):
+            artifact.load()
+    manifest_path.write_bytes(original)
     # The loader binds actual package bytes, not just a pre-existing in-memory session.
     with open(artifact.model_path, "ab") as stream:
         stream.write(b"changed")
     with pytest.raises(BackendContractError, match="changed"):
         artifact.load()
+
+
+def test_export_guards_snapshot_size_before_cloning(tmp_path, monkeypatch):
+    from fedcore.algorithm.low_rank import candidate_storage
+
+    model, calibration, workflow = fixture()
+    peak = workflow.space.structural_space.options.max_peak_bytes
+    rss = peak - 64 * 1024**2 - calibration.numel() * calibration.element_size() + 1
+    process = SimpleNamespace(memory_info=lambda: SimpleNamespace(rss=rss))
+    monkeypatch.setattr(candidate_storage.psutil, "Process", lambda pid: process)
+    clone = torch.Tensor.clone
+
+    def reject_snapshot(tensor, *args, **kwargs):
+        if tensor.data_ptr() == calibration.data_ptr():
+            pytest.fail("The calibration copy exceeds the remaining memory budget")
+        return clone(tensor, *args, **kwargs)
+
+    monkeypatch.setattr(torch.Tensor, "clone", reject_snapshot)
+    failure = export_onnx_qdq(model, calibration, workflow, tmp_path / "over-budget")
+    assert isinstance(failure, ResourceFailure) and failure.code == "ResourceLimitExceeded"
+    assert not (tmp_path / "over-budget").exists()
 
 
 def test_export_rejects_stale_calibration_and_missing_float_provenance(tmp_path):

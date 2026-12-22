@@ -140,6 +140,7 @@ def test_export_validator_receives_private_calibration_snapshot(tmp_path, monkey
     calibration = torch.zeros(1, 3, 32, 32)
     expected = calibration.clone()
     workflow = SimpleNamespace(space=SimpleNamespace(structural_space=SimpleNamespace(
+        options=SimpleNamespace(max_peak_bytes=12 * 1024**3),
         calibration=SimpleNamespace(fingerprint=backend._calibration(calibration)))))
     observed = []
 
@@ -165,6 +166,7 @@ def test_mutation_between_initial_identity_read_and_clone_cannot_rebind_workflow
     real_identity = backend._calibration
     expected = real_identity(calibration)
     workflow = SimpleNamespace(space=SimpleNamespace(structural_space=SimpleNamespace(
+        options=SimpleNamespace(max_peak_bytes=12 * 1024**3),
         calibration=SimpleNamespace(fingerprint=expected))))
     reads = []
 
