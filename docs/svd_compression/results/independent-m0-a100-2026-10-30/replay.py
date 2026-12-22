@@ -10,77 +10,116 @@ import hashlib
 import json
 import math
 from pathlib import Path
+from tempfile import TemporaryDirectory
+from zipfile import ZipFile
 
 ROOT=Path(__file__).resolve().parent
 RAW=ROOT/'raw'
 
-def read(name):return json.loads((RAW/name).read_text(encoding='utf-8'))
 def sha(path):return hashlib.sha256(path.read_bytes()).hexdigest()
-def journal(name):
-    rows=[]
-    for number,line in enumerate((RAW/name).read_text().splitlines(),1):
-        try:rows.append(json.loads(line))
-        except json.JSONDecodeError as error:raise ValueError(f'{name}:{number}: torn evidence') from error
-    return rows
+
+
+def require(condition, detail):
+    if not condition:
+        raise ValueError(f'Invalid independent M0 evidence: {detail}')
+
+
+def verified_inputs(destination):
+    """Materialize only the pinned raw files. Never execute archived scripts."""
+    manifest = ROOT / 'manifest.json'
+    archive = ROOT / 'frozen-inputs.zip'
+    require(sha(manifest) == '36b658e06e57daeb60c9d81cf803890c26e8639109748c98065aeeb6274fde54', 'manifest.json')
+    require(sha(archive) == '104f02338cf6cd92efa856dc21b5e3caf90d6635a179fac7c8f8523f66c981b0', 'frozen-inputs.zip')
+    files = json.loads(manifest.read_bytes())['files']
+    stop = 'validation/user-requested-stop.json'
+    require(sha(ROOT / stop) == files[stop]['sha256'], stop)
+    require(not (RAW / 'global_seal.json').exists()
+            and not any(RAW.rglob('*.npz')) and not any(RAW.rglob('*.pt')), 'unexpected saved models')
+    with ZipFile(archive) as source:
+        for name, metadata in files.items():
+            if not name.startswith('raw/'):
+                continue
+            path = ROOT / name
+            data = path.read_bytes() if path.exists() else source.read(name)
+            require(len(data) == metadata['bytes'] and
+                    hashlib.sha256(data).hexdigest() == metadata['sha256'], name)
+            target = destination / name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(data)
+
 
 def audit():
+    with TemporaryDirectory() as work:
+        verified_inputs(Path(work))
+        return _audit(Path(work) / 'raw')
+
+
+def _audit(raw):
+    def read(name):return json.loads((raw/name).read_text(encoding='utf-8'))
+    def journal(name):
+        rows=[]
+        for number,line in enumerate((raw/name).read_text(encoding='utf-8').splitlines(),1):
+            try:rows.append(json.loads(line))
+            except json.JSONDecodeError as error:raise ValueError(f'{name}:{number}: torn evidence') from error
+        return rows
+
     packet=read('control/launch-packet.json');guard=read('control/series-1-budget-guard.json')
     closure=read('control/interruption-closure.json');budget=read('control/manual-export-budget.json')
     manifest=read('control/source-manifest.json');protocol=read('protocol.json')
     inventory=read('independent-file-inventory.json')['files']
     for name,meta in inventory.items():
-        path=RAW/name
-        assert path.resolve().is_relative_to(RAW.resolve()) and path.is_file(),name
-        assert sha(path)==meta['sha256'] and path.stat().st_size==meta['bytes'],name
-    for name,value in packet['external_files_sha256'].items():assert sha(RAW/'control'/name)==value,name
-    assert sha(RAW/'control/source-manifest.json')==packet['source_manifest_sha256']
-    assert manifest['source_commit']==packet['source_commit']=='a23bc9ecf43d05e468ecf40979a5425873772b18'
+        path=raw/name
+        require(path.resolve().is_relative_to(raw.resolve()) and path.is_file(), name)
+        require(sha(path)==meta['sha256'] and path.stat().st_size==meta['bytes'], name)
+    for name,value in packet['external_files_sha256'].items():require(sha(raw/'control'/name)==value, name)
+    require(sha(raw/'control/source-manifest.json')==packet['source_manifest_sha256'], 'source manifest checksum')
+    require(manifest['source_commit']==packet['source_commit']=='a23bc9ecf43d05e468ecf40979a5425873772b18', 'source revision')
     canonical=lambda obj:hashlib.sha256(json.dumps(obj,sort_keys=True,separators=(',',':'),allow_nan=False).encode()).hexdigest()
-    assert canonical(protocol)==manifest['protocol_sha256']==packet['protocol_sha256']
+    require(canonical(protocol)==manifest['protocol_sha256']==packet['protocol_sha256'], 'protocol digest')
     roles=read('workers/manifest/data_roles.json')
-    assert roles==read('workers/baseline_M1/data_roles.json')
+    require(roles==read('workers/baseline_M1/data_roles.json'), 'role assignments between workers')
     expected={'train':40000,'calibration':1000,'search_validation':4000,'report_validation':5000}
     seen=set()
     for name,count in expected.items():
-        values=roles[name];assert len(values)==len(set(values))==count
-        assert not seen.intersection(values);seen.update(values)
-    assert seen==set(range(50000)) and roles['seed']==140100
-    assert canonical(roles)==read('data_manifest.json')['roles_sha256']
+        values=roles[name];require(len(values)==len(set(values))==count, 'role cardinality')
+        require(not seen.intersection(values), 'disjoint roles');seen.update(values)
+    require(seen==set(range(50000)) and roles['seed']==140100, 'partition or seed')
+    require(canonical(roles)==read('data_manifest.json')['roles_sha256'], 'data role digest')
     master=journal('ledger.jsonl');worker=journal('workers/baseline_M1/ledger.jsonl')
     updates=[r for r in worker if r['event']=='baseline_update']
     epochs=[r for r in worker if r['event']=='baseline_epoch']
-    assert [r['update'] for r in updates]==list(range(1,len(updates)+1))
-    assert [r['epoch'] for r in epochs]==list(range(1,len(epochs)+1))
+    require([r['update'] for r in updates]==list(range(1,len(updates)+1)), 'update sequence')
+    require([r['epoch'] for r in epochs]==list(range(1,len(epochs)+1)), 'epoch sequence')
     for r in updates:
-        assert r['epoch']==(r['update']-1)//313+1
-        assert r['batch_index']==(r['update']-1)%313
-        assert r['rows']==(64 if r['batch_index']==312 else 128)
-        assert math.isfinite(r['cross_entropy']) and r['cross_entropy']>=0
-        assert r['model']=='M1'
-    assert all(r['updates']==313*r['epoch'] for r in epochs)
-    assert len(updates)==closure['confirmed_counts']['baseline_M1']['baseline_update']==3521
-    assert len(epochs)==11 and updates[-1]['epoch']==12
-    assert all(a['timestamp']<b['timestamp'] for a,b in zip(updates,updates[1:]))
+        require(r['epoch']==(r['update']-1)//313+1, 'update epoch')
+        require(r['batch_index']==(r['update']-1)%313, 'batch index')
+        require(r['rows']==(64 if r['batch_index']==312 else 128), 'batch rows')
+        require(math.isfinite(r['cross_entropy']) and r['cross_entropy']>=0, 'training loss')
+        require(r['model']=='M1', 'baseline id')
+    require(all(r['updates']==313*r['epoch'] for r in epochs), 'updates per epoch')
+    require(len(updates)==closure['confirmed_counts']['baseline_M1']['baseline_update']==3521, 'confirmed update count')
+    require(len(epochs)==11 and updates[-1]['epoch']==12, 'last epoch')
+    require(all(a['timestamp']<b['timestamp'] for a,b in zip(updates,updates[1:])), 'monotonic update times')
     event_counts=Counter(r['event'] for r in master+worker+journal('workers/manifest/ledger.jsonl'))
     for name in ('candidate_charged','recovery_update','latency_pair','evaluation_batch','evaluation_progress'):
-        assert event_counts[name]==0,name
-    assert not (RAW/'global_seal.json').exists() and not list(RAW.rglob('*.npz')) and not list(RAW.rglob('*.pt'))
-    assert {r['worker'] for r in master if r['event']=='child_started'}=={'manifest','baseline'}
-    assert guard['returncode']==-15 and guard['within_authorized_window']
-    assert closure['remaining_live_owned_processes']==0
-    assert closure['new_numerical_launches']==0
-    assert budget['additional_numerical_launches']==0 and budget['manual_close_within_14_minutes'] and budget['within_original_8_hours']
-    assert not budget['outer_guard_covered_export']
+        require(event_counts[name]==0, name)
+    require(not (raw/'global_seal.json').exists() and not list(raw.rglob('*.npz')) and not list(raw.rglob('*.pt')), 'unexpected saved models')
+    require({r['worker'] for r in master if r['event']=='child_started'}=={'manifest','baseline'}, 'unexpected worker')
+    require(guard['returncode']==-15 and guard['within_authorized_window'], 'guard exit status or deadline')
+    require(closure['remaining_live_owned_processes']==0, 'unresolved child processes')
+    require(closure['new_numerical_launches']==0, 'unreported launch')
+    require(budget['additional_numerical_launches']==0 and budget['manual_close_within_14_minutes'] and budget['within_original_8_hours'], 'manual close budget')
+    require(not budget['outer_guard_covered_export'], 'incorrect guard coverage')
     supervision=journal('control/series-1-supervision.jsonl')
     multi=[r for r in supervision if r.get('gpu') is not None and len(r['gpu'])>1]
-    assert multi and multi[0]['elapsed_seconds']==closure['first_multiple_gpu_seconds']
-    assert len(multi)==closure['multiple_gpu_observations']==173
-    assert all(r['stop_reason'] is None for r in multi)
+    require(multi and multi[0]['elapsed_seconds']==closure['first_multiple_gpu_seconds'], 'first concurrent GPU observation')
+    require(len(multi)==closure['multiple_gpu_observations']==173, 'concurrent GPU observations')
+    require(all(r['stop_reason'] is None for r in multi), 'unexpected guard decision')
     preservation=read('control/postrun-preservation.json')
-    assert preservation['old_files_verified']==1762 and preservation['new_package_files_verified']==325 and preservation['new_wheel_verified']
+    require(preservation['old_files_verified']==1762 and preservation['new_package_files_verified']==325 and preservation['new_wheel_verified'], 'preservation receipt')
     installed=read('control/installed-checks-receipt.json')
-    assert installed['installed_cpu_checks_passed'] and installed['dependencies_match'] and not installed['gpu_started']
-    assert '468 passed' in (RAW/'control/installed-cpu-tests.log').read_text()
+    require(installed['installed_cpu_checks_passed'] and installed['dependencies_match'] and not installed['gpu_started'], 'CPU install receipt')
+    require('468 passed' in (raw/'control/installed-cpu-tests.log').read_text(encoding='utf-8'), 'CPU test log')
     launch=packet['launch_monotonic']
     progress={int(r['timestamp']-launch):r for r in updates}
     progress_rows=[{'seconds':r['timestamp']-launch,'minutes':(r['timestamp']-launch)/60,
@@ -118,8 +157,8 @@ def audit():
         'primary_panel_complete':False,'main_result_available':False,
         'preparation_checks':{'windows_main_passed':395,'windows_skipped':20,'windows_facade_passed':53,
             'installed_linux_passed':468,'modules':18}}
-    user_stop=json.loads((ROOT/'validation/user-requested-stop.json').read_text())
-    assert user_stop['remaining_live_owned_processes']==[] and user_stop['new_numerical_launches']==0
+    user_stop=json.loads((ROOT/'validation/user-requested-stop.json').read_text(encoding='utf-8'))
+    require(user_stop['remaining_live_owned_processes']==[] and user_stop['new_numerical_launches']==0, 'owner stop receipt')
     summary.update(cluster_stopped_by_user=True,cluster_stop_utc=user_stop['utc'])
     queries={}
     rows_by_id={'progress':progress_rows,'telemetry':telemetry_rows,'stages':phases,
@@ -140,7 +179,7 @@ def audit():
             'source':{'label':f'PR #140 · {relative}','kind':'local-experiment-evidence','classification':'observed',
                 'files':[f'results/independent-m0-a100-2026-10-30/raw/{path}' for path in source_files],
                 'executedAt':budget['export_closed_utc'],
-                'evidenceFlow':[{'title':'Источник '+str(i+1),'detail':path+'; SHA256 '+sha(RAW/path)} for i,path in enumerate(source_files)]+[
+                'evidenceFlow':[{'title':'Источник '+str(i+1),'detail':path+'; SHA256 '+sha(raw/path)} for i,path in enumerate(source_files)]+[
                     {'title':'Проверка','detail':'replay.py проверяет хеши, непрерывность SGD, непересечение ролей, отсутствие поиска и оценок; значения без моделей/CUDA.'}],
                 'caveats':['Серия прервана; частичное обучение не измеряет итоговое качество.',
                     'NVML использует PID хоста; прежняя проверка ошибочно отбрасывала недоступные PID.',
@@ -158,8 +197,13 @@ def audit():
         'generatedAt':user_stop['utc'],'status':'reviewed','filters':[],
         'report':{'asOf':'2026-10-30'},'queries':queries}
     dest=ROOT/'analysis';dest.mkdir(exist_ok=True)
-    (dest/'audit.json').write_text(json.dumps(summary,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
-    (dest/'reviewed-report.json').write_text(json.dumps(snapshot,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+    # The published snapshots used CRLF on Windows. Be byte-stable on Linux too.
+    expected = json.loads((ROOT / 'manifest.json').read_bytes())['files']
+    for name, value in (('audit.json', summary), ('reviewed-report.json', snapshot)):
+        serialized = json.dumps(value, ensure_ascii=False, indent=2) + '\n'
+        payload = serialized.replace('\n', '\r\n').encode('utf-8')
+        require(hashlib.sha256(payload).hexdigest() == expected['analysis/' + name]['sha256'], name)
+        (dest / name).write_bytes(payload)
     print(json.dumps(summary,ensure_ascii=False,indent=2))
     return summary
 

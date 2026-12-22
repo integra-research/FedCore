@@ -1,6 +1,6 @@
 # Независимые ResNet18/CIFAR-10: первая попытка прервана до поиска
 
-Дата: 30.10.2026. [PR #140](https://github.com/v1docq/FedCore/pull/140), issue [#99](https://github.com/v1docq/FedCore/issues/99). [Автономный HTML-отчёт](independent-m0-a100-report.html). Статус пакета: **реализация подготовлена; вычислительная серия прервана, основного сравнительного результата нет**.
+Дата: 30.10.2026. [PR #140](https://github.com/v1docq/FedCore/pull/140), issue [#99](https://github.com/v1docq/FedCore/issues/99). [Автономный HTML-отчёт](https://github.com/integra-research/FedCore/blob/8cfa54d2abdc1e56fc3dbbd457a06588fe4d6e52/docs/svd_compression/independent-m0-a100-report.html). Статус пакета: **реализация подготовлена; вычислительная серия прервана, основного сравнительного результата нет**.
 
 ## Результат
 
