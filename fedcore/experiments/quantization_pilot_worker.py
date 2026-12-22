@@ -32,7 +32,7 @@ from torch import nn
 from torch.nn import functional as F
 
 from fedcore.experiments.quantization_pilot_protocol import (
-    HARD_RSS, PATHS, PilotPlan, canonical_bytes, default_manifest, digest, file_hash, timing_summary, search_execution_summary)
+    HARD_RSS, PATHS, PilotPlan, canonical_bytes, default_manifest, digest, file_hash, timing_summary, search_execution_summary, timing_selection)
 from fedcore.experiments.quantization_pilot_guard import Limits, atomic_json
 from fedcore.algorithm.quantization import (
     quantize, QuantizationGraphRequest, OperatorRecipe, TransformSpec, Method,
@@ -486,21 +486,23 @@ def timing(plan, root, job, batch, threads, repeat, seconds, mode="single"):
         raise ValueError("Timing requires frozen selection")
     if batch not in (1, 128) or threads not in (1, 8) or repeat not in range(5):
         raise ValueError("Timing regime outside frozen protocol")
-    torch.set_num_threads(threads)
     if mode not in ("single", "aa", "ab"):
         raise ValueError("Unknown timing mode")
     if type(seconds) not in (int, float) or not math.isfinite(seconds) or not 0 < seconds <= plan.payload["job_seconds"]:
         raise ValueError("Timing must fit the frozen per-job cap")
+    required = (job, "dense32") if mode == "ab" else (job,)
+    selection_sha256, records = timing_selection(plan, root, required)
+    torch.set_num_threads(threads)
     result_path = root / "timing" / f"{job}-{mode}-b{batch}-t{threads}-r{repeat}.json"
     result_path.parent.mkdir(parents=True, exist_ok=True)
     if result_path.exists(): raise FileExistsError("Timing repeats cannot be replaced")
-    record = json.loads((root / "jobs" / (job+".json")).read_text())
+    record = records[job]
     import_rss = psutil.Process().memory_info().rss
     start_load = time.perf_counter(); model = load_artifact(root, record["artifact"])
     loaded_rss = psutil.Process().memory_info().rss; load_seconds = time.perf_counter()-start_load
     comparator = None
     if mode in ("aa", "ab"):
-        baseline = record if mode == "aa" else json.loads((root / "jobs" / "dense32.json").read_text())
+        baseline = record if mode == "aa" else records["dense32"]
         comparator = load_artifact(root, baseline["artifact"])
     x = torch.randn(batch, 64, generator=torch.Generator().manual_seed(990+batch))
     deadline = time.monotonic() + seconds; observed = []; control_observed = []; pairs = []; warmups = 0
@@ -527,7 +529,7 @@ def timing(plan, root, job, batch, threads, repeat, seconds, mode="single"):
                     (observed if label == "B" else control_observed).append(elapsed)
                     pair[label] = elapsed
                 pairs.append(pair)
-    result = {"job": job, "mode": mode, "batch": batch, "threads": threads, "repeat": repeat, "warmups_completed": warmups,
+    result = {"job": job, "selection_sha256": selection_sha256, "mode": mode, "batch": batch, "threads": threads, "repeat": repeat, "warmups_completed": warmups,
               "cold_seconds": cold, "load_seconds": load_seconds, "rss_after_import": import_rss,
               "rss_after_load": loaded_rss, "rss_load_delta": loaded_rss-import_rss,
               "timing_semantics": "single-request wall times, all per-forward decode/prepack included; RSS observer runs in guardian",

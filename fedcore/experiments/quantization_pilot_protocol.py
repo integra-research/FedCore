@@ -82,6 +82,29 @@ class PilotPlan:
         return cls.parse(json.loads(Path(path).read_text(encoding="utf-8-sig")))
 
 
+def timing_selection(plan, root, jobs):
+    # Hash the same bytes we inspect. The worker must load the frozen metadata
+    # even if a mutable job file is replaced after this check.
+    raw = (root / "selection.lock.json").read_bytes()
+    frozen = json.loads(raw)
+    if (frozen["manifest_sha256"] != plan.fingerprint
+            or [entry["job"] for entry in frozen["jobs"]] != plan.payload["jobs"]):
+        raise ValueError("Timing selection does not match the frozen manifest")
+    records = {entry["job"]: entry for entry in frozen["jobs"]}
+    for job in jobs:
+        if job not in records:
+            raise ValueError("Timing job not in frozen selection")
+        entry = records[job]
+        content = (root / "jobs" / (job + ".json")).read_bytes()
+        if hashlib.sha256(content).hexdigest() != entry["result_sha256"]:
+            raise ValueError("Timing job changed after freeze")
+        record = json.loads(content)
+        if (record.get("job") != job or record.get("manifest_sha256") != plan.fingerprint
+                or not entry["artifact"] or entry["artifact"] != record.get("artifact")):
+            raise ValueError("Timing artifact does not match the frozen job")
+    return hashlib.sha256(raw).hexdigest(), records
+
+
 def quantile(values, probability):
     if not values or any(type(v) not in (int, float) or not math.isfinite(v) or v < 0 for v in values):
         raise ValueError("Finite nonnegative observations required")

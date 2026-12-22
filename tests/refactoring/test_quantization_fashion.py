@@ -255,3 +255,59 @@ def test_paired_statistics_uses_paired_discordance():
     assert pair["mcnemar_exact_two_sided_p_exploratory"] == pytest.approx(1)
     directional = paired_correctness([False]*6, [True]*6, resamples=0)
     assert directional["mcnemar_exact_two_sided_p_exploratory"] == pytest.approx(2/64)
+
+
+def test_multi_m0_control_rejects_search_job_before_preparing_outputs(tmp_path, monkeypatch):
+    import sys
+    from fedcore.experiments import fashion_multim0_worker as multi
+
+    job = "svd_only__evo_101"
+    monkeypatch.setattr(sys, "argv", ["worker", "control", "--run-root", str(tmp_path),
+                        "--seed", "20261101", "--job", job, "--limits", "unused"])
+    with pytest.raises(ValueError, match="control job"):
+        multi.main()
+    plan = SimpleNamespace(payload={"jobs": [job]})
+    with pytest.raises(ValueError, match="Undeclared job"):
+        multi.w.run_job(plan, tmp_path, job, None)
+    assert not list(tmp_path.iterdir())
+
+
+@pytest.mark.parametrize("series,max_proposals", [("S1", 128), ("S2", 128), ("multi", 192)])
+def test_run_search_honors_frozen_proposals_and_excludes_late_pick(tmp_path, monkeypatch, series, max_proposals):
+    import torch
+    from fedcore.algorithm.low_rank import grammar_search
+    from fedcore.experiments import fashion_worker as worker
+    from fedcore.experiments.fashion_independent_worker import default_s2_manifest
+    from fedcore.experiments.fashion_comparison_plan import ComparisonPlan
+
+    payload = default_s2_manifest(COMMIT, HASHES, {}) if series == "S2" else default_manifest(COMMIT, HASHES)
+    comparison = None
+    if series == "multi":
+        comparison = ComparisonPlan()
+        payload["search"].update(max_proposals=192, evo_population=8)
+    plan = SimpleNamespace(payload=payload, fingerprint="fixture")
+    data = {"images": torch.zeros(2, 784, dtype=torch.uint8), "labels": torch.tensor([0, 1]),
+            "indices": {"C": torch.tensor([0]), "pick": torch.tensor([1])}}
+    (tmp_path / "trained.json").write_text("{}")
+    now = [0.]
+    monkeypatch.setattr(worker, "time", SimpleNamespace(perf_counter=lambda: now[0]))
+
+    class LateModel(torch.nn.Module):
+        def forward(self, inputs):
+            now[0] = 1000.
+            return torch.ones(len(inputs), 10)
+
+    def intercept(space, config, assessment, **kwargs):
+        assert config.max_proposals == max_proposals
+        assert config.max_evaluations == 24
+        return {"finite_archive": []}
+
+    candidate = {"canonical_solution_id": "id", "artifact": {"physical_tensor_bytes": 1}, "search": {}}
+    monkeypatch.setattr(grammar_search, "run_grammar_search", intercept)
+    monkeypatch.setattr(worker, "select_archive_candidates", lambda *_: [candidate])
+    monkeypatch.setattr(worker, "load_artifact", lambda *_: LateModel())
+    selection, evidence = worker.run_search(plan, tmp_path, "evo_17", worker.make_source(), data, 1000,
+        worker.ResourceLedger(), 60., SimpleNamespace(remaining=lambda: 60.), initial_sampler=lambda *_: (),
+        comparison=comparison, space_name="svd_only" if comparison else None)
+    assert selection is None and not evidence["pick_candidates"]
+    assert evidence["pick_failures"][0]["type"] == "TimeoutError"

@@ -3,7 +3,7 @@ import json
 from pathlib import Path
 
 from fedcore.experiments.quantization_pilot_guard import atomic_json
-from fedcore.experiments.quantization_pilot_protocol import quantile, file_hash, search_execution_summary
+from fedcore.experiments.quantization_pilot_protocol import quantile, file_hash, search_execution_summary, timing_selection
 
 
 def analyze(plan, root):
@@ -27,6 +27,12 @@ def analyze(plan, root):
                      "selection": result.get("selection"), "closed_test": closed["jobs"].get(job),
                      "failure": result.get("failure", result.get("exception", engine["search_reason"])), "result_sha256": file_hash(path)})
     profiles = [json.loads(p.read_text()) for p in sorted((root / "timing").glob("*.json"))] if (root / "timing").exists() else []
+    selection_sha256 = None
+    if profiles and (root / "selection.lock.json").is_file():
+        timed_jobs = {profile["job"] for profile in profiles}
+        if any(profile.get("mode") == "ab" for profile in profiles):
+            timed_jobs.add("dense32")
+        selection_sha256, _ = timing_selection(plan, root, timed_jobs)
     timing = []
     for job in plan.payload["jobs"]:
         for batch in (1, 128):
@@ -35,7 +41,9 @@ def analyze(plan, root):
                 aa = [p for p in profiles if p["job"] == "dense32" and p.get("mode") == "aa" and p["batch"] == batch and p["threads"] == threads]
                 ab = [p for p in relevant if p.get("mode") == "ab"]
                 single = [p for p in relevant if p.get("mode") == "single"]
-                complete = (len(aa) == 5 and all(p.get("aa_passed") for p in aa) and len(ab) == 5
+                complete = (selection_sha256 is not None
+                            and all(p.get("selection_sha256") == selection_sha256 for p in aa + ab)
+                            and len(aa) == 5 and all(p.get("aa_passed") for p in aa) and len(ab) == 5
                             and all(p["summary"]["p95_eligible"] and p["control_summary"]["p95_eligible"] for p in ab))
                 timing.append({"job": job, "batch": batch, "threads": threads, "aa_processes": len(aa), "ab_processes": len(ab),
                                "single_processes": len(single), "strict_speed_claim_eligible": complete,

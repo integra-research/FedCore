@@ -14,7 +14,7 @@ from .quantization_pilot_guard import Limits, atomic_json
 
 def model_plan(root, seed):
     payload = json.loads((root/'manifest.json').read_text())
-    if payload['model']['seed'] != seed or payload['search']['evaluations'] != 24:
+    if payload['model']['seed'] != seed or payload['search']['evaluations'] != 24 or payload['search']['max_proposals'] != 192:
         raise ValueError('Unexpected frozen multi-M0 configuration')
     return SimpleNamespace(payload=payload, fingerprint=digest(payload))
 
@@ -23,7 +23,10 @@ def main():
     p=argparse.ArgumentParser();p.add_argument('stage',choices=['init','train','control','search','freeze','test'])
     p.add_argument('--run-root',required=True);p.add_argument('--seed',type=int,required=True)
     p.add_argument('--job');p.add_argument('--space');p.add_argument('--limits',required=True)
-    args=p.parse_args();top=Path(args.run_root);w.require_guard(top)
+    args = p.parse_args()
+    if args.stage == 'control' and args.job not in CONTROLS:
+        raise ValueError('The control stage requires a declared control job')
+    top=Path(args.run_root);w.require_guard(top)
     limits=Limits.read(args.limits)
     torch.set_num_threads(8);torch.set_num_interop_threads(1)
     cfg=json.loads((top/'SERIES.json').read_text());design=ComparisonPlan()

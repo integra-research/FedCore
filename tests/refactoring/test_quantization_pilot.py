@@ -223,3 +223,71 @@ def test_worker_classifies_failed_search_as_partial_without_discarding_artifact(
     assert result["artifact"] == metadata
     assert result["artifact_status"] == "verified_finite_roundtrip"
     assert result["search_completed"] is False and result["search_status"] == "failed"
+
+
+def _frozen_timing_fixture(root):
+    from fedcore.experiments.quantization_pilot_guard import atomic_json
+    from fedcore.experiments.quantization_pilot_worker import freeze_selection
+
+    plan = PilotPlan.parse(default_manifest(COMMIT))
+    for job in plan.payload["jobs"]:
+        artifact = {"checkpoint": job + ".pt", "sha256": "a" * 64}
+        atomic_json(root / "jobs" / (job + ".json"),
+                    {"job": job, "status": "succeeded", "manifest_sha256": plan.fingerprint,
+                     "artifact": artifact})
+    freeze_selection(plan, root)
+    return plan
+
+
+@pytest.mark.parametrize("changed", ["ptq4", "dense32"])
+def test_timing_rejects_replaced_job_before_loading_either_artifact(tmp_path, monkeypatch, changed):
+    from fedcore.experiments import quantization_pilot_worker as worker
+
+    plan = _frozen_timing_fixture(tmp_path)
+    jobs = tmp_path / "jobs"
+    (jobs / (changed + ".json")).write_bytes((jobs / "svd.json").read_bytes())
+    monkeypatch.setattr(worker, "load_artifact", lambda *_: pytest.fail("unverified artifact loaded"))
+    with pytest.raises(ValueError, match="changed after freeze"):
+        worker.timing(plan, tmp_path, "ptq4", 1, 1, 0, 1., "ab")
+    assert not (tmp_path / "timing").exists()
+
+
+def test_timing_records_selection_and_loads_only_frozen_artifacts(tmp_path, monkeypatch):
+    import torch
+    from fedcore.experiments import quantization_pilot_worker as worker
+
+    plan = _frozen_timing_fixture(tmp_path)
+    loaded = []
+    times = iter((0., 2.))
+    monkeypatch.setattr(worker, "time", SimpleNamespace(monotonic=lambda: next(times), perf_counter=lambda: 0.))
+    monkeypatch.setattr(worker, "load_artifact", lambda _, artifact: loaded.append(artifact["checkpoint"]))
+    monkeypatch.setattr(worker, "forward", lambda *_: torch.zeros(1, 10))
+    monkeypatch.setattr(torch, "set_num_threads", lambda _: None)
+    result = worker.timing(plan, tmp_path, "ptq4", 1, 1, 0, 1., "ab")
+    assert result["selection_sha256"] == worker.file_hash(tmp_path / "selection.lock.json")
+    assert loaded == ["ptq4.pt", "dense32.pt"]
+
+
+@pytest.mark.parametrize("binding", ["correct", "stale", "missing"])
+def test_strict_timing_admission_requires_profiles_from_same_freeze(tmp_path, binding):
+    from fedcore.experiments.quantization_pilot_analysis import analyze
+    from fedcore.experiments.quantization_pilot_guard import atomic_json
+    from fedcore.experiments.quantization_pilot_protocol import file_hash
+
+    plan = _frozen_timing_fixture(tmp_path)
+    lock = file_hash(tmp_path / "selection.lock.json")
+    for mode, job in [("aa", "dense32"), ("ab", "ptq4")]:
+        for repeat in range(5):
+            profile = dict(job=job, mode=mode, batch=1, threads=1, repeat=repeat, selection_sha256=lock,
+                           summary={"p95_eligible": True}, control_summary={"p95_eligible": True},
+                           aa_passed=True, median_time_ratio_A_over_B=1.5)
+            if repeat == 4 and mode == "aa":
+                if binding == "missing":
+                    del profile["selection_sha256"]
+                elif binding == "stale":
+                    profile["selection_sha256"] = "0" * 64
+            atomic_json(tmp_path / "timing" / f"{job}-{mode}-b1-t1-r{repeat}.json", profile)
+    rows = analyze(plan, tmp_path)["timing"]
+    row = next(r for r in rows if r["job"] == "ptq4" and r["batch"] == r["threads"] == 1)
+    assert row["strict_speed_claim_eligible"] is (binding == "correct")
+    assert row["median_speedup"] == (1.5 if binding == "correct" else None)

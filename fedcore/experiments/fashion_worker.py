@@ -161,6 +161,8 @@ def evaluate(model, images, labels, ids, *, reference_predictions=None, batch_si
         result["m0_agreement"] = float((predicted == torch.as_tensor(reference_predictions)).double().mean())
     if retain_predictions:
         result.update(predictions=predicted.tolist(), correct=correct.tolist())
+    if deadline is not None and time.perf_counter() >= deadline:
+        raise TimeoutError("Full evaluation exceeded frozen deadline")
     return result
 
 
@@ -337,7 +339,7 @@ def run_search(plan, root, job, source, data, budget, ledger, seconds, limits, *
     adapter = replace(QUANTIZATION_GRAMMAR_ADAPTER, generate=prefix_sample, context_guard=context_guard)
     config = GrammarSearchConfig(seed=seed, population_size=evaluations if random_panel else population,
         generations=1 if random_panel else evaluations, max_evaluations=evaluations,
-        max_seconds=max(.001, local_deadline-time.perf_counter()), max_proposals=max(128, evaluations*8))
+        max_seconds=max(.001, local_deadline-time.perf_counter()), max_proposals=plan.payload["search"]["max_proposals"])
     start = time.perf_counter()
     result = run_grammar_search(space, config, assessment, fitness_context=context, grammar_adapter=adapter,
         initial_genotypes=initial, strict_deadline=True,
@@ -383,8 +385,8 @@ def run_search(plan, root, job, source, data, budget, ledger, seconds, limits, *
 
 
 def run_job(plan, root, job, limits, *, initial_sampler=unique_initial):
-    if job not in plan.payload["jobs"]:
-        raise ValueError("Undeclared job")
+    if job not in plan.payload["jobs"] or job not in CONTROLS + SEARCH_JOBS:
+        raise ValueError("Undeclared job for the single-model worker")
     path = root/"jobs"/(job+".json"); path.parent.mkdir(parents=True, exist_ok=True)
     if path.exists() or (root/"selection.lock.json").exists():
         raise FileExistsError("Jobs cannot be replaced or added after selection freeze")
