@@ -18,6 +18,6 @@ out={"evidence_version":"v2_moment_underflow","baseline_head":"50f1cdf51b9f65ea8
 out["results"]={name:json.loads((root/name).read_text(encoding="utf-8")) for name in ["verify_ldl_results.json","verify_formats_lplr_results.json","verify_tender_results.json","verify_public_extremes_results.json","verify_moment_underflow_results.json"]}
 ldl=out["results"]["verify_ldl_results.json"]
 out["all_passed"]=all(r["exit_code"]==0 for r in runs) and ldl["ldl_passed"]==ldl["ldl_total"] and ldl["ldlq_passed"]==len(ldl["ldlq_checks"]) and all(r["passed"]==r["total"] for r in out["results"].values() if "passed" in r)
-(root/"final_verification.json").write_text(json.dumps(out,indent=2),encoding="utf-8")
+(root/"final_verification.json").write_text(json.dumps(out,indent=2,allow_nan=False),encoding="utf-8")
 print(json.dumps({"runs":runs,"totals":{"ldl":[out["results"]["verify_ldl_results.json"]["ldl_passed"],out["results"]["verify_ldl_results.json"]["ldl_total"]],"ldlq":[out["results"]["verify_ldl_results.json"]["ldlq_passed"],20],**{name:[result["passed"],result["total"]] for name,result in out["results"].items() if "passed" in result}},"sha256":out["sha256"]},indent=2))
 raise SystemExit(0 if out["all_passed"] else 1)

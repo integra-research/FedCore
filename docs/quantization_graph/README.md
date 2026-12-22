@@ -1,5 +1,19 @@
 # Граф квантования CPU Linear
 
+## Как проверить установленный пакет
+
+Оба отчёта от 27 октября 2026 года, [validation.json](results/validation.json) и [installed_package.json](results/installed_package.json), относятся к [архивной сборке](https://github.com/integra-research/FedCore/tree/c70d37914b152fd6d8886c4e692e4c8355ed05c2/docs/quantization_graph/results). Для [grammar_search.py](https://github.com/integra-research/FedCore/blob/c70d37914b152fd6d8886c4e692e4c8355ed05c2/fedcore/algorithm/low_rank/grammar_search.py) в них записан SHA-256 исходных байтов с окончаниями строк CRLF. После интеграции файл изменился. Старые контрольные суммы служат только для проверки исходной сборки.
+
+Для сверки текущей сборки установите wheel в отдельный каталог. Из каталога вне рабочей копии выполните команду, подставив свои пути.
+
+~~~sh
+python -I /checkout/docs/quantization_graph/verify_installed.py /install-target --sources-only
+~~~
+
+Проверка сравнивает байты модулей в установленном пакете с текущей рабочей копией. Она не запускает обучение или поиск. Режим без параметра `--sources-only` дополнительно выполняет демонстрационный пример. Новый отчёт появится в каталоге `build` и сохранит исходные результаты в неизменном виде.
+
+В [численной проверке](review20261027/math/final_verification.json) переполнение элемента исходной матрицы Грама обозначено строкой `"Infinity"`. Значение вычисленного второго момента и статус проверки сохранены. [Исходная запись](https://github.com/integra-research/FedCore/blob/c70d37914b152fd6d8886c4e692e4c8355ed05c2/docs/quantization_graph/review20261027/math/final_verification.json) доступна в архиве.
+
 Публичная точка входа — `fedcore.algorithm.quantization.quantize`. Она принимает `QuantizationGraphRequest` для сжатия либо `QuantizationProgram` для сжатия с восстановлением или региональным PTQ/QAT. Результат публикуется после сохранения, загрузки и проверки физического хранения; при наличии общего входного тензора проверяется также выход всей модели. Ожидаемые отказы возвращаются как `StructuralInvalid`, `NumericalFailure`, `ResourceFailure` или `CallbackFailure`.
 
 ```python

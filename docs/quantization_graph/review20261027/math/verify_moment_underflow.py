@@ -26,7 +26,9 @@ rows=torch.tensor([[1e154,small],[1e154,-small],[1e154,small],[1e154,-small]],dt
 raw_gram=rows.T@rows
 h=input_second_moment(rows,2)
 good=bool(torch.isfinite(h).all()) and float(h[0,0])==1e308 and float(h[1,1])==correct and torch.equal(h[torch.isfinite(raw_gram)],(raw_gram/len(rows))[torch.isfinite(raw_gram)])
-record("overflow_and_tiny_same_gram",good,raw_gram=raw_gram.tolist(),actual=h.tolist())
+record("overflow_and_tiny_same_gram",good,raw_gram=[
+    ["Infinity" if value == math.inf else value for value in row] for row in raw_gram.tolist()
+],actual=h.tolist())
 minimum=float.fromhex("0x0.0000000000001p-1022")
 rows=torch.tensor([[1e154,0.],[minimum,1e154],[0.,0.],[0.,0.]],dtype=torch.float64)
 h=input_second_moment(rows,2)
@@ -47,6 +49,6 @@ for seed in range(20):
 record("finite_legacy_entries_bitwise_20_matrices",ordinary)
 path=Path(__file__).resolve()
 out={"passed":sum(c["passed"] for c in checks),"total":len(checks),"checks":checks,"sha256_matrix_transforms":hashlib.sha256(Path("fedcore/algorithm/quantization/matrix_transforms.py").read_bytes()).hexdigest()}
-path.with_name("verify_moment_underflow_results.json").write_text(json.dumps(out,indent=2),encoding="utf-8")
-print(json.dumps(out,indent=2))
+path.with_name("verify_moment_underflow_results.json").write_text(json.dumps(out,indent=2,allow_nan=False),encoding="utf-8")
+print(json.dumps(out,indent=2,allow_nan=False))
 raise SystemExit(0 if out["passed"]==out["total"] else 1)

@@ -23,7 +23,9 @@ and B=0.5 S0. Every method uses the same loaded checkpoint. Controls are Dense32
 Both search arms call the same run_grammar_search with QUANTIZATION_GRAMMAR_ADAPTER. Each pair
 uses search seed 17, 29 or 43. Random draws 24 unique initial genotypes, including the exact four
 used to initialize Evo; Evo has population four and 24 generation cap. Both charge 24 assessments
-including failures and cap proposals at 128. Search time is at most 600 seconds, including preparation;
+including failures and cap proposals at 128 for each single-M0 search (S1 and S2).
+The separate [multi-M0 protocol](quantization_graph/quantization-fashion-multim0-protocol.md)
+allows 192 proposals per search with its own manifest. Search time is at most 600 seconds, including preparation;
 Vpick has a separate common 300-second cap and remains inside the global deadline.
 Search must start only when the orchestrator has enough remaining time for a complete pair and reporting.
 

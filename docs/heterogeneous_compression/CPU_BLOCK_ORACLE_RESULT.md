@@ -63,7 +63,7 @@
 
 Проверки: 86 тестов арифметики и связанных контрактов, затем 14 отдельных тестов наблюдателя. Включены независимая корреляция на Python-целых с Hypothesis, граничные значения INT8, знаковые половины шага, ориентация ядра, padding, порядок bias и короткая проверка дерева настоящих CPU-процессов. Независимый аудит подтвердил численные результаты, хеши, воспроизводимость и ограниченность выводов.
 
-[Анализ](validation/cpu-block-oracle-2026-11-05/ANALYSIS.json), [хеши всех 59 массивов](validation/cpu-block-oracle-2026-11-05/ARRAYS.json), исходные квитанции и [проверки](validation/cpu-block-oracle-2026-11-05/VALIDATION.json) находятся в репозитории. Полный архив двух запусков сохранён вне Git: 98 436 248 байт, SHA-256 `fff96d7659e721c7ff5238dd0480d8469226cd05d54c8d860cf34bb80c732df8`.
+[Анализ](https://github.com/integra-research/FedCore/blob/f9567f960fce9ab5698ca3d89db812e4267868ec/docs/heterogeneous_compression/validation/cpu-block-oracle-2026-11-05/ANALYSIS.json), [хеши всех 59 массивов](https://github.com/integra-research/FedCore/blob/f9567f960fce9ab5698ca3d89db812e4267868ec/docs/heterogeneous_compression/validation/cpu-block-oracle-2026-11-05/ARRAYS.json), исходные квитанции и [проверки](https://github.com/integra-research/FedCore/blob/f9567f960fce9ab5698ca3d89db812e4267868ec/docs/heterogeneous_compression/validation/cpu-block-oracle-2026-11-05/VALIDATION.json) находятся в репозитории. Полный архив двух запусков сохранён вне Git: 98 436 248 байт, SHA-256 `fff96d7659e721c7ff5238dd0480d8469226cd05d54c8d860cf34bb80c732df8`.
 
 ## Следующий этап интеграции
 

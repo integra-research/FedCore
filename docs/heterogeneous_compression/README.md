@@ -4,7 +4,9 @@
 
 Утверждённая постановка и бюджет: [PLAN_EVO_ONLY.md](PLAN_EVO_ONLY.md).
 
-02.12.2026 завершён пакет #99 на CPU и оценены 11 пакетов ResNet18 на Vsearch. Наименьший принятый пакет прунинг→SVD→PTQ занимает 15,0% размера исходного ONNX при Top-1 93,375%. Допуск к поиску остался закрыт из-за незавершённого Q-only. [Протокол Windows](LOCAL_EXECUTION.md), [отчёт](LOCAL_CPU_RTX4080_RESULT.md), [архивный HTML](https://github.com/v1docq/FedCore/blob/f9567f960fce9ab5698ca3d89db812e4267868ec/docs/heterogeneous_compression/local-cpu-rtx4080-report.html).
+02.12.2026 завершён пакет #99 на CPU и оценены 11 пакетов ResNet18 на Vsearch. Наименьший принятый пакет прунинг→SVD→PTQ занимает 15,0% размера исходного ONNX при Top-1 93,375%. Допуск к поиску остался закрыт из-за незавершённого Q-only. [Протокол Windows](LOCAL_EXECUTION.md), [отчёт](LOCAL_CPU_RTX4080_RESULT.md), [архивный HTML](https://github.com/integra-research/FedCore/blob/f9567f960fce9ab5698ca3d89db812e4267868ec/docs/heterogeneous_compression/local-cpu-rtx4080-report.html).
+
+При загрузке пакетов `heterogeneous_deployment_v2` проверка размещения теперь охватывает исходные байты смещений FP32 для выбранных свёрток. Старые пакеты v2 без этой привязки потребуют повторного экспорта из доверенной модели. Архивные результаты остаются доступными для чтения. Загрузка v1 сохраняется.
 
 Для ONNX Runtime доступна [явная политика размещения выходных Q/DQ](#размещение-выходных-qdq-в-ptq). Она прошла проверки на CPU, включая экспорт полной ResNet18 и загрузку прежнего пакета. Аппаратная приёмка Q-only остаётся открытой.
 

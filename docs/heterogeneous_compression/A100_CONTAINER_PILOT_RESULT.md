@@ -12,7 +12,7 @@
 | Начатые и завершённые SGD | 0 |
 | Вычислительные GPU-процессы после завершения | 0 |
 
-Полный архив сохранён отдельно от Git. Его SHA-256 — `93141b024eb2f08ce76920fadac869a1327e98ebaceea02b131a9ff8d9b5c343`. В `validation/container-2026-11-04` находятся исходные квитанции, сводка и протоколы проверок. Связь строки NVML с worker подтверждалась временной корреляцией и рукопожатием, с отметкой `host_pid_identity_proven=false`.
+Полный архив сохранён отдельно от Git. Его SHA-256 — `93141b024eb2f08ce76920fadac869a1327e98ebaceea02b131a9ff8d9b5c343`. В [`validation/container-2026-11-04`](https://github.com/integra-research/FedCore/tree/f9567f960fce9ab5698ca3d89db812e4267868ec/docs/heterogeneous_compression/validation/container-2026-11-04) находятся исходные квитанции, сводка и протоколы проверок. Связь строки NVML с worker подтверждалась временной корреляцией и рукопожатием, с отметкой `host_pid_identity_proven=false`.
 
 ## Причина отказа и исправление
 
