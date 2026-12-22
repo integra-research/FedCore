@@ -102,6 +102,10 @@ def training_identity(batches):
 
 def check_quantization_program(model,program,*,calibration=None,training_batches=()):
     if type(program) is not QuantizationProgram:return ValidationFailure((Violation('InvalidProgram','program','Typed program required'),))
+    if program.recovery is not None and type(program.recovery) is not RecoveryStageSpec:
+        return ValidationFailure((Violation('InvalidRecoveryPlan', 'recovery', 'RecoveryStageSpec required'),))
+    if program.backend is not None and type(program.backend) is not BackendStageSpec:
+        return ValidationFailure((Violation('InvalidBackendPlan', 'backend', 'BackendStageSpec required'),))
     plan=check_quantization_graph(model,program.compression,calibration=calibration)
     if isinstance(plan,ValidationFailure):return plan
     errors=[];stages=['checked_process_dag','apply_replacements','export_verified']

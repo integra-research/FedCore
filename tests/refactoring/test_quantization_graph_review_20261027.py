@@ -424,3 +424,108 @@ def test_context_invalidation_latches_even_if_trace_restores_source_at_stop():
         calibration=None,evaluate=lambda _:0.,initial_genotypes=(initial,),trace_callback=trace)
     assert torch.equal(model[0].weight,original)
     assert result['status']=='failed' and not result['best_genotypes'] and not result['finite_archive']
+
+
+@pytest.mark.parametrize('spec', [TransformSpec(Method.TENDER), TransformSpec(Method.CALDERA, rank=1)])
+def test_calibrated_operator_requires_rows_at_graph_check(spec):
+    from fedcore.algorithm.quantization.graph_execution import check_quantization_graph
+
+    model = nn.Sequential(nn.Linear(2, 2))
+    request = QuantizationGraphRequest((OperatorRecipe('0', spec),))
+    for result, kind in [(check_quantization_graph(model, request), ValidationFailure),
+                         (quantize(model, request), StructuralInvalid)]:
+        assert isinstance(result, kind)
+        assert any(v.code == 'MissingCalibration' for v in result.violations)
+
+
+def test_caldera_preflight_accounts_for_wide_input_gram():
+    from fedcore.algorithm.quantization.graph_execution import check_quantization_graph
+
+    request = QuantizationGraphRequest((OperatorRecipe('0', TransformSpec(Method.CALDERA, rank=1)),),
+                                       max_peak_bytes=16 * 1024**2)
+    result = check_quantization_graph(nn.Sequential(nn.Linear(8192, 1)), request,
+                                      calibration=torch.ones(2, 8192))
+    assert isinstance(result, ValidationFailure)
+    assert any(v.code == 'PeakBudget' for v in result.violations)
+
+
+def test_shared_tender_layer_observes_both_inputs():
+    layer = nn.Linear(2, 2, bias=False).double()
+    with torch.no_grad():
+        layer.weight.copy_(10 * torch.eye(2))
+    rows = torch.tensor([[1., 2.], [3., 4.]], dtype=torch.float64)
+    request = QuantizationGraphRequest((OperatorRecipe('0', TransformSpec(Method.TENDER)),))
+    result = quantize(nn.Sequential(layer, layer), request, calibration=rows)
+    assert isinstance(result, ExportVerifiedArtifact), result
+    assert result.model[0] is result.model[1]
+    expected = TenderLinear.calibrate(layer.weight.detach(), None, torch.cat((rows, 10 * rows)))
+    torch.testing.assert_close(result.model[0].centers, expected.centers, atol=0, rtol=0)
+
+
+@pytest.mark.parametrize('slot,stage,spec', [
+    ('recovery', BackendStageSpec('static', ('0',)), TransformSpec(Method.DENSE)),
+    ('backend', RecoveryStageSpec(('0',)), TransformSpec(Method.DSVD, rank=1)),
+])
+def test_program_rejects_swapped_stage_before_compression(monkeypatch, slot, stage, spec):
+    from fedcore.algorithm.quantization import program as api
+
+    model = nn.Sequential(nn.Linear(2, 2))
+    x = torch.ones(3, 2)
+    batches = ((x, x),)
+    program = QuantizationProgram(QuantizationGraphRequest((OperatorRecipe('0', spec),)),
+                                  training_fingerprint=training_identity(batches), **{slot: stage})
+    monkeypatch.setattr(api, 'compress_quantization_graph', lambda *_a, **_kw: pytest.fail('compressed'))
+    assert isinstance(check_quantization_program(model, program, calibration=x,
+                                                training_batches=batches), ValidationFailure)
+    assert isinstance(quantize(model, program, calibration=x, training_batches=batches), StructuralInvalid)
+
+
+@pytest.mark.parametrize('base,correction,bias,expected', [
+    (2.**1023, 2.**1023, -2.**1023, 2.**1023),
+    (2.**56, 1., -2.**56, 1.),
+    (1., -2.**56, 2.**56, 1.),
+    (-2.**1023, -2.**1023, 2.**1023, -2.**1023),
+])
+def test_sum_operator_cancels_either_branch_against_bias(base, correction, bias, expected):
+    spec = QuantizedTensorSpec(2)
+    dense = PortableQuantizedLinear.from_weight(torch.tensor([[base]], dtype=torch.float64),
+        torch.tensor([bias], dtype=torch.float64), spec=spec)
+    factors = PortableQuantizedFactorLinear.from_factors(torch.tensor([[correction]], dtype=torch.float64),
+        torch.ones(1, 1, dtype=torch.float64), left_spec=spec, right_spec=spec)
+    result = QuantizedSumLinear(dense, factors)(torch.ones(1, 1, dtype=torch.float64))
+    assert result.item() == expected
+
+
+@pytest.mark.parametrize('with_program', [False, True])
+def test_search_enforces_request_rss_during_evaluation_and_restores_ledger(monkeypatch, with_program):
+    from fedcore.algorithm.quantization import resources
+
+    model = nn.Sequential(nn.Linear(2, 2))
+    x = torch.ones(2, 2)
+    batches = ((x, x),)
+    stage = RecoveryStageSpec(('0',), steps=1) if with_program else None
+    spec = TransformSpec(Method.DSVD, rank=1) if with_program else TransformSpec(Method.DENSE)
+    limit = 1024**3
+    space = prepare_quantization_space(model, {'0': (spec,)}, calibration=x, evaluation_context='bounded',
+                                       max_peak_bytes=limit, training_choices=(stage,), training_batches=batches)
+    ledger = ResourceLedger()
+    owner = ledger.budgets
+    rss = [100 * 1024**2]
+    monkeypatch.setattr(resources.psutil, 'Process', lambda *a, **kw:
+                        SimpleNamespace(memory_info=lambda: SimpleNamespace(rss=rss[0])))
+
+    def evaluate(_):
+        rss[0] = 2 * limit
+        return 0.
+
+    initial = generate_genotype(space)
+    config = GrammarSearchConfig(population_size=2, generations=1, max_evaluations=2,
+                                 max_seconds=30, max_proposals=6)
+    events = []
+    result = run_quantization_search(model, space, config, calibration=x, evaluate=evaluate, ledger=ledger,
+        trace_callback=events.append, training_batches=batches, initial_genotypes=(initial, initial))
+    evaluated = [e for e in events if e['event'] == 'evaluated']
+    assert evaluated and rss[0] == 2 * limit
+    assert all(e['failure_details']['code'] == 'ResourceLimitExceeded' for e in evaluated)
+    assert not result['finite_archive'] and not result['best_genotypes']
+    assert ledger.budgets is owner

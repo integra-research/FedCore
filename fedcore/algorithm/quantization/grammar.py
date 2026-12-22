@@ -252,15 +252,22 @@ def run_quantization_search(model,space,config,*,calibration,evaluate,ledger=Non
     def assessment(workflow):
         failure=context_guard()
         if failure is not None:return failure
-        try:ledger.checkpoint('search_assessment')
-        except StageBudgetExceeded as error:return error.failure
-        artifact=(execute_quantization_program(model,workflow.program,calibration=calibration,training_batches=training_batches,ledger=ledger,cache=cache)
-                  if workflow.program is not None else compress_quantization_graph(model,workflow.request,calibration=calibration,ledger=ledger,cache=cache))
-        if type(artifact) not in (ExportVerifiedArtifact,ProgramArtifact):return artifact
-        quality=evaluate(artifact.model)
-        try:ledger.checkpoint('search_assessment_complete')
-        except StageBudgetExceeded as error:return error.failure
-        return GrammarFitness(float(quality),float(artifact.storage_bytes))
+        try:
+            with ledger.limit_rss(space.max_peak_bytes):
+                ledger.checkpoint('search_assessment')
+                if workflow.program is not None:
+                    artifact = execute_quantization_program(model, workflow.program, calibration=calibration,
+                        training_batches=training_batches, ledger=ledger, cache=cache)
+                else:
+                    artifact = compress_quantization_graph(model, workflow.request, calibration=calibration,
+                        ledger=ledger, cache=cache)
+                if type(artifact) not in (ExportVerifiedArtifact, ProgramArtifact):
+                    return artifact
+                quality = evaluate(artifact.model)
+                ledger.checkpoint('search_assessment_complete')
+                return GrammarFitness(float(quality), float(artifact.storage_bytes))
+        except StageBudgetExceeded as error:
+            return error.failure
     result=run_grammar_search(space,config,assessment,fitness_context=space.evaluation_context,
         grammar_adapter=replace(QUANTIZATION_GRAMMAR_ADAPTER,context_guard=context_guard),strict_deadline=True,
         trace_callback=trace_callback,initial_genotypes=initial_genotypes)

@@ -90,6 +90,10 @@ class QuantizedSumLinear(nn.Module):
         wide=x.double()
         base=F.linear(wide,self.base.weight.decode())
         correction=F.linear(F.linear(wide,self.correction.right.decode()),self.correction.left.decode())
-        value=base+correction
-        if self.base.bias is not None:value=value+self.base.bias
-        return _output(value,x.dtype)
+        if self.base.bias is None:
+            return _output(base + correction, x.dtype)
+        # Cancel opposite extremes before adding the middle term. A fixed
+        # branch order may overflow or lose a small residual before cancellation.
+        terms = torch.stack((base, correction, self.base.bias.expand_as(base)))
+        low, middle, high = terms.sort(dim=0).values
+        return _output((low + high) + middle, x.dtype)

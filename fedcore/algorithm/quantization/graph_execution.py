@@ -107,6 +107,9 @@ def check_quantization_graph(model, request, *, calibration=None):
             if failure is not None:
                 errors.extend(failure.violations)
                 continue
+            if calibration is None and recipe.transform.method in (Method.CALDERA, Method.TENDER):
+                errors.append(Violation("MissingCalibration", recipe.path, "CALDERA/Tender require explicit input rows"))
+                continue
             aliases.append(scope)
             graphs.append(recipe_graph(recipe.transform))
             bias=layer.left.bias if ready else layer.bias
@@ -145,8 +148,6 @@ def _execute_quantization_graph(model, plan, *, calibration=None, ledger=None,ca
         # Frozen snapshots and current-student observations are explicit modes.
         rows = {}
         if any(r.transform.method in (Method.CALDERA, Method.TENDER) for r in plan.request.recipes):
-            if calibration is None:
-                return StructuralInvalid((Violation("MissingCalibration", "calibration", "CALDERA/Tender require explicit input rows"),))
             if isinstance(calibration, dict):
                 rows = {key: value.detach().clone() for key, value in calibration.items()}
             else:
