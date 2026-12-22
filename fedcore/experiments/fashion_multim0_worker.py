@@ -75,4 +75,3 @@ def main():
     print(json.dumps({'stage':args.stage,'seed':args.seed,'job':args.job,'status':result.get('status','complete')},allow_nan=False),flush=True)
 
 if __name__=='__main__':main()
-

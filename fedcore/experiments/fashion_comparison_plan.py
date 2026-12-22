@@ -79,4 +79,3 @@ def write_preparation(path, plan=ComparisonPlan()):
     target = Path(path)
     with target.open('x', encoding='utf-8') as stream:
         json.dump(plan.preparation_manifest(), stream, indent=2)
-
