@@ -296,7 +296,7 @@ def test_quality_uses_one_common_start_per_family_and_dense_gate_before_compress
         with torch.no_grad(): model.weight.add_(lr); model.bn.num_batches_tracked.add_(200)
         return {'updates':200,'lr':lr}
     def calibrate(model,*args):
-        with torch.no_grad(): model.bn.num_batches_tracked.fill_(8); model.bn.running_mean.add_(.25)
+        simulate_calibration(model, torch)
     def evaluate(model,gpu,indices,*,label,**kwargs):
         events.append(('quality',label))
         prediction = output.bytes('predictions/'+label+'.npz',b'predictions')
@@ -349,6 +349,7 @@ def test_extra_BN_parameter_or_unrelated_buffer_mutation_fails_closed(tmp_path,m
     source,_ = save(model,None,label='M0_start',solution_id=module.recovery.FAMILIES[0][1],phase='start',deadline=100.)
     source['initial_checkpoint_sha256'] = source['sha256']
     def calibrate(model,*args):
+        simulate_calibration(model, torch)
         with torch.no_grad():
             if changed == 'parameters': model.weight.add_(1.)
             else: model.outside.add_(1.)
@@ -486,3 +487,29 @@ def test_public_run_wires_fixed_matrix_and_keeps_partial_update_evidence(tmp_pat
     assert report['official_test_access'] is report['search_performed'] is report['baseline_training_performed'] is False
     assert report['latency_sessions'] == 0 and report['automatic_retry'] is False
     assert (tmp_path/'out/report.json').is_file()
+
+
+def simulate_calibration(model, torch, *, reset=True, sizes=(128,) * 7 + (104,)):
+    if reset:
+        model.bn.reset_running_stats()
+    model.bn.momentum = None
+    model.bn.train()
+    with torch.no_grad():
+        for size in sizes:
+            model(torch.ones(size, 2, 2, 2))
+    model.eval()
+
+
+@pytest.mark.parametrize('reset,sizes', [
+    (True, ()), (True, (128,) * 7), (True, (128,) * 7 + (103,)), (False, (128,) * 7 + (104,)),
+])
+def test_extra_bn_rejects_missing_reset_or_incomplete_rows(monkeypatch, reset, sizes):
+    torch = pytest.importorskip('torch')
+    model = tiny_model(torch)
+    model.bn.num_batches_tracked.fill_(8)
+    monkeypatch.setattr(module, 'calibrate_bn', lambda model, *_:
+                        simulate_calibration(model, torch, reset=reset, sizes=sizes))
+    with pytest.raises(ValueError, match='reset|Incomplete'):
+        module._calibrate_and_verify(model, None, 1)
+    model.eval()
+    model(torch.ones(1, 2, 2, 2))  # failed calibration did not leave its hooks installed

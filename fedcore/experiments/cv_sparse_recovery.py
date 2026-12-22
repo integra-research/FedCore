@@ -280,6 +280,35 @@ def build_start(pilot, genotype, family, gpu, deadline):
     return artifact
 
 
+def _calibrate_and_verify(model, gpu, deadline):
+    """Observe every BN input, including the final short calibration batch."""
+    from torch.nn import BatchNorm2d
+
+    batches = {layer: [] for layer in model.modules() if type(layer) is BatchNorm2d}
+    if not batches:
+        raise ValueError('Extra-BN requires tracked batch normalization')
+
+    def observe(layer, inputs):
+        if not layer.training or layer.momentum is not None:
+            raise ValueError('Extra-BN requires cumulative running statistics')
+        if not batches[layer] and (layer.num_batches_tracked is None or int(layer.num_batches_tracked)
+                or layer.running_mean.count_nonzero() or (layer.running_var != 1).any()):
+            raise ValueError('Extra-BN statistics were not reset')
+        batches[layer].append(len(inputs[0]))
+
+    hooks = [layer.register_forward_pre_hook(observe) for layer in batches]
+    try:
+        calibrate_bn(model, gpu, deadline)
+    finally:
+        for hook in hooks:
+            hook.remove()
+    expected = [128] * 7 + [104]
+    for layer, sizes in batches.items():
+        if sizes != expected or int(layer.num_batches_tracked) != len(expected):
+            raise ValueError('Incomplete extra-BN calibration')
+    return sum(next(iter(batches.values())))
+
+
 def run_bn_pair(source, variants, gpu, tape, *, deadline, training, results, bn_pairs,
                 diagnostic=None, baseline_predictions=None):
     """Both branches reload the same saved pre-BN state independently."""
@@ -296,7 +325,7 @@ def run_bn_pair(source, variants, gpu, tape, *, deadline, training, results, bn_
         elif state != baseline_state:
             raise ValueError('Extra-BN branches did not reload the identical pre-BN snapshot')
         if variant.extra_bn:
-            calibrate_bn(model.to('cuda'), gpu, deadline)
+            calibration_rows = _calibrate_and_verify(model.to('cuda'), gpu, deadline)
             model.cpu()
         after = model_evidence(model)
         if after['parameters'] != baseline_state['parameters']:
@@ -345,7 +374,7 @@ def run_bn_pair(source, variants, gpu, tape, *, deadline, training, results, bn_
                 'shared_pre_BN_checkpoint_sha256':source['sha256'], 'independent_reloads':True,
                 'parameters_exactly_unchanged':True, 'parameter_evidence':after['parameters'],
                 'buffers_before':baseline_state['buffers'], 'buffers_after':after['buffers'],
-                'buffers_changed':changed, 'calibration_rows':1000,
+                'buffers_changed':changed, 'calibration_rows':calibration_rows,
                 'reset_running_stats':True, 'momentum_during_calibration':None,
                 'no_BN_variant':before_item['validation']['prediction_file'],
                 'extra_BN_variant':metrics['prediction_file']}

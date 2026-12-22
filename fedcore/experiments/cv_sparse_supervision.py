@@ -84,8 +84,12 @@ def supervise(data_root, output_root, manifest, *, continuation_parent=None, par
               diagnostic_completion=None, completion_inventory=None, recovery_completion=None,
               recovery_diagnostic=None, diagnostic_inventory=None, evaluation_parent=None,
               evaluation_inventory=None):
-    if continuation_parent is not None:
-        validate_continuation_output(continuation_parent, output_root)
+    for parent in (continuation_parent, diagnostic_completion, recovery_completion,
+                   recovery_diagnostic, evaluation_parent):
+        if parent is not None:
+            validate_continuation_output(parent, output_root)
+    if evaluation_parent is not None:
+        validate_continuation_output(data_root, output_root)
     if os.name != 'posix':
         raise RuntimeError('The A100 supervisor requires Linux process-group isolation')
     import psutil

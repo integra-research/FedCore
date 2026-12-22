@@ -218,3 +218,26 @@ raise SystemExit(supervisor.supervise(*sys.argv[1:]))
         if pid_file.exists():
             from fedcore.experiments.cv_sparse_supervision import terminate_owned_group
             terminate_owned_group(int(pid_file.read_text()))
+
+
+@pytest.mark.parametrize('immutable,profile', [
+    ('diagnostic_completion', dict(diagnostic_completion='completed', completion_inventory='inventory')),
+    ('recovery_completion', dict(recovery_completion='completed', completion_inventory='inventory',
+                                 recovery_diagnostic='diagnostic', diagnostic_inventory='second')),
+    ('recovery_diagnostic', dict(recovery_completion='completed', completion_inventory='inventory',
+                                 recovery_diagnostic='diagnostic', diagnostic_inventory='second')),
+    ('evaluation_parent', dict(evaluation_parent='recovery', evaluation_inventory='inventory')),
+    ('data_root', dict(evaluation_parent='recovery', evaluation_inventory='inventory')),
+])
+def test_supervision_rejects_nested_output_before_any_write(tmp_path, immutable, profile):
+    from fedcore.experiments.cv_sparse_supervision import supervise
+
+    inputs = {key: tmp_path / name for key, name in profile.items()}
+    inputs['data_root'] = tmp_path / 'data'
+    parent = inputs[immutable]
+    parent.mkdir()
+    manifest = tmp_path / 'source.json'
+    manifest.write_text('{}')
+    with pytest.raises(ValueError, match='disjoint'):
+        supervise(**inputs, output_root=parent / 'new' / 'output', manifest=manifest)
+    assert list(parent.iterdir()) == []
