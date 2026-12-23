@@ -33,10 +33,29 @@ def test_portable_evidence_matches_offline_html_and_costs():
     assert data["elapsed"] <= 7200
     assert data["data"]["roles"] == {"fit": 40000, "calibration": 2000, "search": 4000, "report": 4000}
     assert data["cost"] == dict(cycles=45, exports=46, updates=8800, completed_steps=8800, vsearch=188000,
-                                charged_vreport=8000,
+                                charged_vreport=40000,
                                 vreport=4000 * sum(bool(p["vreport"]) for p in data["packages"].values()))
     assert data["report_audit"]["returncode"] == 0xC0000409
-    assert {k for k, item in data["packages"].items() if item["vreport"]} == {data["slots"]["dense_recovery"]}
+    report = data["report_audit"]
+    assert report["isolated_workers"] == 8 and 0 < report["isolated_seconds"] <= 823
+    assert report["elapsed"] == data["elapsed"] == 2462 + report["isolated_seconds"]
+    assert report["stage"]["completed"] == 6 and len(data["packages"]) == 9
+    assert [row["manifest"] for row in report["jobs"]] == [
+        data["slots"][k] for k in ("uniform_SVD_Q", "uniform_P_SVD_Q", "D09", "D10", "D20", "D-16", "D-20", "D-25")]
+    assert len({row["observer"] for row in report["jobs"]}) == 8
+    missing = {data["slots"][n] for n in ("uniform_P_SVD_Q", "D09", "D-25")}
+    assert {k for k, item in data["packages"].items() if item["vreport"] is None} == missing
+    assert {r["manifest"] for r in report["jobs"] if r["returncode"] == 0xC0000005} == missing
+    assert data["cost"]["vreport"] == 24000 and data["stages"]["a_report"]["elapsed"] <= 900
+    assert report["startup_returncode"] == 0xC0000409
+    d01, d12 = (data["packages"][data["slots"][k]] for k in ("uniform_SVD_Q", "D-20"))
+    assert -.003 < d12["vreport"]["cross_entropy"] - d01["vreport"]["cross_entropy"] < 0
+    assert d12["bytes"] - d01["bytes"] > .001 * data["controls"]["S0"]["bytes"]
+    assert round(d01["vreport"]["accuracy"] * 4000) - round(d12["vreport"]["accuracy"] * 4000) == 1
+    d19, d20 = (data["packages"][data["slots"][k]] for k in ("D-16", "D20"))
+    assert d20["vreport"]["cross_entropy"] - d19["vreport"]["cross_entropy"] <= -.003
+    assert d20["bytes"] - d19["bytes"] <= .001 * data["controls"]["S0"]["bytes"]
+    assert d20["vreport"]["accuracy"] - d19["vreport"]["accuracy"] >= -.002
     assert data["continuation"]["seconds_charged"] == 744 and data["continuation"]["lost_vsearch_rows"] == 4000
     assert sum(r["seconds_scope"] == "continuation_only" for r in data["exact"]) == 1
     assert len(data["controls"]) == 13 and data["gate"]["ready_for_search"]

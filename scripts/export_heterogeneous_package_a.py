@@ -17,6 +17,77 @@ def read(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def isolated_results(root, selection, scores, charges, audit):
+    """Merge separately supervised scores with the dense result, retaining both D01 charges."""
+    from scripts.package_a_report_prefix import (
+        REMAINING, REPORT_DEBIT, REPORT_SNAPSHOT, SELECTION, objects, verify_job,
+    )
+    folder = root.with_name(root.name + "-report")
+    if not folder.exists():
+        return
+    protocol = read(folder / "protocol.json")
+    from scripts.finish_heterogeneous_package_a_tail import interrupted
+    tail = read(folder / "tail.json")
+    summary = read(folder / "tail-summary.json")
+    keys = list(selection["packages"])[1:]
+    start, end = protocol["started_at"], protocol["deadline"]
+    if (summary["status"] != "accounted" or sha(folder / "protocol.json") != summary["protocol_sha"]
+            or sha(folder / "tail.json") != summary["continuation"] or tail["protocol"] != summary["protocol_sha"]
+            or tail["failure"] != sha(folder / "failure.json") or tail["attempts"] != keys[2:]
+            or tail["first_unstarted"] != 3 or tail["deadline"] != end
+            or tail["source"] != "76a3c95909e428a1cb4eff83e96706532dccdb3ffca984cd0ff8259fe4f5e4b8"
+            or sha(folder / "tail-summary.json") != "47aecb31b1a14c4d2fc79b74f28e1efa7c23ac1ca4b672b65bd4e81a01ac257a"
+            or not 0 < summary["elapsed"] <= REMAINING or end != start + REMAINING
+            or protocol["initial_seconds"] != REPORT_DEBIT or protocol["snapshot"] != REPORT_SNAPSHOT
+            or protocol["selection_sha256"] != SELECTION or protocol["order"] != keys
+            or len(keys) != 8 or len(summary["jobs"]) != 8):
+        raise ValueError("Isolated report schedule or shared time budget changed")
+    cold = folder / "8" / "work"
+    startup = read(folder / "startup" / "load.json")
+    if (sha(folder / "startup" / "load.json") != summary["startup"]
+            or startup["supervisor"] != sha(cold / "supervisor.json") or startup["prior"] != sha(cold.parent / "plan.json")
+            or startup["deadline"] != end or startup["prior_charges"] != 9 or startup["unstarted"] != keys[7]
+            or any((cold / n).exists() for n in ("data.json", "report-charges.jsonl", "report.jsonl", "result.json"))):
+        raise ValueError("Unexpected charge before the final worker loaded data")
+    audit.update(startup_returncode=startup["code"], startup_sha=summary["startup"])
+    processes, records = set(), []
+    boundary = start
+    for i, key in enumerate(keys, 1):
+        job = (folder / "startup" if i == 8 else folder) / str(i)
+        work = job / "work"
+        plan = read(job / "plan.json")
+        failed = "interrupted" in summary["jobs"][i-1]
+        receipt = (interrupted(job, key) if failed else verify_job(
+            root, job, key, selection, end, protocol["source_files"], protocol["source_revision"]))
+        began = plan["started_at"]
+        samples = objects(work / "resources.jsonl")
+        ids = {(m["pid"], m["created_at"]) for row in samples for m in row["members"]}
+        if (receipt != summary["jobs"][i-1] or not ids or ids & processes or not boundary <= began < end
+                or plan["single_report"] != key or plan["position"] != i or plan["hard_deadline"] != end
+                or plan["source_files"] != protocol["source_files"] or plan["source_revision"] != protocol["source_revision"]
+                or plan["inputs"]["selection"] != SELECTION or plan["uuid"] or any(r["gpu"] is not None for r in samples)
+                or any(sha(work / f) != sha(root / "a_report" / "work" / f) for f in ("runtime.json", "data.json"))):
+            raise ValueError("Changed, shared or concurrent CPU report worker")
+        boundary = began + read(work / "supervisor.json")["elapsed"]
+        if boundary > start + summary["elapsed"]:
+            raise ValueError("Worker outside the shared report window")
+        processes.update(ids)
+        if not failed:
+            scores["packages"][key]["vreport"] = read(work / "result.json")["score"]
+        charges.extend(objects(work / "report-charges.jsonl"))
+        audit["stage"]["peak_rss"] = max(audit["stage"]["peak_rss"], receipt["peak"])
+        records.append(dict(manifest=key, result=receipt["hashes"].get("work/result.json"),
+                            returncode=receipt.get("interrupted", 0),
+                            observer=receipt["hashes"]["work/supervisor.json"],
+                            charge=receipt["hashes"]["work/report-charges.jsonl"]))
+    scores["charged_rows"] = 4000 * len(charges)
+    scores["rows"] = 4000 * sum(bool(r["vreport"]) for r in scores["packages"].values())
+    audit.update(elapsed=REPORT_DEBIT + summary["elapsed"], isolated_seconds=summary["elapsed"],
+                 isolated_workers=len(records), jobs=records, report_revision=protocol["source_revision"],
+                 report_summary=sha(folder / "tail-summary.json"), tail_script=tail["source"], report_protocol=summary["protocol_sha"])
+    audit["stage"].update(completed=scores["rows"] // 4000, elapsed=77 + summary["elapsed"])
+
+
 def load_results(root):
     protocol = read(root / "protocol.json")
     partial = not (root / "summary.json").exists()
@@ -99,6 +170,7 @@ def load_results(root):
     if partial:
         from scripts.package_a_report_prefix import report_evidence
         scores, charges, report_audit = report_evidence(root, selection)
+        isolated_results(root, selection, scores, charges, report_audit)
         stages["a_report"] = report_audit["stage"]
         summary["elapsed"] = report_audit["elapsed"]
     else:

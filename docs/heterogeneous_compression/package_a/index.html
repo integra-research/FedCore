@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Какие блоки ResNet18 стоит сохранить? · FedCore / A</title>
+<title>Сжатие ResNet18 · Проверка Vreport · FedCore / A</title>
 <style>
 :root{color-scheme:light;--text:#142e38;--muted:#526773;--teal:#08675f;--blue:#314dbe;--aqua:#b5eddb;--line:#d6e0df;--amber:#9d490f;--paper:#f5f7f5;--shade:#eaf1ee}
 *{box-sizing:border-box}
@@ -113,8 +113,8 @@ footer{margin-top:44px;padding:24px 0 50px;border-top:1px solid var(--line);colo
 </nav>
 <div class="hero">
 <div><div class="meta">Пакет A &nbsp; / &nbsp; ResNet18 на CIFAR-10</div>
-<h1>Какие блоки ResNet18 стоит сохранить?</h1>
-<p>При лимите 20% лучший результат на поисковой выборке дал D12. Мы убрали SVD в блоке layer2.1, сохранив квантование. По сравнению с однородным SVD → PTQ кросс-энтропия снизилась на 0,000935, а пакет вырос на 72 406 байт.</p></div>
+<h1>D12 проходит лимит 20%. Выигрыш по CE мал</h1>
+<p>На отложенной выборке D12 снизил кросс-энтропию на 0,000526 относительно D01, сохранив квантование и убрав SVD в блоке layer2.1. Пакет вырос на 72 406 байт. Практический порог снижения CE в этом опыте равен 0,003.</p></div>
 <div class="grid numbers" id="numbers"></div>
 </div></div>
 </header>
@@ -149,12 +149,13 @@ footer{margin-top:44px;padding:24px 0 50px;border-top:1px solid var(--line);colo
 </div>
 </section>
 <section id="report">
-<div class="sectitle"><div><div class="section">03 &nbsp; / &nbsp; Проверка на Vreport</div><h2>Что удалось проверить на отложенных данных</h2></div></div>
-<p class="sub">До открытия этой выборки мы зафиксировали пакеты и их хеши. Плотная модель, пять заранее заданных вариантов и три победителя заняли девять разных позиций. Прочерк означает, что измерение отсутствует. Top-1 — доля верных ответов.</p>
+<div class="sectitle"><div><div class="section">03 &nbsp; / &nbsp; Проверка на Vreport</div><h2>Что изменилось на отложенной выборке</h2></div></div>
+<p class="sub">До открытия этой выборки мы зафиксировали пакеты и их хеши. Для каждой модели предусмотрено 4 000 примеров. Сравниваем с однородным SVD → PTQ (D01). Прочерк в столбце Vreport означает, что процесс завершился с ошибкой. Top-1 — доля верных ответов.</p>
 <div class="panel">
 <div class="scroll" id="validation"></div>
-<p class="note">Успешно оценён только плотный контроль. Процесс Python завершился во время проверки D01. Для семи оставшихся пакетов проверка ещё не проводилась. По Vsearch нельзя судить о выигрыше на Vreport.</p><p class="muted foot">Практическое улучшение качества требует снижения CE хотя бы на 0,003, роста доли размера не более чем на 0,10 п. п. от S0 и потери Top-1 не более чем на 0,2 п. п. Эти пороги заданы для парного сравнения. Они не гарантируют статистической значимости.</p>
+<p class="note">На Vreport получены результаты для 6 из 9 пакетов. D12 правильно классифицировал 3 764 изображения из 4 000, D01 — 3 765. Снижение CE оказалось меньше порога, а прирост доли размера составил 0,162 п. п. от S0. У D10 CE ниже, чем у D12. Выбор по Vsearch сохранён.</p><p class="muted foot">Практическое улучшение качества требует снижения CE хотя бы на 0,003, роста доли размера не более чем на 0,10 п. п. от S0 и потери Top-1 не более чем на 0,2 п. п. Эти пороги заданы для парного сравнения. Они не гарантируют статистической значимости.</p>
 <p class="muted foot" id="validationInfo"></p>
+<p class="muted foot"><b>Диагностика при 16%.</b> На Vreport у D20 по сравнению с D19 кросс-энтропия меньше на 0,003548, Top-1 ниже на 0,050 п. п., доля размера больше на 0,041 п. п. Все три порога пройдены в этой паре. Сравнить D19 с исходным D02 пока нельзя.</p><p class="muted foot"><b>Архив H1.</b> Для тех же манифестов и разбиения ранее получены CE 0,243530 у D02 и 0,220549 у D09. В текущей проверке их оценки отсутствуют, как и оценка D13. Архивные числа в таблицу не подставлялись.</p>
 </div>
 </section>
 <section id="controls">
@@ -204,9 +205,9 @@ footer{margin-top:44px;padding:24px 0 50px;border-top:1px solid var(--line);colo
     "a_pilot": {"elapsed":670.3858963000821,"minimum_free_gpu_bytes":13670957056,"observations":843,"peak_rss":2285076480,"peak_torch_bytes":1082130432,"plan_sha256":"ec69a28cdab0f85425fa4180517df7f028721b3ccd819a9c4ddee7c2581202e6","result_sha256":"2fe6b4524cd56d31d263e320a1ba9ae7173f8829434976c933a12ead4d913b4f","supervisor_sha256":"582f1e9985281189c30ffb527418a54e5fa5fceb1c4e8723f3c1f3a57b05d463"},
     "a_exact": {"elapsed":446.2028808000032,"minimum_free_gpu_bytes":13660688384,"observations":567,"peak_rss":2065940480,"peak_torch_bytes":1321205760,"plan_sha256":"a6776d115359e77d0104362b18edb5c5f1226a6c16d1870f9a1075aba14cea9a","result_sha256":"13a986503a88f414bc6fc523c5aa2af6440477c7e4e70119340e99f4597f6e08","supervisor_sha256":"4811e1051e259580ecd6e8bf08dc4da9b5adda0117f7b58cd496bd08d04e1334"},
     "a_series": {"elapsed":1193.9494447999168,"minimum_free_gpu_bytes":13253558272,"observations":1516,"peak_rss":2342010880,"peak_torch_bytes":1530920960,"plan_sha256":"a670f528d85541395a14f51be901a67375502cc3f002cdfc8b087fbd5eba90ae","result_sha256":"a5f1415decbed8f8efb0cf495512810ea2294979612ea97279bc9124abcc1e84","supervisor_sha256":"f6c9e3cad8b3800918fc369a5e2b20651a8a889d1caefea74d4945116caad528"},
-    "a_report": {"completed":1,"elapsed":76.92208269995172,"peak_rss":1283727360}
+    "a_report": {"completed":6,"elapsed":566,"peak_rss":1334124544}
   },
-  "elapsed": 2461.109394699917,
+  "elapsed": 2951,
   "continuation": {
     "interruption": "d03f3ae2cffab892f98f43efe6653c01622e71ac7ffa9ac810bc6ff026edd078",
     "source_revision": "66c23a29362fa31dd0f49de01c143a90e3497e27",
@@ -226,8 +227,17 @@ footer{margin-top:44px;padding:24px 0 50px;border-top:1px solid var(--line);colo
     "first_charge_sha256": "6bbb2ab8059290478c5e91ef110c1c5660d1ff447f536a85583f3b65c24b790f",
     "first_score_sha256": "d168b236b2c2983621b32266754f6e54864cd83888e2534324d240a772c6fab2",
     "initial_debit": 2462,
-    "elapsed": 2461.109394699917,
-    "stage": {"completed":1,"elapsed":76.92208269995172,"peak_rss":1283727360}
+    "elapsed": 2951,
+    "stage": {"completed":6,"elapsed":566,"peak_rss":1334124544},
+    "startup_returncode": 3221226505,
+    "startup_sha": "21352641aa6eb02ad4674162b3ad81d44b8e3286d98cb1428c1c7daf5e00273f",
+    "isolated_seconds": 489,
+    "isolated_workers": 8,
+    "jobs": [{"charge":"e9982d63985b5eff58bb54f3c4bf1d8658f67d959ca00eeee9104b48ec4b5154","manifest":"461cae25fddbfa834abf662f5d8b0b76a2481903561f8ff4a1d03f9eb2195e00","observer":"7a8abbc46ff4a14f845aa3e7ad84aa22d875bb96d100a9631827ee2742d9564e","result":"b220860adb7405b6c789dc99da1a5e4fb8916f135b54e73b385514c51d8449b3","returncode":0},{"charge":"a64e88539bd87c825d4a5396be922e35f28036b9b936552905b19d217cfd92a0","manifest":"c648ba29b19b3a0b245d092a0180feeb605a5034e9b2a9f5dd479847bfebfaf8","observer":"a1bddecef8af85e0b5dbe4111396b23625f17cc0a5e47ce01e3685ccb1013cb6","result":null,"returncode":3221225477},{"charge":"1b4855dc86f30c631db73b4baa3c39d3e028efb0c5a9da5a882c2d49d582b14e","manifest":"a62e6bc581158c5518014e0fe8baa6a5726abd514b54cd3b6a3300d6309033d7","observer":"a8f098ef50e15eedc556d551e1171549e7096fea6ec9e90302b3c63721fadf1e","result":null,"returncode":3221225477},{"charge":"af4344324d44dcedca4997d0c40df3cd8f8979a28b78e7a8568787606de2c3d1","manifest":"b51203c2c9d52eefa654b4fffbc262583f6692bd665aadcfa74da2fdceac462d","observer":"78f5d7e77021c1de0e9ef49c37ed16cdfbfcec4379825885d4c62b973545ba63","result":"ecb717af3247ef0e7fa1c6d39e966cf07a37c6a4a5c29ae83845ab5a0fd9d038","returncode":0},{"charge":"88a6dbd35c36e5fe6071a13eb826bb658aa9363a69c0d34d89c19e8ffbaef3ef","manifest":"af2d33061f5ec81deaae707bf1b47b782fadb2943b52c90c7abf082d87bb6edd","observer":"28d2178becb5ab12b94781287bd668720d9214aa2974a757a2346f21d690036f","result":"d63154d52f3393cb5316731378b39648e1eeeecd51e267dc5eb7d4db39ecd551","returncode":0},{"charge":"df00b9724533f2d4fb8c2a02fc58a18db1fd6fe3b528612533776de30ec10a32","manifest":"86837f67564deacabbc169c23a554c1e93763f368ad99095b8718e533150fe10","observer":"bc3c3b8fd31eadae2f54332bcaae61b7308cfda165ad82fcf9a5dca13b57ca9e","result":"0afa1c110a18d09066d06803662b47362845a383bd5e254763d866780ae4fe67","returncode":0},{"charge":"2bf9e20c6ffcd1ecb1d8b62c1e04cca591af85f3b31cbef77162ff467fe0622f","manifest":"07e7d3cdcdda0e6c8bbaede9072ada43b1fbe9cb7378b9d41370dc61b9bb23f1","observer":"cf75e7ba4a6cea581a5e73e3b054862ae9771b5bfdb60325bfd6f4ca75d0a59d","result":"dd1527e92deb9c41b9406db0bbfa5cfed430240d5c1b7aaa10fb64f10fef1165","returncode":0},{"charge":"a4df7face7a7dd4b35352dd904897fb6370af6b5832ce8c8152c379c15ff72e6","manifest":"af822a179d23c95530f9e76ad462a7ba440c627a6d43c055a05ff86449d32ae8","observer":"0d2ed7c1a0014d2b21111f9b59337a75df3f1389a6995550ff65c7b95602941e","result":null,"returncode":3221225477}],
+    "report_revision": "230aa61cde9d5b81e473c6d1e08e013e88b98434",
+    "report_summary": "47aecb31b1a14c4d2fc79b74f28e1efa7c23ac1ca4b672b65bd4e81a01ac257a",
+    "tail_script": "76a3c95909e428a1cb4eff83e96706532dccdb3ffca984cd0ff8259fe4f5e4b8",
+    "report_protocol": "51ff0e9022949105dabd7a1a3295f4f72e2dc663dc1ef769074d17e346882da6"
   },
   "seed": 307,
   "caps": [
@@ -241,8 +251,8 @@ footer{margin-top:44px;padding:24px 0 50px;border-top:1px solid var(--line);colo
     "completed_steps": 8800,
     "exports": 46,
     "vsearch": 188000,
-    "vreport": 4000,
-    "charged_vreport": 8000
+    "vreport": 24000,
+    "charged_vreport": 40000
   },
   "controls": {
     "S0": {"bytes":44714892,"manifest_sha":"719335e850561fd30509c1abdcbdb1091f283e58e5f583a8f83013ae8dab295f","model_sha":"d268e849f68fa81dfcde8856fd6a694db7f85f1557cced6e5ebf729cd4ea0836","onnx_bytes":44686693,"quality":{"accuracy":0.94225,"cross_entropy":0.22902216613292695,"rows":4000},"seconds":35.611824599909596,"seconds_scope":"cycle"},
@@ -340,13 +350,13 @@ footer{margin-top:44px;padding:24px 0 50px;border-top:1px solid var(--line);colo
   },
   "packages": {
     "70fc29caca81055534f5c37bf517e2be3a87163d6478791d15526963cf6c51b3": {"bytes":44715131,"model_sha":"b020c826699bce97885b760526099801cd1e331fc4b1ece5cd8dac7b3a3eeba9","vreport":{"accuracy":0.943,"cross_entropy":0.21363981280848385,"rows":4000},"vsearch":{"accuracy":0.9405,"cross_entropy":0.23278277289867402,"rows":4000}},
-    "461cae25fddbfa834abf662f5d8b0b76a2481903561f8ff4a1d03f9eb2195e00": {"bytes":8687979,"model_sha":"e2b5968c73705e951cc070054706fd1fc1a31a0905d7ae736ef486b5aa7095e2","vreport":null,"vsearch":{"accuracy":0.93775,"cross_entropy":0.24105800366401672,"rows":4000}},
+    "461cae25fddbfa834abf662f5d8b0b76a2481903561f8ff4a1d03f9eb2195e00": {"bytes":8687979,"model_sha":"e2b5968c73705e951cc070054706fd1fc1a31a0905d7ae736ef486b5aa7095e2","vreport":{"accuracy":0.94125,"cross_entropy":0.2250192286670208,"rows":4000},"vsearch":{"accuracy":0.93775,"cross_entropy":0.24105800366401672,"rows":4000}},
     "c648ba29b19b3a0b245d092a0180feeb605a5034e9b2a9f5dd479847bfebfaf8": {"bytes":6709712,"model_sha":"dbc4fe7f54f7261c98424a03f8e0b952b5543c2fd1f0fe95b87130fc4b683538","vreport":null,"vsearch":{"accuracy":0.93375,"cross_entropy":0.2634876329898834,"rows":4000}},
     "a62e6bc581158c5518014e0fe8baa6a5726abd514b54cd3b6a3300d6309033d7": {"bytes":8704980,"model_sha":"c0fadd51d840cbcd2f4f5d00e3ace1c2c1f67ede22b6bf679d3c345218e528bf","vreport":null,"vsearch":{"accuracy":0.9395,"cross_entropy":0.24026572346687317,"rows":4000}},
-    "b51203c2c9d52eefa654b4fffbc262583f6692bd665aadcfa74da2fdceac462d": {"bytes":8704982,"model_sha":"430d807e1f471dab8bf40ce6b0eb4613cc45967e47e140938478a1da7efcf4ee","vreport":null,"vsearch":{"accuracy":0.93875,"cross_entropy":0.24301115119457245,"rows":4000}},
-    "af2d33061f5ec81deaae707bf1b47b782fadb2943b52c90c7abf082d87bb6edd": {"bytes":6765701,"model_sha":"44ffd43514f255a9f19c424440d74c11f777d6db2bbf0507a8ac9ab403b34cef","vreport":null,"vsearch":{"accuracy":0.93575,"cross_entropy":0.2592109384536743,"rows":4000}},
-    "86837f67564deacabbc169c23a554c1e93763f368ad99095b8718e533150fe10": {"bytes":6747270,"model_sha":"f40b9e017e7fab9d8f7a5e157431a3ad5da46b9b6bffebdfff01d14faca6e430","vreport":null,"vsearch":{"accuracy":0.93575,"cross_entropy":0.2556576797962189,"rows":4000}},
-    "07e7d3cdcdda0e6c8bbaede9072ada43b1fbe9cb7378b9d41370dc61b9bb23f1": {"bytes":8760385,"model_sha":"ec8ee5d81ea71fc78b1c6703ee39b1173eeed88bd3af760ab2aedc0152533e34","vreport":null,"vsearch":{"accuracy":0.93725,"cross_entropy":0.24012269520759583,"rows":4000}},
+    "b51203c2c9d52eefa654b4fffbc262583f6692bd665aadcfa74da2fdceac462d": {"bytes":8704982,"model_sha":"430d807e1f471dab8bf40ce6b0eb4613cc45967e47e140938478a1da7efcf4ee","vreport":{"accuracy":0.93975,"cross_entropy":0.2238884543478489,"rows":4000},"vsearch":{"accuracy":0.93875,"cross_entropy":0.24301115119457245,"rows":4000}},
+    "af2d33061f5ec81deaae707bf1b47b782fadb2943b52c90c7abf082d87bb6edd": {"bytes":6765701,"model_sha":"44ffd43514f255a9f19c424440d74c11f777d6db2bbf0507a8ac9ab403b34cef","vreport":{"accuracy":0.93425,"cross_entropy":0.24262732212617993,"rows":4000},"vsearch":{"accuracy":0.93575,"cross_entropy":0.2592109384536743,"rows":4000}},
+    "86837f67564deacabbc169c23a554c1e93763f368ad99095b8718e533150fe10": {"bytes":6747270,"model_sha":"f40b9e017e7fab9d8f7a5e157431a3ad5da46b9b6bffebdfff01d14faca6e430","vreport":{"accuracy":0.93475,"cross_entropy":0.24617574223503472,"rows":4000},"vsearch":{"accuracy":0.93575,"cross_entropy":0.2556576797962189,"rows":4000}},
+    "07e7d3cdcdda0e6c8bbaede9072ada43b1fbe9cb7378b9d41370dc61b9bb23f1": {"bytes":8760385,"model_sha":"ec8ee5d81ea71fc78b1c6703ee39b1173eeed88bd3af760ab2aedc0152533e34","vreport":{"accuracy":0.941,"cross_entropy":0.22449342280253767,"rows":4000},"vsearch":{"accuracy":0.93725,"cross_entropy":0.24012269520759583,"rows":4000}},
     "af822a179d23c95530f9e76ad462a7ba440c627a6d43c055a05ff86449d32ae8": {"bytes":8981020,"model_sha":"b58d1aef7692d84e0274f9ba8881eb481a55e3de66358f8bfda62f79cadedc62","vreport":null,"vsearch":{"accuracy":0.9395,"cross_entropy":0.2368993899822235,"rows":4000}}
   },
   "control_fits_20": true,
@@ -397,7 +407,7 @@ function group(id,visit){
  });
 }
 put("numbers",[[name(lead?.attempt),"выбор при лимите 20%"],[n(pct(lead),2)+"%","исходного размера S0"],
- [n(ce(lead),6),"CE на Vsearch"],[n(top(lead),3)+"%","Top-1 на Vsearch"]]
+ [n(result(lead).cross_entropy,6),"CE на Vreport"],[n(result(lead).accuracy*100,3)+"%","Top-1 на Vreport"]]
  .map(([v,s])=>"<div><b>"+v+"</b><small>"+s+"</small></div>").join(""));
 function card(num){
  let d=at(num);
@@ -502,14 +512,15 @@ const unique=Object.entries(db.packages).sort(([h],[j])=>{
  const rank=k=>a.find(d=>d.manifest_sha===k)?.attempt||0;
  return rank(h)-rank(j);
 });
-cols("validation",["Пакет","Позиции отбора","% S0","CE на Vsearch","CE на Vreport","Top-1 на Vreport","Δ CE к D01"],
+cols("validation",["Пакет","Назначение","% S0","CE на Vsearch","CE на Vreport","Top-1 на Vreport","Δ CE к D01"],
  unique.map(([h,p])=>{
   const d=a.find(d=>d.manifest_sha===h);
   const label=d?name(d.attempt):"Плотная";
-  const slots=Object.keys(db.slots).filter(k=>db.slots[k]===h).map(k=>k.startsWith("D-")?k.slice(2)+"%":dNames[k]||k);
+  const slots=Object.keys(db.slots).filter(k=>db.slots[k]===h).map(k=>k.startsWith("D-")?"Лимит "+k.slice(2)+"%":dNames[k]?"Контроль":"Диагностика");
   return [label,slots.join(" · "),n(pct(p),3)+"%",n(p.vsearch.cross_entropy,6),n(p.vreport?.cross_entropy,6),
    p.vreport?n(100*p.vreport.accuracy,3)+"%":"—",p.vreport&&result(control)?effect(p.vreport.cross_entropy-result(control).cross_entropy,6):"—"];
  }));
+el("validation").querySelectorAll("tbody tr")[unique.findIndex(([h])=>h===lead.manifest_sha)].classList.add("marked");
 put("validationInfo","Проверено "+unique.filter(([,p])=>p.vreport).length+" из "+unique.length+" уникальных пакетов по 4 000 примеров. Всего "+n(db.cost.vreport)+" предсказаний. Vreport уже применялась в H1 и H2. Между моделями и разбиениями разброс оценить нельзя. Официальный тест CIFAR-10 не использовался.");
 const gate=db.gate, front=db.exact.filter(d=>d.front);
 put("replay","Два фиксированных рецепта совпали с архивом по размеру и хешам ONNX и манифеста. Повторно проверили плотную и гибридную модели. Самый длинный стандартный цикл занял "+n(gate.longest_full_cycle_seconds,1)+" с при пределе 100 с.");
@@ -539,14 +550,14 @@ cols("exactTable",["layer1.0","layer2.1","Размер, Б","% S0","CE на Vsea
  db.exact.map(r=>[code(r.choices["layer1.0"]),code(r.choices["layer2.1"]),n(r.bytes),n(pct(r),3)+"%",n(ce(r),6),n(top(r),3)+"%",r.front?"Да":"Нет"]));
 const cost=db.cost;
 const duration=x=>Math.floor(x/60)+" мин "+Math.floor(x%60)+" с";
-put("cost",duration(db.elapsed)+" из 120 минут с учётом 744 секунд первого запуска. Завершены "+cost.cycles+" циклов, "+n(cost.completed_steps)+" шагов SGD и "+cost.exports+" экспортов. На Vsearch списано "+n(cost.vsearch)+" строк. Из них 4 000 относятся к прерванной оценке без сохранённого результата. На Vreport списано "+n(cost.charged_vreport)+" строк. Завершённые измерения охватывают "+n(cost.vreport)+" строк.");
-el("cost").insertAdjacentHTML("afterend","<p class='small'>При появлении графического контекста браузера наблюдатель остановил первую ячейку точной таблицы. После исправления имени параметра и сверки архива один раз повторили оценку сохранённого ONNX. Повторного восстановления и экспорта не было. Время таблицы ниже учитывает только продолжение. Прерванная часть этого этапа заняла "+n(db.continuation.failed_stage_seconds,1)+" с. Отдельно прервалась CPU-оценка D01 на Vreport. Код завершения процесса — 0xC0000409.</p>");
+put("cost",duration(db.elapsed)+" из 120 минут с учётом прерванных проверок. Завершены "+cost.cycles+" циклов, "+n(cost.completed_steps)+" шагов SGD и "+cost.exports+" экспортов. На Vsearch списано "+n(cost.vsearch)+" строк. Из них 4 000 относятся к прерванной оценке без сохранённого результата. На Vreport списано "+n(cost.charged_vreport)+" строк. Завершённые измерения охватывают "+n(cost.vreport)+" строк. На проверку Vreport израсходовано "+n(db.report_audit.stage.elapsed)+" с из 900 с на CPU.");
+el("cost").insertAdjacentHTML("afterend","<p class='small'>При появлении графического контекста браузера наблюдатель остановил первую ячейку точной таблицы. После исправления имени параметра и сверки архива один раз повторили оценку сохранённого ONNX. Повторного восстановления и экспорта не было. Время таблицы ниже учитывает только продолжение. Прерванная часть этого этапа заняла "+n(db.continuation.failed_stage_seconds,1)+" с. Отдельно прервалась CPU-оценка D01 на Vreport. После остановки с кодом 0xC0000409 проверили восемь оставшихся пакетов в отдельных процессах CPU. D01 завершён. D02, D09 и D13 остановились в ONNX Runtime с кодом 0xC0000005. Для D13 ещё один процесс завершился при импорте, до чтения данных и списания строк.</p>");
 const stageNames={a_inputs:"Входы · CPU",a_pilot:"Допуск · RTX 4080",a_exact:"Точная таблица · RTX 4080",a_series:"Серия D · RTX 4080",a_report:"Финалисты · CPU"};
 const gib=v=>v==null?"—":n(v/2**30,2);
 cols("times",["Этап","Время","Пик RAM, ГиБ","Резерв PyTorch, ГиБ","Мин. свободно GPU, ГиБ"],
  Object.keys(stageNames).map(k=>{const f=db.stages[k];return [stageNames[k],duration(f.elapsed),gib(f.peak_rss),gib(f.peak_torch_bytes),gib(f.minimum_free_gpu_bytes)]}));
 put("setup","Windows · RTX 4080 · PyTorch "+db.runtime.torch+" · ONNX "+db.runtime.onnx+" · ONNX Runtime "+db.runtime.ort+". Время этапов включает восстановление, экспорт и оценку там, где они предусмотрены протоколом. Резерв PyTorch учитывает максимальный объём памяти GPU, зарезервированной библиотекой. Пики RAM и минимум свободной памяти получены по периодическим замерам.");
-put("hashes","<p>Версия кода Git</p><code>"+db.source+"</code>Начальная версия до остановки<code>"+db.continuation.source_revision+"</code>Снимок остановки на Vsearch<code>"+db.continuation.interruption+"</code>Снимок остановки на Vreport<code>"+db.report_audit.snapshot+"</code>"+Object.entries({...db.evidence,...db.data}).filter(([,h])=>typeof h==="string").map(([k,h])=>k+"<code>"+h+"</code>").join(""));
+put("hashes","<p>Версия для изолированных проверок CPU</p><code>"+db.report_audit.report_revision+"</code>Сводка проверки CPU<code>"+db.report_audit.report_summary+"</code>Версия для серии D<code>"+db.source+"</code>Начальная версия до остановки<code>"+db.continuation.source_revision+"</code>Снимок остановки на Vsearch<code>"+db.continuation.interruption+"</code>Снимок остановки на Vreport<code>"+db.report_audit.snapshot+"</code>"+Object.entries({...db.evidence,...db.data}).filter(([,h])=>typeof h==="string").map(([k,h])=>k+"<code>"+h+"</code>").join(""));
 el("download").onclick=()=>{
  const link=document.createElement("a");
  link.href=URL.createObjectURL(new Blob([el("data").textContent],{type:"application/json"}));
