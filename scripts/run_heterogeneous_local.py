@@ -192,6 +192,7 @@ def _source_files(stage=None):
     )
     if stage in A_STAGES:
         paths += ("scripts/run_heterogeneous_package_a.py", "fedcore/experiments/heterogeneous_package_a.py",
+                  "scripts/package_a_report_prefix.py", "scripts/finish_heterogeneous_package_a.py",
                   "fedcore/experiments/heterogeneous_package_a_resume.py",
                   "fedcore/experiments/heterogeneous_package_a_checks.py", "fedcore/experiments/heterogeneous_pilot.py",
                   "fedcore/experiments/heterogeneous_qonly_diagnostic.py", "fedcore/experiments/heterogeneous_device.py",
@@ -396,7 +397,10 @@ def worker(args):
     publish(out / "data.json", dict(dataset_sha=cv.data.fingerprint, roles_sha=cv.data.roles.sha256,
         calibration_sha=cv.calibration_sha, checkpoint_sha=MODEL_SHA,
         roles={name: len(getattr(cv.data.roles, name)) for name in ("fit", "calibration", "search", "report")}))
-    if stage in A_STAGES:
+    if stage == "a_report" and "single_report" in plan:
+        from scripts.package_a_report_prefix import single_score
+        result = single_score(cv, plan, out, args.deadline)
+    elif stage in A_STAGES:
         from fedcore.experiments.heterogeneous_package_a_checks import execute_stage
         result = execute_stage(cv, plan, out, args.deadline)
     elif stage in TIMING_STAGES:

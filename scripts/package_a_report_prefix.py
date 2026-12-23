@@ -44,6 +44,68 @@ def check_report_prefix(root):
         raise ValueError("Changed report order or missing dense control")
     return plan, selection, charges, rows
 
+
+def single_score(cv, plan, work, deadline):
+    """Only one immutable CPU deployment is loaded into this worker."""
+    import os
+    from onnxruntime.capi.onnxruntime_pybind11_state import EPFail, NotImplemented as OrtNotImplemented
+    from fedcore.experiments.heterogeneous_local import report_deployments
+    from fedcore.experiments.heterogeneous_package_a_checks import TAPE_SHA
+    from fedcore.algorithm.heterogeneous.contracts import fingerprint
+
+    path = Path(plan["selection"])
+    raw = path.read_bytes()
+    if (hashlib.sha256(raw).hexdigest() != SELECTION or plan["inputs"]["selection"] != SELECTION
+            or plan["uuid"] is not None or plan["stage"] != "a_report"):
+        raise ValueError("Only the frozen CPU report can be resumed")
+    selection = json.loads(raw)
+    key, index = plan["single_report"], plan["position"]
+    packages = selection["packages"]
+    if (not 1 <= index <= 8 or list(packages)[index] != key or packages[key]["manifest_sha"] != key
+            or selection["data_sha256"] != cv.data.fingerprint or selection["roles_sha256"] != cv.data.roles.sha256
+            or len(cv.data.roles.report) != 4000 or selection["pilot_sha256"] != plan["inputs"]["pilot"]
+            or fingerprint(cv.tape) != TAPE_SHA or selection["tape_sha256"] != TAPE_SHA):
+        raise ValueError("Invalid isolated CPU report position or data")
+    result = report_deployments(cv.data, {key: packages[key]}, work, deadline, max_finalists=1,
+                                optional_load_errors=(EPFail, OrtNotImplemented))
+    return dict(status="completed", key=key, score=result[key], pid=os.getpid(), selection_sha256=SELECTION)
+
+
+def verify_job(root, folder, key, selection, deadline, sources, revision):
+    """Check one completed process against the original data, role and single charge."""
+    import math
+    work = folder / "work"
+    old = root / "a_report" / "work"
+    plan = json.loads(read(folder / "plan.json"))
+    result = json.loads(read(work / "result.json"))
+    supervisor = json.loads(read(work / "supervisor.json"))
+    charges = objects(work / "report-charges.jsonl")
+    measured = objects(work / "report.jsonl")
+    if (plan["source_revision"] != revision or plan["source_files"] != sources or plan["uuid"] is not None
+            or plan["hard_deadline"] != deadline or plan["outer_deadline"] != deadline
+            or plan["position"] != int(folder.name) or list(selection["packages"])[plan["position"]] != key
+            or plan["single_report"] != key or plan["stage"] != "a_report" or plan["inputs"]["selection"] != SELECTION
+            or any(sha(work / f) != sha(old / f) for f in ("runtime.json", "data.json"))
+            or supervisor["status"] != "completed" or supervisor["terminated"] or not supervisor["owned_gone"]
+            or supervisor["returncode"] != 0 or result["status"] != "completed" or result["key"] != key
+            or result["selection_sha256"] != SELECTION):
+        raise ValueError("Unverified report worker or input")
+    score = result["score"]
+    if (charges != [dict(name=key, role="Vreport", rows=4000, manifest_sha=key)]
+            or measured != [dict(name=key, manifest_sha=key, quality=score)]
+            or (score is None and not (work / "unavailable.jsonl").exists())
+            or (score is not None and (score["rows"] != 4000 or not 0 <= score["accuracy"] <= 1
+                                        or not 0 <= score["cross_entropy"] < math.inf))):
+        raise ValueError("Unexpected charge or invalid CPU measurement")
+    samples = objects(work / "resources.jsonl")
+    identities = {m["created_at"] for row in samples for m in row["members"] if m["pid"] == result["pid"]}
+    if len(identities) != 1 or any(row["gpu"] is not None for row in samples):
+        raise ValueError("No matching isolated CPU process")
+    return dict(key=key, worker=[result["pid"], identities.pop()], peak=supervisor["peak_sampled_rss"],
+                hashes={item: sha(folder / item) for item in
+                        ("plan.json", "work/report-charges.jsonl", "work/report.jsonl", "work/data.json",
+                         "work/result.json", "work/runtime.json", "work/supervisor.json", "work/resources.jsonl")})
+
 def report_evidence(root, selection):
     """Report each real cost, even if a process failed before returning its metric."""
     plan, sealed, charges, rows = check_report_prefix(root)
