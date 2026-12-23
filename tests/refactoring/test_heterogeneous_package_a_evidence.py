@@ -33,12 +33,12 @@ def test_portable_evidence_matches_offline_html_and_costs():
     assert data["elapsed"] <= 7200
     assert data["data"]["roles"] == {"fit": 40000, "calibration": 2000, "search": 4000, "report": 4000}
     assert data["cost"] == dict(cycles=45, exports=46, updates=8800, completed_steps=8800, vsearch=188000,
-                                charged_vreport=40000,
-                                vreport=4000 * sum(bool(p["vreport"]) for p in data["packages"].values()))
+                                charged_vreport=56000, vreport=36000)
     assert data["report_audit"]["returncode"] == 0xC0000409
     report = data["report_audit"]
     assert report["isolated_workers"] == 8 and 0 < report["isolated_seconds"] <= 823
-    assert report["elapsed"] == data["elapsed"] == 2462 + report["isolated_seconds"]
+    clean = data["cpu311"]
+    assert data["elapsed"] == report["elapsed"] + clean["elapsed"] == 2462 + report["isolated_seconds"] + 203
     assert report["stage"]["completed"] == 6 and len(data["packages"]) == 9
     assert [row["manifest"] for row in report["jobs"]] == [
         data["slots"][k] for k in ("uniform_SVD_Q", "uniform_P_SVD_Q", "D09", "D10", "D20", "D-16", "D-20", "D-25")]
@@ -46,9 +46,19 @@ def test_portable_evidence_matches_offline_html_and_costs():
     missing = {data["slots"][n] for n in ("uniform_P_SVD_Q", "D09", "D-25")}
     assert {k for k, item in data["packages"].items() if item["vreport"] is None} == missing
     assert {r["manifest"] for r in report["jobs"] if r["returncode"] == 0xC0000005} == missing
-    assert data["cost"]["vreport"] == 24000 and data["stages"]["a_report"]["elapsed"] <= 900
+    assert data["stages"]["a_report"]["elapsed"] == 769 and data["stages"]["a_report"]["completed"] == 9
+    assert clean["runtime"]["torch"] == "2.2.0+cpu" and clean["runtime"]["gpu"] is None
+    assert [r["manifest"] for r in clean["jobs"]] == [data["slots"][k] for k in ("uniform_SVD_Q", "uniform_P_SVD_Q", "D09", "D-25")]
+    assert len({r["hashes"]["work/report-charges.jsonl"] for r in clean["jobs"]}) == 4
+    assert {k for k, p in data["packages"].items() if p.get("vreport_cpu311")} == missing | {data["slots"]["uniform_SVD_Q"]}
+    assert all((p["vreport"] or p["vreport_cpu311"])["rows"] == 4000 for p in data["packages"].values())
     assert report["startup_returncode"] == 0xC0000409
     d01, d12 = (data["packages"][data["slots"][k]] for k in ("uniform_SVD_Q", "D-20"))
+    assert d01["vreport"] == d01["vreport_cpu311"]
+    d09, d13 = (data["packages"][data["slots"][k]] for k in ("D09", "D-25"))
+    assert d09["bytes"] - d01["bytes"] <= .001 * data["controls"]["S0"]["bytes"] < d13["bytes"] - d01["bytes"]
+    assert d09["vreport_cpu311"]["cross_entropy"] - d01["vreport_cpu311"]["cross_entropy"] <= -.003
+    assert d09["vreport_cpu311"]["accuracy"] >= d01["vreport_cpu311"]["accuracy"] - .002
     assert -.003 < d12["vreport"]["cross_entropy"] - d01["vreport"]["cross_entropy"] < 0
     assert d12["bytes"] - d01["bytes"] > .001 * data["controls"]["S0"]["bytes"]
     assert round(d01["vreport"]["accuracy"] * 4000) - round(d12["vreport"]["accuracy"] * 4000) == 1

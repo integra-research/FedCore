@@ -266,11 +266,58 @@ def portable_json(evidence):
     return "{\n  " + ",\n  ".join(encode(k) + ": " + format_field(v) for k, v in evidence.items()) + "\n}\n"
 
 
+def include_cpu311(root, evidence):
+    """Attach independent scores while keeping the original environment's nulls and D01 intact."""
+    import hashlib
+    from scripts.verify_package_a_cpu311 import PRIOR, SECONDS, ORDER, SELECTION, check_one, matches
+    folder = root.with_name(root.name + "-cpu311")
+    if not folder.exists():
+        return
+    protocol = read(folder / "protocol.json")
+    summary = read(folder / "summary.json")
+    elapsed, start = summary["elapsed"], protocol["start"]
+    if (hashlib.sha256(portable_json(evidence).encode()).hexdigest() != PRIOR or protocol["prior"] != PRIOR
+            or protocol["selection"] != SELECTION or protocol["order"] != list(ORDER)
+            or not protocol["python"].startswith("3.11.") or len(summary["jobs"]) != 4
+            or protocol["deadline"] != start + SECONDS or not 0 < elapsed <= SECONDS
+            or summary["protocol"] != sha(folder / "protocol.json") or sha(folder / "summary.json") != "8aa6673499cb7c4e3b9d737433e5185a9caf54f09cc0d9a503018a07c37e25c4"):
+        raise ValueError("Invalid CPU recheck protocol")
+    selection = read(root / "a_series/work/selection.json")
+    stage = evidence["stages"]["a_report"].copy()
+    cost = evidence["cost"]
+    boundary, workers, jobs = start, set(), []
+    for pos, original in zip(ORDER, summary["jobs"]):
+        job = folder / str(pos)
+        record = check_one(root, job, protocol, selection)
+        began = read(job / "plan.json")["started_at"]
+        if record != original or began < boundary or not record["score"] or tuple(record["worker"]) in workers:
+            raise ValueError("Missing or concurrent CPU recheck")
+        boundary = began + read(job / "work/supervisor.json")["elapsed"]
+        workers.add(tuple(record["worker"]))
+        key, score = record["key"], record["score"]
+        package = evidence["packages"][key]
+        if (boundary > start + elapsed or (pos == 1 and not matches(package["vreport"], score))
+                or (pos != 1 and package["vreport"])):
+            raise ValueError("CPU recheck control, deadline or slot mismatch")
+        package["vreport_cpu311"] = score
+        cost["charged_vreport"] += 4000
+        cost["vreport"] += 4000 * (pos != 1)
+        stage["peak_rss"] = max(stage["peak_rss"], record["peak"])
+        jobs.append(dict(manifest=key, hashes=record["hashes"]))
+    if cost["charged_vreport"] != 56000 or cost["vreport"] != 36000 or stage["elapsed"] + elapsed > 900:
+        raise ValueError("Invalid CPU totals")
+    evidence["cpu311"] = dict(python=protocol["python"], prior=PRIOR, revision=protocol["revision"], elapsed=elapsed,
+        runtime=read(folder / "1/work/runtime.json"), jobs=jobs, protocol=summary["protocol"], summary=sha(folder / "summary.json"))
+    evidence["elapsed"] += elapsed
+    evidence["stages"]["a_report"] = dict(stage, completed=cost["vreport"] // 4000, elapsed=stage["elapsed"] + elapsed)
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("run", type=Path)
     parser.add_argument("destination", type=Path)
     args = parser.parse_args()
     evidence = load_results(args.run)
+    include_cpu311(args.run, evidence)
     with args.destination.open("x", encoding="utf-8", newline="\n") as file:
         file.write(portable_json(evidence))
