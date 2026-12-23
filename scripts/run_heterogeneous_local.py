@@ -18,14 +18,15 @@ from fedcore.experiments.heterogeneous_local import (  # noqa: E402
     MODEL_SHA, RSS_LIMIT, WINDOWS, append, publish, require_time, sha,
 )
 from fedcore.experiments.compression_search_cpu_observation import OwnedWindowsTree  # noqa: E402
+from fedcore.experiments.heterogeneous_package_a_checks import A_GPU, A_STAGES  # noqa: E402
 
 
 GIB = 1024**3
 MIB = 1024**2
 PARETO_STAGES = {"pareto_search_exact", "pareto_search_survival", "pareto_search_h1", "pareto_search_h2"}
-GPU_STAGES = {"noise", "pilot", "q_only", "search", "gpu_timing", *PARETO_STAGES}
+GPU_STAGES = {"noise", "pilot", "q_only", "search", "gpu_timing", *PARETO_STAGES, *A_GPU}
 TIMING_STAGES = {"noise", "cpu_timing", "gpu_timing"}
-BACKGROUND_CONTEXT_STAGES = {"pareto_search_h1", "pareto_search_h2"}
+BACKGROUND_CONTEXT_STAGES = {"pareto_search_h1", "pareto_search_h2", *A_GPU}
 
 
 def _nvidia_query(uuid, query):
@@ -189,7 +190,16 @@ def _source_files(stage=None):
         "fedcore/algorithm/low_rank/grammar_search.py", "fedcore/algorithm/low_rank/search_selection.py",
         "fedcore/experiments/heterogeneous_search_comparison.py", "fedcore/algorithm/heterogeneous/selection.py",
     )
-    if stage == "pareto_search_h1":
+    if stage in A_STAGES:
+        paths += ("scripts/run_heterogeneous_package_a.py", "fedcore/experiments/heterogeneous_package_a.py",
+                  "fedcore/experiments/heterogeneous_package_a_checks.py", "fedcore/experiments/heterogeneous_pilot.py",
+                  "fedcore/experiments/heterogeneous_qonly_diagnostic.py", "fedcore/experiments/heterogeneous_device.py",
+                  "fedcore/algorithm/heterogeneous/contracts.py", "fedcore/algorithm/heterogeneous/qdq_placement.py",
+                  "fedcore/algorithm/heterogeneous/residual_onnx.py", "fedcore/algorithm/low_rank/cv_execution.py",
+                  "fedcore/algorithm/pruning/sparse/cv_channels.py", "fedcore/algorithm/low_rank/cv_grammar.py",
+                  "fedcore/experiments/search.py", "fedcore/metrics/pareto.py",
+                  "fedcore/algorithm/low_rank/candidate_storage.py", "fedcore/tools/registry/checkpoint_manager.py")
+    elif stage == "pareto_search_h1":
         paths += ("fedcore/experiments/heterogeneous_pilot.py",)
     elif stage == "pareto_search_h2":
         paths += ("fedcore/interfaces/fedcore_optimizer.py", "fedcore/interfaces/fedcore_dispatcher.py",
@@ -252,7 +262,8 @@ def _check_deadline_marker(marker):
 
 def _observe_child(plan_path, plan, out, counters, *, uuid, deadline, batch, window, snapshot=gpu_snapshot):
     out.mkdir()
-    worker_deadline = deadline - (300. if plan["stage"] in {"pilot", "search", *PARETO_STAGES} else 5.)
+    reserve = 30. if plan["stage"] in A_STAGES else (300. if plan["stage"] in {"pilot", "search", *PARETO_STAGES} else 5.)
+    worker_deadline = deadline - reserve
     samples = 180 if "admission_plan" in plan else 30
     before = preflight(out, uuid, counters, worker_deadline, samples=samples,
                        gpu_utilization_limit_pct=plan.get("gpu_utilization_limit_pct", 10), snapshot=snapshot)
@@ -358,7 +369,7 @@ def worker(args):
     plan = json.loads(plan_path.read_text(encoding="utf-8"))
     _verify_source(plan)
     stage = plan["stage"]
-    if stage not in WINDOWS or not 0 < args.deadline <= plan["hard_deadline"]:
+    if stage not in (*WINDOWS, *A_STAGES) or not 0 < args.deadline <= plan["hard_deadline"]:
         raise ValueError("Worker is outside its original plan")
     _admission_evidence(stage, plan, plan["uuid"])
     if (str(torch.__version__) != "2.2.0+cu121" or onnx.__version__ != "1.16.2"
@@ -384,7 +395,10 @@ def worker(args):
     publish(out / "data.json", dict(dataset_sha=cv.data.fingerprint, roles_sha=cv.data.roles.sha256,
         calibration_sha=cv.calibration_sha, checkpoint_sha=MODEL_SHA,
         roles={name: len(getattr(cv.data.roles, name)) for name in ("fit", "calibration", "search", "report")}))
-    if stage in TIMING_STAGES:
+    if stage in A_STAGES:
+        from fedcore.experiments.heterogeneous_package_a_checks import execute_stage
+        result = execute_stage(cv, plan, out, args.deadline)
+    elif stage in TIMING_STAGES:
         if args.batch not in (1, 128) or args.window not in (1, 2):
             raise ValueError("Timing batch or window differs from fixed plan")
         result = timing_worker(stage, plan["checkpoint"], cv, out / "timing", args.deadline,
