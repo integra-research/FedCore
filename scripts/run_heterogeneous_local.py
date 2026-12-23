@@ -192,6 +192,7 @@ def _source_files(stage=None):
     )
     if stage in A_STAGES:
         paths += ("scripts/run_heterogeneous_package_a.py", "fedcore/experiments/heterogeneous_package_a.py",
+                  "fedcore/experiments/heterogeneous_package_a_resume.py",
                   "fedcore/experiments/heterogeneous_package_a_checks.py", "fedcore/experiments/heterogeneous_pilot.py",
                   "fedcore/experiments/heterogeneous_qonly_diagnostic.py", "fedcore/experiments/heterogeneous_device.py",
                   "fedcore/algorithm/heterogeneous/contracts.py", "fedcore/algorithm/heterogeneous/qdq_placement.py",

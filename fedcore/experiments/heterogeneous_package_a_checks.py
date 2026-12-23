@@ -33,9 +33,14 @@ def _check_charge(folder, expected_steps, variants=("artifact",)):
     expected = [(event, i) for i in range(1, expected_steps + 1) for event in ("sgd_attempted", "sgd_completed")]
     exports = [e["artifact"] for e in events if e["event"] == "export_charged"]
     scores = [(e["artifact"], e["role"], e["rows"]) for e in events if e["event"] == "quality_charged"]
+    expected_scores = [(name, "Vsearch", 4000) for name in variants]
+    if "resumed_from" in receipt:
+        from .heterogeneous_package_a_resume import verify_rescore
+        verify_rescore(folder, receipt, events)
+        expected_scores.append(("artifact", "Vsearch", 4000))
     if (receipt["status"] != "succeeded" or receipt["sgd_attempted"] != expected_steps
             or receipt["sgd_completed"] != expected_steps or steps != expected
-            or exports != list(variants) or scores != [(name, "Vsearch", 4000) for name in variants]):
+            or exports != list(variants) or scores != expected_scores):
         raise ValueError(f"Recovery, export or Vsearch accounting differs for {folder.name}")
     return receipt
 
@@ -170,6 +175,9 @@ def execute_stage(cv, plan, work, deadline):
     pilot = Path(plan["pilot"])
     _verify_pilot(pilot.parent, cv.calibration_sha, cv.data.roles.sha256)
     if stage == "a_exact":
+        if plan.get("continuation"):
+            from .heterogeneous_package_a_resume import ContinueExact
+            cv = ContinueExact(cv, plan["continuation"]["previous"])
         run_local_exact_table(cv, work, pilot, deadline)
         table = _exact(work / "exact-table.json", pilot)
         return dict(status="completed", front=len(table["front"]), charged=table["charged_evaluations"])

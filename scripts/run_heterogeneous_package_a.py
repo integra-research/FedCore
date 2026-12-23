@@ -10,6 +10,9 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from fedcore.experiments.heterogeneous_local import MODEL_SHA, publish, require_time, sha  # noqa: E402
 from fedcore.experiments.heterogeneous_package_a_checks import A_GPU, A_STAGES  # noqa: E402
+from fedcore.experiments.heterogeneous_package_a_resume import (  # noqa: E402
+    DEBIT_SECONDS, OLD_STAGES, validate_interruption,
+)
 from scripts.run_heterogeneous_local import (  # noqa: E402
     _completed_worker, _read_receipt, _run_child, _source_files, _verify_source,
 )
@@ -57,6 +60,19 @@ def _check_location(root):
         raise ValueError("Use a new local directory on D: under Windows")
 
 
+def _adopt(previous, paths, digests):
+    stages = _read_receipt(previous / "failure.json")["completed"]
+    for stage in OLD_STAGES:
+        work = previous / stage / "work"
+        _completed_worker(work)
+        for name, file in (("supervisor", "supervisor.json"), ("result", "result.json")):
+            paths[f"{stage}_{name}"] = str(work / file)
+        name, file = ARTIFACTS[stage]
+        paths[name] = str(work / file)
+    digests.update({name: sha(path) for name, path in paths.items()})
+    return stages
+
+
 def run(args):
     from fedcore.experiments.heterogeneous_device import validate_gpu_uuid
 
@@ -65,16 +81,27 @@ def run(args):
     _check_location(root)
     checkpoint, data_root = args.checkpoint.resolve(strict=True), args.data_root.resolve(strict=True)
     revision = _revision()
+    sources = _source_files("a_inputs")
+    previous = getattr(args, "resume_exact_from", None)
+    continuation, debit, windows = None, 0, WINDOWS
+    stages, paths, digests = {}, {}, {}
+    if previous:
+        previous = previous.resolve(strict=True)
+        if root != previous.with_name(previous.name + "-continuation"):
+            raise ValueError("Only one sibling continuation directory is allowed")
+        continuation = validate_interruption(previous, args.uuid, checkpoint, data_root, sources)
+        stages = _adopt(previous, paths, digests)
+        debit = DEBIT_SECONDS
+        windows = ((2400 - debit, ("a_exact",)), *WINDOWS[2:])
     root.mkdir(exist_ok=False)
     start = time.perf_counter()
-    outer = start + 7200.
-    stages, paths, digests = {}, {}, {}
-    sources = _source_files("a_inputs")
+    outer = start + 7200. - debit
     publish(root / "protocol.json", dict(schema="fedcore-pareto-a-v1", source_revision=revision, stages=A_STAGES,
-            source_files=sources, windows=WINDOWS, started_at=start, hard_deadline=outer, checkpoint_sha=MODEL_SHA,
+            source_files=sources, windows=windows, started_at=start, hard_deadline=outer, checkpoint_sha=MODEL_SHA,
+            continuation=continuation, vsearch_rows=184000 + (4000 if continuation else 0),
             split_seed=20261102, model_seed=20261124, series_seed=307, attempts=45, exports=46, updates=8800))
     try:
-        for seconds, group in WINDOWS:
+        for seconds, group in windows:
             deadline = min(outer, time.perf_counter() + seconds)
             for stage in group:
                 began = time.perf_counter()
@@ -86,7 +113,8 @@ def run(args):
                             source_files=sources, started_at=began, hard_deadline=deadline, outer_deadline=outer,
                             uuid=args.uuid if gpu else None, checkpoint=str(checkpoint), data_root=str(data_root),
                             inputs=digests.copy(), **paths, gpu_utilization_limit_pct=None,
-                            allow_background_contexts=gpu, gpu_observer="nvml" if gpu else None)
+                            allow_background_gpu_contexts=gpu, gpu_observer="nvml" if gpu else None,
+                            continuation=continuation)
                 _verify_source(plan)
                 folder = root / stage
                 folder.mkdir()
@@ -102,17 +130,18 @@ def run(args):
                                      result_sha256=sha(folder / "work" / "result.json"))
                 print(json.dumps({stage: stages[stage]}), flush=True)
         require_time(outer)
-        publish(root / "summary.json", dict(status="completed", elapsed=time.perf_counter()-start,
+        publish(root / "summary.json", dict(status="completed", elapsed=debit+time.perf_counter()-start,
                                             stages=stages, source_revision=revision))
     except Exception as error:
         publish(root / "failure.json", dict(status="incomplete", error=repr(error), completed=stages,
-                                            elapsed=time.perf_counter()-start))
+                                            elapsed=debit+time.perf_counter()-start))
         raise
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--uuid", required=True)
+    parser.add_argument("--resume-exact-from", type=Path, help="Only the approved interrupted first ONNX evaluation")
     for name in ("output", "checkpoint", "data-root"):
         parser.add_argument("--" + name, type=Path, required=True)
     run(parser.parse_args())

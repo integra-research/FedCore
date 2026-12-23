@@ -98,6 +98,8 @@ def test_fixed_controller_owns_clock_and_never_renews_a_failed_stage(tmp_path, m
         called.append((stage, deadline))
         assert plan["hard_deadline"] == deadline
         assert (plan["uuid"] is not None) == (stage in checks.A_GPU)
+        assert plan["allow_background_gpu_contexts"] == (stage in checks.A_GPU)
+        assert "allow_background_contexts" not in plan
         assert plan["outer_deadline"] == 8200.
         assert all(runner.sha(plan[k]) == v for k, v in plan["inputs"].items())
         work.mkdir()
