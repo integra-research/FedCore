@@ -374,7 +374,11 @@ def worker(args):
     if stage not in (*WINDOWS, *A_STAGES) or not 0 < args.deadline <= plan["hard_deadline"]:
         raise ValueError("Worker is outside its original plan")
     _admission_evidence(stage, plan, plan["uuid"])
-    if (str(torch.__version__) != "2.2.0+cu121" or onnx.__version__ != "1.16.2"
+    clean = plan.get("cpu311") is True
+    if clean and (stage != "a_report" or sys.version_info[:2] != (3, 11) or plan["uuid"] is not None
+                  or not plan.get("single_report") or plan["position"] not in (1, 2, 3, 8)):
+        raise ValueError("Unexpected CPU-only verification job")
+    if (str(torch.__version__) != ("2.2.0+cpu" if clean else "2.2.0+cu121") or onnx.__version__ != "1.16.2"
             or onnxruntime.__version__ != "1.18.1" or "CPUExecutionProvider" not in onnxruntime.get_available_providers()):
         raise ValueError("Unsupported pinned Torch/ONNX/ORT environment")
     torch.set_num_threads(2)

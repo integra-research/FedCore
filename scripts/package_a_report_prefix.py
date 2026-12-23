@@ -71,7 +71,7 @@ def single_score(cv, plan, work, deadline):
     return dict(status="completed", key=key, score=result[key], pid=os.getpid(), selection_sha256=SELECTION)
 
 
-def verify_job(root, folder, key, selection, deadline, sources, revision):
+def verify_job(root, folder, key, selection, deadline, sources, revision, *, cpu311=False):
     """Check one completed process against the original data, role and single charge."""
     import math
     work = folder / "work"
@@ -81,11 +81,15 @@ def verify_job(root, folder, key, selection, deadline, sources, revision):
     supervisor = json.loads(read(work / "supervisor.json"))
     charges = objects(work / "report-charges.jsonl")
     measured = objects(work / "report.jsonl")
+    runtime = json.loads(read(old / "runtime.json"))
+    if cpu311:
+        runtime = dict(runtime, torch="2.2.0+cpu")
     if (plan["source_revision"] != revision or plan["source_files"] != sources or plan["uuid"] is not None
             or plan["hard_deadline"] != deadline or plan["outer_deadline"] != deadline
             or plan["position"] != int(folder.name) or list(selection["packages"])[plan["position"]] != key
             or plan["single_report"] != key or plan["stage"] != "a_report" or plan["inputs"]["selection"] != SELECTION
-            or any(sha(work / f) != sha(old / f) for f in ("runtime.json", "data.json"))
+            or plan.get("cpu311", False) is not cpu311 or json.loads(read(work / "runtime.json")) != runtime
+            or sha(work / "data.json") != sha(old / "data.json")
             or supervisor["status"] != "completed" or supervisor["terminated"] or not supervisor["owned_gone"]
             or supervisor["returncode"] != 0 or result["status"] != "completed" or result["key"] != key
             or result["selection_sha256"] != SELECTION):

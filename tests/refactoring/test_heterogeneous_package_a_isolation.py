@@ -1,4 +1,4 @@
-"""Only eight new CPU jobs are authorized. Do not construct models or read CIFAR-10 here."""
+"""Test isolation and the environment control without loading models or reading CIFAR-10."""
 import json
 
 import pytest
@@ -9,6 +9,15 @@ from scripts import package_a_report_prefix as prefix
 
 def write(path, value):
     path.write_text(json.dumps(value), encoding="utf-8")
+
+
+def test_cpu311_requires_complete_control_and_unique_positions():
+    from scripts.verify_package_a_cpu311 import ORDER, SECONDS, matches
+    metric = dict(rows=4000, accuracy=.94125, cross_entropy=.225)
+    assert ORDER == (1, 2, 3, 8) and SECONDS == 900 - 566
+    assert matches(metric, metric)
+    for bad in (None, dict(metric, rows=3999), dict(metric, accuracy=.941), dict(metric, cross_entropy=.225000001)):
+        assert not matches(metric, bad)
 
 
 def test_report_single_use_and_shared_budget(tmp_path, monkeypatch):
