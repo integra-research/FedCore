@@ -24,9 +24,10 @@ from fedcore.experiments.heterogeneous_package_a_checks import A_GPU, A_STAGES  
 GIB = 1024**3
 MIB = 1024**2
 PARETO_STAGES = {"pareto_search_exact", "pareto_search_survival", "pareto_search_h1", "pareto_search_h2"}
-GPU_STAGES = {"noise", "pilot", "q_only", "search", "gpu_timing", *PARETO_STAGES, *A_GPU}
+B_STAGES = ("b_search", "b_report")
+GPU_STAGES = {"noise", "pilot", "q_only", "search", "gpu_timing", "b_search", *PARETO_STAGES, *A_GPU}
 TIMING_STAGES = {"noise", "cpu_timing", "gpu_timing"}
-BACKGROUND_CONTEXT_STAGES = {"pareto_search_h1", "pareto_search_h2", *A_GPU}
+BACKGROUND_CONTEXT_STAGES = {"pareto_search_h1", "pareto_search_h2", "b_search", *A_GPU}
 
 
 def _nvidia_query(uuid, query):
@@ -179,6 +180,12 @@ def preflight(path, uuid, counters, deadline, *, samples=30, gpu_utilization_lim
 
 
 def _source_files(stage=None):
+    if stage in B_STAGES:
+        extra = ("scripts/run_heterogeneous_package_b.py", "docs/heterogeneous_compression/package_b/protocol.json",
+                 "fedcore/experiments/heterogeneous_package_b.py", "fedcore/experiments/heterogeneous_package_b_search.py",
+                 "fedcore/interfaces/fedcore_optimizer.py", "fedcore/interfaces/fedcore_dispatcher.py",
+                 "fedcore/interfaces/search_trace.py")
+        return {**_source_files("a_series"), **{name: sha(ROOT / name) for name in extra}}
     paths = (
         "scripts/run_heterogeneous_local.py", "fedcore/experiments/quantization_pilot_guard.py",
         "fedcore/experiments/compression_search_cpu_observation.py",
@@ -264,7 +271,7 @@ def _check_deadline_marker(marker):
 
 def _observe_child(plan_path, plan, out, counters, *, uuid, deadline, batch, window, snapshot=gpu_snapshot):
     out.mkdir()
-    reserve = 30. if plan["stage"] in A_STAGES else (300. if plan["stage"] in {"pilot", "search", *PARETO_STAGES} else 5.)
+    reserve = 30. if plan["stage"] in (*A_STAGES, *B_STAGES) else (300. if plan["stage"] in {"pilot", "search", *PARETO_STAGES} else 5.)
     worker_deadline = deadline - reserve
     samples = 180 if "admission_plan" in plan else 30
     before = preflight(out, uuid, counters, worker_deadline, samples=samples,
@@ -371,12 +378,12 @@ def worker(args):
     plan = json.loads(plan_path.read_text(encoding="utf-8"))
     _verify_source(plan)
     stage = plan["stage"]
-    if stage not in (*WINDOWS, *A_STAGES) or not 0 < args.deadline <= plan["hard_deadline"]:
+    if stage not in (*WINDOWS, *A_STAGES, *B_STAGES) or not 0 < args.deadline <= plan["hard_deadline"]:
         raise ValueError("Worker is outside its original plan")
     _admission_evidence(stage, plan, plan["uuid"])
     clean = plan.get("cpu311") is True
-    if clean and (stage != "a_report" or sys.version_info[:2] != (3, 11) or plan["uuid"] is not None
-                  or not plan.get("single_report") or plan["position"] not in (1, 2, 3, 8)):
+    if clean and (sys.version_info[:2] != (3, 11) or plan["uuid"] is not None or not plan.get("single_report")
+                  or not (stage == "a_report" and plan["position"] in (1, 2, 3, 8) or stage == "b_report")):
         raise ValueError("Unexpected CPU-only verification job")
     if (str(torch.__version__) != ("2.2.0+cpu" if clean else "2.2.0+cu121") or onnx.__version__ != "1.16.2"
             or onnxruntime.__version__ != "1.18.1" or "CPUExecutionProvider" not in onnxruntime.get_available_providers()):
@@ -401,7 +408,10 @@ def worker(args):
     publish(out / "data.json", dict(dataset_sha=cv.data.fingerprint, roles_sha=cv.data.roles.sha256,
         calibration_sha=cv.calibration_sha, checkpoint_sha=MODEL_SHA,
         roles={name: len(getattr(cv.data.roles, name)) for name in ("fit", "calibration", "search", "report")}))
-    if stage == "a_report" and "single_report" in plan:
+    if stage in B_STAGES:
+        from fedcore.experiments.heterogeneous_package_b import execute
+        result = execute(cv, plan, out, args.deadline)
+    elif stage == "a_report" and "single_report" in plan:
         from scripts.package_a_report_prefix import single_score
         result = single_score(cv, plan, out, args.deadline)
     elif stage in A_STAGES:

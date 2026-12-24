@@ -1,0 +1,32 @@
+{
+  "schema": "fedcore-heterogeneous-b-v1",
+  "revision_a": "b6ad96166ba4f1045786fe783047ca3fb6b20958",
+  "archive_plan": "a670f528d85541395a14f51be901a67375502cc3f002cdfc8b087fbd5eba90ae",
+  "archive_supervisor": "f6c9e3cad8b3800918fc369a5e2b20651a8a889d1caefea74d4945116caad528",
+  "archive_wrapper": "88a07a246b0530c16b72f42f99b882714eb8b85328fe8aa624ceb1c7f989e089",
+  "selection": "a85e62ebd4b934161f67702958bb5722593ff66aaf76e136a6ad8533f2bd2a37",
+  "model_seed": 20261124,
+  "split_seed": 20261102,
+  "order": {
+    "307": ["D", "U", "G", "E0", "E1", "E2"],
+    "401": ["E1", "E2", "E0", "G", "U", "D"]
+  },
+  "archived": "307-D",
+  "rank": ["G", "E0", "E1", "E2"],
+  "percent": [16, 20, 25],
+  "primary": 20,
+  "starts": 8,
+  "paid": 24,
+  "proposals": 240,
+  "global_moves": [9, 13, 17, 21],
+  "schedule": [5, 7, 4],
+  "seconds": {
+    "B1": 9000,
+    "B2": 10800,
+    "report": 2700
+  },
+  "per_arm": 3000,
+  "reserve": 30,
+  "sgd": 200,
+  "report_packages": 39
+}
