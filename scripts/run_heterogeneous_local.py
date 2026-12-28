@@ -25,9 +25,11 @@ GIB = 1024**3
 MIB = 1024**2
 PARETO_STAGES = {"pareto_search_exact", "pareto_search_survival", "pareto_search_h1", "pareto_search_h2"}
 B_STAGES = ("b_search", "b_report")
-GPU_STAGES = {"noise", "pilot", "q_only", "search", "gpu_timing", "b_search", *PARETO_STAGES, *A_GPU}
+C_GPU = ("c_train", "c_pilot", "c_exact", "c_fixed", "c_arm")
+C_STAGES = (*C_GPU, "c_report")
+GPU_STAGES = {"noise", "pilot", "q_only", "search", "gpu_timing", "b_search", *PARETO_STAGES, *A_GPU, *C_GPU}
 TIMING_STAGES = {"noise", "cpu_timing", "gpu_timing"}
-BACKGROUND_CONTEXT_STAGES = {"pareto_search_h1", "pareto_search_h2", "b_search", *A_GPU}
+BACKGROUND_CONTEXT_STAGES = {"pareto_search_h1", "pareto_search_h2", "b_search", *A_GPU, *C_GPU}
 
 
 def _nvidia_query(uuid, query):
@@ -180,6 +182,12 @@ def preflight(path, uuid, counters, deadline, *, samples=30, gpu_utilization_lim
 
 
 def _source_files(stage=None):
+    if stage in C_STAGES:
+        extra = ("scripts/run_heterogeneous_package_c.py", "docs/heterogeneous_compression/package_c/PROTOCOL.md",
+                 "docs/heterogeneous_compression/package_c/protocol.json", "fedcore/experiments/heterogeneous_series.py",
+                 "fedcore/experiments/heterogeneous_package_c.py", "fedcore/experiments/heterogeneous_package_c_selection.py",
+                 "fedcore/algorithm/heterogeneous/protocol.py")
+        return {**_source_files("b_search"), **{name: sha(ROOT / name) for name in extra}}
     if stage in B_STAGES:
         extra = ("scripts/run_heterogeneous_package_b.py", "docs/heterogeneous_compression/package_b/protocol.json",
                  "fedcore/experiments/heterogeneous_package_b.py", "fedcore/experiments/heterogeneous_package_b_search.py",
@@ -219,7 +227,10 @@ def _source_files(stage=None):
 def _verify_source(receipt):
     if receipt["source_files"] != _source_files(receipt["stage"]):
         raise ValueError("Local executor source changed")
-    if sha(receipt["checkpoint"]) != MODEL_SHA:
+    if receipt["stage"] in C_STAGES:
+        from fedcore.experiments.heterogeneous_package_c import verify_job
+        verify_job(receipt)
+    elif sha(receipt["checkpoint"]) != MODEL_SHA:
         raise ValueError("Frozen ResNet18 checkpoint changed")
     for name, digest in receipt["inputs"].items():
         if sha(receipt[name]) != digest:
@@ -301,6 +312,7 @@ def _observe_child(plan_path, plan, out, counters, *, uuid, deadline, batch, win
         try:
             tree = OwnedWindowsTree(command, ROOT, log, errors, env=env)
             last_gpu, last_snapshot, peak = 0., began, 0
+            sampled_at = began
             while tree.active_count():
                 operation = "capture_owned_resources"
                 require_time(worker_deadline)
@@ -318,9 +330,13 @@ def _observe_child(plan_path, plan, out, counters, *, uuid, deadline, batch, win
                 for marker in (out / "active-request.json", out / "active-arm.json"):
                     operation = f"read_{marker.name}"
                     _check_deadline_marker(marker)
-                if now - last_gpu >= .75:
+                if now - last_gpu >= (.5 if plan["stage"] in C_STAGES else .75):
                     operation = "sample_hardware_resources"
                     row = _resources(out, uuid, counters, snapshot)
+                    if plan["stage"] in C_STAGES and row["at"] - sampled_at > 2:
+                        observation_gap = row["at"] - sampled_at
+                        raise RuntimeError("Resource sampling gap exceeded two seconds")
+                    sampled_at = row["at"]
                     gpu = row["gpu"]
                     operation = "write_resource_journal"
                     append(out / "resources.jsonl", rss=rss, members=members, **row)
@@ -340,6 +356,8 @@ def _observe_child(plan_path, plan, out, counters, *, uuid, deadline, batch, win
                 raise RuntimeError("Worker did not terminate cleanly: " + str(returncode))
             if time.perf_counter() - last_snapshot > 2 or not (out / "resources.jsonl").is_file():
                 raise RuntimeError("Resource observation did not cover worker completion")
+            if plan["stage"] in C_STAGES and time.perf_counter() - sampled_at > 2:
+                raise RuntimeError("Resource samples did not cover worker completion")
             status = "completed"
         except Exception as error:
             failure = repr(error)
@@ -378,12 +396,12 @@ def worker(args):
     plan = json.loads(plan_path.read_text(encoding="utf-8"))
     _verify_source(plan)
     stage = plan["stage"]
-    if stage not in (*WINDOWS, *A_STAGES, *B_STAGES) or not 0 < args.deadline <= plan["hard_deadline"]:
+    if stage not in (*WINDOWS, *A_STAGES, *B_STAGES, *C_STAGES) or not 0 < args.deadline <= plan["hard_deadline"]:
         raise ValueError("Worker is outside its original plan")
     _admission_evidence(stage, plan, plan["uuid"])
     clean = plan.get("cpu311") is True
     if clean and (sys.version_info[:2] != (3, 11) or plan["uuid"] is not None or not plan.get("single_report")
-                  or not (stage == "a_report" and plan["position"] in (1, 2, 3, 8) or stage == "b_report")):
+                  or not (stage == "a_report" and plan["position"] in (1, 2, 3, 8) or stage in ("b_report", "c_report"))):
         raise ValueError("Unexpected CPU-only verification job")
     if (str(torch.__version__) != ("2.2.0+cpu" if clean else "2.2.0+cu121") or onnx.__version__ != "1.16.2"
             or onnxruntime.__version__ != "1.18.1" or "CPUExecutionProvider" not in onnxruntime.get_available_providers()):
@@ -404,6 +422,15 @@ def worker(args):
     publish(out / "runtime.json", dict(torch=str(torch.__version__), onnx=onnx.__version__,
         ort=onnxruntime.__version__, gpu=binding, threads=torch.get_num_threads(),
         matmul_tf32=torch.backends.cuda.matmul.allow_tf32, cudnn_tf32=torch.backends.cudnn.allow_tf32))
+    if stage in C_STAGES:
+        from fedcore.experiments.heterogeneous_package_c import execute
+        result = execute(plan, out, args.deadline)
+        require_time(args.deadline)
+        _verify_source(plan)
+        if binding is not None:
+            result["peak_torch_reserved_bytes"] = torch.cuda.max_memory_reserved(0)
+        publish(out / "result.json", result)
+        return
     cv = LocalCV(plan["checkpoint"], plan["data_root"], args.deadline)
     publish(out / "data.json", dict(dataset_sha=cv.data.fingerprint, roles_sha=cv.data.roles.sha256,
         calibration_sha=cv.calibration_sha, checkpoint_sha=MODEL_SHA,

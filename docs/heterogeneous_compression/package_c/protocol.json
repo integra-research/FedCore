@@ -1,0 +1,110 @@
+{
+  "schema": "fedcore-heterogeneous-c-v1",
+  "base": "032eca0c734237b076dcf3b36bcb6268c99deade",
+  "B_sha256": "94683c61434a3d8c61ed7c8e1571a3b10b02e84117cccd8589585610faf1f753",
+  "model_seeds": [
+    31001,
+    31002,
+    31003
+  ],
+  "split_seed": 20261102,
+  "order": [
+    {
+      "m0_seed": 31001,
+      "seed": 503,
+      "order": [
+        "D",
+        "E0"
+      ]
+    },
+    {
+      "m0_seed": 31001,
+      "seed": 601,
+      "order": [
+        "E0",
+        "D"
+      ]
+    },
+    {
+      "m0_seed": 31002,
+      "seed": 503,
+      "order": [
+        "E0",
+        "D"
+      ]
+    },
+    {
+      "m0_seed": 31002,
+      "seed": 601,
+      "order": [
+        "D",
+        "E0"
+      ]
+    },
+    {
+      "m0_seed": 31003,
+      "seed": 503,
+      "order": [
+        "D",
+        "E0"
+      ]
+    },
+    {
+      "m0_seed": 31003,
+      "seed": 601,
+      "order": [
+        "E0",
+        "D"
+      ]
+    }
+  ],
+  "limits": {
+    "strict": {
+      "delta_ce": 0.01,
+      "extra_errors": 10
+    },
+    "primary": {
+      "delta_ce": 0.02,
+      "extra_errors": 20
+    },
+    "broad": {
+      "delta_ce": 0.05,
+      "extra_errors": 80
+    }
+  },
+  "fixed": {
+    "401-E0-24": "bc7b7aea28c6972ff17a406e0dbd0e45eec8dd56a6615a9f5e6e46fa5db09bf9",
+    "401-E0-16": "be7f367888b6307bbbe936b3ccde3a7eada60af0fbec45d8a20e6db1cff643c1",
+    "401-D-12": "6406a1c743fb68de9c05d570c5fa574a2b07eb683cf62c81538a301b908966b2",
+    "401-D-1": "10903d05469e18f8484aef6d4ab138fb2fc7f3b8a06985ebd1b17a890c1c4380",
+    "401-D-2": "bbdb9bac552cd3263925f49789668786b1a47dbaf823c97015f346a1a568f129"
+  },
+  "maxima": {
+    "cpu_only_minutes": 120,
+    "mixed_rtx_minutes": 780,
+    "total_minutes": 900,
+    "training_sgd": 75120,
+    "cycles": 360,
+    "paid_in_D_and_E0": 288,
+    "recoveries": 357,
+    "recovery_sgd": 71400,
+    "total_sgd": 146520,
+    "exports": 363,
+    "Vsearch": 1452000,
+    "Vreport_files_max": 57,
+    "Vreport": 228000
+  },
+  "seconds": {
+    "c0": 900,
+    "c_train": 5400,
+    "controls": 2400,
+    "c_fixed": 600,
+    "c_arm": 1800,
+    "report": 6300,
+    "c_report": 90
+  },
+  "reserve": 5,
+  "cycle": 100,
+  "proposals": 240,
+  "paid": 24
+}

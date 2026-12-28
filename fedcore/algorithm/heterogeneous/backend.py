@@ -257,17 +257,17 @@ def inspect_qdq(graph, selected_nodes):
     return tuple(checked)
 
 
-def _ort_session(path):
+def _ort_session(path, *, threads=1):
     import onnxruntime as ort
     options = ort.SessionOptions()
-    options.intra_op_num_threads = 1
+    options.intra_op_num_threads = threads
     options.inter_op_num_threads = 1
     return ort.InferenceSession(str(path), options, providers=["CPUExecutionProvider"])
 
 
 class OnnxRuntimeDeployment:
-    def __init__(self, path, manifest):
-        self.session = _ort_session(path)
+    def __init__(self, path, manifest, *, threads=1):
+        self.session = _ort_session(path, threads=threads) if threads != 1 else _ort_session(path)
         self.manifest = manifest
 
     def __call__(self, inputs):
@@ -687,12 +687,14 @@ def _load_onnx_graph(path, manifest, *, expected_biases=None):
     _inspect_selected_qdq(graph, selected)
 
 
-def load_deployment(manifest_path):
+def load_deployment(manifest_path, *, ort_threads=1):
     path = Path(manifest_path).resolve()
     manifest = json.loads(path.read_text(encoding="utf-8"))
     _check_manifest(path, manifest)
     if manifest["backend"] == "onnxruntime":
         model_path = path.parent / "model.onnx"
         _load_onnx_graph(model_path, manifest)
-        return OnnxRuntimeDeployment(model_path, manifest)
+        if type(ort_threads) is not int or ort_threads < 1:
+            raise ValueError("A positive ONNX Runtime thread count is required")
+        return OnnxRuntimeDeployment(model_path, manifest, threads=ort_threads)
     return TensorRTDeployment(path.parent / "model.engine", manifest)

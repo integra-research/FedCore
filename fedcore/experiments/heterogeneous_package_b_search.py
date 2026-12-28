@@ -287,11 +287,16 @@ def run_search(space, mode, seed, initial, evaluate, deadline, emit):
     StructuralInvalid or NumericalFailure. Fatal evaluator and journal
     exceptions propagate to the caller without retries.
     """
-    import numpy as np
-
     if (type(mode) is not str or mode not in ("U", "G", "E0", "E1", "E2")
             or type(seed) is not int or seed not in (307, 401)):
         raise ValueError("Unknown Package B search mode or seed")
+    return run_ordered_search(space, mode, seed, initial, evaluate, deadline, emit)
+
+
+def run_ordered_search(space, mode, seed, initial, evaluate, deadline, emit):
+    """Run a prevalidated profile, preserving the B proposal, cache and charging rules."""
+    import numpy as np
+
     if type(deadline) not in (int, float) or not math.isfinite(deadline):
         raise ValueError("A finite absolute deadline is required")
     session = _Search(space, mode, seed, evaluate, min(deadline, time.perf_counter() + 2970), emit)

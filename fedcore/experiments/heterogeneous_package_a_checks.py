@@ -45,7 +45,7 @@ def _check_charge(folder, expected_steps, variants=("artifact",)):
     return receipt
 
 
-def _verify_pilot(work, calibration_sha, roles_sha):
+def _verify_pilot(work, calibration_sha, roles_sha, *, model_sha=MODEL_SHA):
     from .heterogeneous_qonly_local import _verify_pair
 
     pilot = _read(work / "pilot.json")
@@ -54,7 +54,7 @@ def _verify_pilot(work, calibration_sha, roles_sha):
         raise ValueError("The order of pilot charges changed")
     rows = pilot["rows"]
     gate = pilot_gate(rows)
-    if (pilot["status"] != "completed" or pilot["model_sha"] != MODEL_SHA or pilot["roles_sha"] != roles_sha
+    if (pilot["status"] != "completed" or pilot["model_sha"] != model_sha or pilot["roles_sha"] != roles_sha
             or list(rows) != [name for name, _ in PILOT_SEQUENCE] or not gate["ready_for_search"]
             or pilot["gate"] != gate or pilot["calibration_rows"] != 2000):
         raise ValueError("Package A requires a fresh, complete, repeatable pilot")
@@ -74,9 +74,9 @@ def _verify_pilot(work, calibration_sha, roles_sha):
             lineage = _read(other["manifest"])["ptq_placement"]["calibration_lineage"]
             if lineage["standard_qdq_onnx_sha256"] != _read(manifest)["model_sha256"]:
                 raise ValueError("The second Q-only export does not descend from the standard Q/DQ graph")
-        if name in CONTROLS:
-            size, model_sha, manifest_sha, ce, accuracy = CONTROLS[name]
-            if ((row["bytes"], _read(manifest)["model_sha256"], row["manifest_sha"]) != (size, model_sha, manifest_sha)
+        if model_sha == MODEL_SHA and name in CONTROLS:
+            size, expected_sha, manifest_sha, ce, accuracy = CONTROLS[name]
+            if ((row["bytes"], _read(manifest)["model_sha256"], row["manifest_sha"]) != (size, expected_sha, manifest_sha)
                     or abs(row["quality"]["cross_entropy"] - ce) > .002
                     or abs(row["quality"]["accuracy"] - accuracy) > .002):
                 raise ValueError(f"Investigate the difference from the archived control {name} before proceeding")
