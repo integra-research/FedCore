@@ -1,6 +1,6 @@
 """Local hardware profile for the frozen ResNet18 pilot and bounded Evo panel."""
 from collections import Counter
-from contextlib import contextmanager
+from contextlib import ExitStack, contextmanager
 from dataclasses import asdict, replace
 import hashlib
 import json
@@ -88,10 +88,15 @@ def quality_ok(quality, control):
 
 
 def repeat_ok(first, second, dense):
+    a, b = first["quality"], second["quality"]
+    # Compare counts exactly at the inclusive eight-error boundary on CIFAR.
+    if a.get("rows") == b.get("rows") == 4000:
+        close = abs(round(a["accuracy"] * 4000) - round(b["accuracy"] * 4000)) <= 8
+    else:
+        close = abs(a["accuracy"] - b["accuracy"]) <= .002
     return (first["bytes"] == second["bytes"]
-            and quality_ok(first["quality"], dense) == quality_ok(second["quality"], dense)
-            and all(abs(first["quality"][k] - second["quality"][k]) <= .002
-                    for k in ("accuracy", "cross_entropy")))
+            and quality_ok(a, dense) == quality_ok(b, dense) and close
+            and max(a["cross_entropy"], b["cross_entropy"]) <= min(a["cross_entropy"], b["cross_entropy"]) + .002)
 
 
 def pilot_gate(rows):
@@ -107,10 +112,10 @@ def pilot_gate(rows):
                 all(math.isfinite(row["seconds"]) and 0 < row["seconds"] <= 100. for row in standard))
 
 
-def load_source(checkpoint):
+def load_source(checkpoint, *, expected=MODEL_SHA):
     from fedcore.tools.registry.checkpoint_manager import CheckpointManager
     raw = Path(checkpoint).read_bytes()
-    if hashlib.sha256(raw).hexdigest() != MODEL_SHA:
+    if hashlib.sha256(raw).hexdigest() != expected:
         raise ValueError("Saved ResNet18 checkpoint hash differs")
     return CheckpointManager(None).deserialize_from_bytes(raw, device="cpu").eval()
 
@@ -118,7 +123,8 @@ def load_source(checkpoint):
 class LocalCV:
     """Owns the frozen local inputs and delegates numerical work to existing executors."""
 
-    def __init__(self, checkpoint, data_root, deadline, *, frozen_statistics=None):
+    def __init__(self, checkpoint, data_root, deadline, *, frozen_statistics=None,
+                 model_seed=MODEL_SEED, model_sha=MODEL_SHA, deployment_loader=None):
         from fedcore.algorithm.heterogeneous.backend import BackendSpec
         from fedcore.algorithm.heterogeneous import default_alternatives, prepare_space
         from fedcore.algorithm.low_rank.compression_graph import RuntimeOptions
@@ -130,7 +136,9 @@ class LocalCV:
 
         require_time(deadline)
         self.frozen_statistics = frozen_statistics
-        self.source = load_source(checkpoint)
+        self.source = load_source(checkpoint, expected=model_sha)
+        self.model_sha = model_sha
+        self.deployment_loader = deployment_loader
         self.data = CifarTrainingData(data_root, split_seed=20261102, train_integrity_only=True)
         self.calibration = self.data.calibration_tensor()
         self.calibration_sha = _calibration(self.calibration)
@@ -144,9 +152,10 @@ class LocalCV:
         if type(self.space) is ValidationFailure:
             raise ValueError(str(self.space))
         self.config = RecoveryConfig(updates=RECOVERY_UPDATES)
-        self.tape = recovery_tape(self.data.roles.fit, model_seed=MODEL_SEED, config=self.config)
+        self.tape = recovery_tape(self.data.roles.fit, model_seed=model_seed, config=self.config)
 
-    def evaluate(self, workflow, output, deadline, *, recover=True, snapshot=False, placement=None):
+    def evaluate(self, workflow, output, deadline, *, recover=True, snapshot=False, placement=None,
+                 next_export=None):
         from fedcore.algorithm.heterogeneous import execute_float_workflow
         from fedcore.algorithm.low_rank.cv_execution import CVWorkflowSuccess
         from fedcore.tools.registry.checkpoint_manager import CheckpointManager
@@ -184,6 +193,9 @@ class LocalCV:
             if snapshot:
                 row["recovered_sha"] = sha(checkpoint)
             if placement is not None:
+                if next_export is not None:
+                    deadline = next_export()
+                    placement_start = time.perf_counter()
                 variant = execute_float_workflow(self.source, self.calibration, placement,
                                                  frozen_statistics=self.frozen_statistics)
                 if (type(variant) is not CVWorkflowSuccess
@@ -193,7 +205,7 @@ class LocalCV:
                 variant.model.load_state_dict(model.state_dict(), strict=True)
                 if inventory_fingerprint(capture_inventory(variant.model)) != inventory_fingerprint(capture_inventory(model)):
                     raise ValueError("Both PTQ policies must use identical recovered weights")
-                alternative_started = time.perf_counter()
+                alternative_started = placement_start if next_export is not None else time.perf_counter()
                 row["placement"] = self.export_score(variant.model.eval(), placement, recovery,
                                                        output / "placement", deadline, ledger)
                 row["placement"]["seconds"] = time.perf_counter() - alternative_started
@@ -215,7 +227,7 @@ class LocalCV:
                                    recovery_evidence=recovery)
         if type(artifact) is not DeploymentArtifact:
             raise RuntimeError("Deployment export failed: " + str(artifact))
-        runner = artifact.load()
+        runner = self.deployment_loader(artifact.manifest_path) if self.deployment_loader else artifact.load()
         require_time(deadline)
         ledger.record("quality_charged", artifact=output.name, role="Vsearch", rows=4000)
         quality = evaluate_loaded(runner, self.data.search_batches(), deadline=deadline, expected_rows=4000)
@@ -266,7 +278,8 @@ def pilot_resume_prefix(work):
     return rows, pending
 
 
-def run_pilot(cv, output, deadline, *, previous=None, charge_before_compile=False):
+def run_pilot(cv, output, deadline, *, previous=None, charge_before_compile=False, cycle_seconds=360.,
+              placement_seconds=None):
     from fedcore.algorithm.heterogeneous import genotype_payload
     from .heterogeneous_pilot import fixed_genotypes
 
@@ -282,14 +295,24 @@ def run_pilot(cv, output, deadline, *, previous=None, charge_before_compile=Fals
     for name, prototype in scheduled:
         require_time(deadline)
         begin = time.perf_counter()
-        request_end = min(deadline, begin + 360.)
-        with bounded_request(output, name, request_end):
+        request_end = min(deadline, begin + cycle_seconds)
+        with ExitStack() as window:
+            window.enter_context(bounded_request(output, name, request_end))
+
+            def placement_window():
+                # Close and check the standard cycle before opening a second export of its weights.
+                window.close()
+                until = min(deadline, time.perf_counter() + placement_seconds)
+                window.enter_context(bounded_request(output, "Q_only_placement", until))
+                return until
+
             if charge_before_compile:
                 append(output / "pilot-charges.jsonl", name=name, recipe=prototype, started_at=begin)
             workflow = cv.compile(genotypes[prototype])
             variant = cv.placement_variant(genotypes[prototype]) if name == "Q_only" else None
+            extra = dict(next_export=placement_window) if variant is not None and placement_seconds else {}
             failure, row = cv.evaluate(workflow, output / name, request_end, recover=name != "S0",
-                                       snapshot=name in ("dense_recovery", "uniform_P_SVD"), placement=variant)
+                                       snapshot=name in ("dense_recovery", "uniform_P_SVD"), placement=variant, **extra)
         if failure is not None:
             raise RuntimeError("Fixed recipe failed: " + name + " " + str(failure))
         row["seconds"] += max(0., time.perf_counter() - begin - row["seconds"]
@@ -297,7 +320,7 @@ def run_pilot(cv, output, deadline, *, previous=None, charge_before_compile=Fals
         rows[name] = row
         append(output / "pilot.jsonl", name=name, **row)
     result = dict(status="partial" if previous is not None else "completed",
-                  rows=rows, gate=pilot_gate(rows), model_sha=MODEL_SHA,
+                  rows=rows, gate=pilot_gate(rows), model_sha=getattr(cv, "model_sha", MODEL_SHA),
                   roles_sha=cv.data.roles.sha256, calibration_rows=2000)
     publish(output / "pilot.json", result)
     return result

@@ -155,13 +155,13 @@ def _pilot(cv, pilot_path):
     from .heterogeneous_local import MODEL_SHA, pilot_gate
 
     pilot = json.loads(pilot_path.read_text(encoding="utf-8"))
-    if (pilot["status"] != "completed" or pilot["model_sha"] != MODEL_SHA
+    if (pilot["status"] != "completed" or pilot["model_sha"] != getattr(cv, "model_sha", MODEL_SHA)
             or pilot["roles_sha"] != cv.data.roles.sha256 or not pilot_gate(pilot["rows"])["ready_for_search"]):
         raise ValueError("The original local pilot must admit the bounded comparison")
     return pilot
 
 
-def run_local_exact_table(cv, output, pilot_path, deadline):
+def run_local_exact_table(cv, output, pilot_path, deadline, *, fail_fast=False):
     """Run the nine independent deployments before any expensive comparison."""
     from fedcore.algorithm.heterogeneous.cv import BlockRecipe
     from .heterogeneous_local import _check_artifact, quality_ok
@@ -201,9 +201,13 @@ def run_local_exact_table(cv, output, pilot_path, deadline):
         return GrammarFitness(row["quality"]["cross_entropy"], row["bytes"],
                               quality_ok(row["quality"], control["quality"]))
 
+    def record(event):
+        append(output / "exact-table.jsonl", **event)
+        if fail_fast and event["event"] == "evaluated" and event["outcome"] != "GrammarFitness":
+            raise RuntimeError(f"Exact cell failed: {event['failure']}")
+
     table_deadline = deadline - ARM_FINALIZATION_SECONDS
-    result = exact_two_block_table(space, blocks, evaluate, deadline=table_deadline,
-                                  emit=lambda event: append(output / "exact-table.jsonl", **event))
+    result = exact_two_block_table(space, blocks, evaluate, deadline=table_deadline, emit=record)
     result.update(schema="heterogeneous_exact_two_block_v1", blocks=blocks, pilot_sha256=sha(pilot_path),
                   fitness_context=cv.data.roles.sha256 + ":Vsearch", artifacts=artifacts, absolute_deadline=table_deadline,
                   journal_sha256=sha(output / "exact-table.jsonl") if result["charged_evaluations"] else None,

@@ -68,11 +68,18 @@ def validate_proposals(mode, rows, proposals, order):
 
 def run_arm(cv, study, label, work, deadline):
     from .heterogeneous_package_b_search import run_search
+    if label not in dict(schedule(profile())):
+        raise ValueError("Unplanned arm or start")
+    return evaluate_arm(cv, study, label, work, deadline, run_search)
+
+
+def evaluate_arm(cv, study, label, work, deadline, run_search):
+    """Replay the paid common prefix and verify every proposal against its recorded payment."""
     raw_seed, mode = label.split("-")
     seed = int(raw_seed)
     variants = package_a_genotypes(cv.space, seed)
     order = study["orders"][raw_seed]
-    if named_order(cv.space, seed) != order or label not in dict(schedule(profile())):
+    if named_order(cv.space, seed) != order:
         raise ValueError("Unplanned arm or start")
     pilot = study["pilot"]
     rows, proposals = [], []

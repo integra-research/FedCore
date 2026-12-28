@@ -36,6 +36,30 @@ def space(monkeypatch):
                                                    for p, choices in catalog.items()))
 
 
+@pytest.mark.parametrize("seed", [503, 601])
+def test_c_search_reuses_paid_prefix_without_opening_b_to_new_seeds(space, seed):
+    from fedcore.experiments.heterogeneous_package_c import frozen_recipes, profile
+    variants = package_a_genotypes(space, seed)
+    frozen = frozen_recipes(profile())
+    for label, data in frozen.items():
+        assert cv.genotype_payload(cv.genotype_from_payload(data, space)) == data
+        if label.startswith("D"):
+            assert cv.genotype_payload(variants[int(label[1:]) - 1]) == data
+    paid = []
+
+    def evaluate(g):
+        paid.append(g)
+        return GrammarFitness(1 / len(paid), 100 + len(paid), True)
+
+    args = space, "E0", seed, variants[:8], evaluate, time.perf_counter() + 60, lambda _: None
+    with pytest.raises(ValueError):
+        search.run_search(*args)
+    stats = search.run_ordered_search(*args)
+    assert tuple(paid[:8]) == variants[:8]
+    assert len(set(paid)) == len(paid) == stats["charged_evaluations"] == 24
+    assert stats["proposals"] <= 240
+
+
 def _run(space, mode, seed=307, callback=None, deadline=None):
     rows, paid = [], []
     initial = package_a_genotypes(space, seed)[:8]
